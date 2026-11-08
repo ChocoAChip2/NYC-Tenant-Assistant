@@ -15,7 +15,16 @@ from unittest import mock
 
 from google.genai.errors import ClientError, ServerError
 
+import ai_service
 from ai_service import AIService, FALLBACK_MODELS
+
+
+def setUpModule():
+    ai_service._resting.clear()
+
+
+def tearDownModule():
+    ai_service._resting.clear()
 
 
 def _server_error(status="UNAVAILABLE"):
@@ -232,3 +241,33 @@ class CurrentModelsTests(unittest.TestCase):
         self.assertIn("thinking_config", first.kwargs["config"])
         self.assertNotIn("thinking_config", second.kwargs["config"])
         self.assertEqual(first.kwargs["model"], second.kwargs["model"])
+
+
+class QuotaRestTests(unittest.TestCase):
+    """2026-11-08: gemini-3.8-flash was over its free quota and every reply
+    waited on its 429 (up to ~40 s) before the next model answered."""
+
+    def setUp(self):
+        ai_service._resting.clear()
+        self.addCleanup(ai_service._resting.clear)
+
+    def test_a_model_over_quota_is_tried_last_until_its_rest_is_over(self):
+        client = mock.MagicMock()
+        client.models.generate_content.side_effect = [_rate_limit_error(), _fake_response("one"), _fake_response("two")]
+        service = AIService(client=client)
+        self.assertEqual(service.generate_reply([{"role": "user", "content": "a"}]), "one")
+        self.assertEqual(service.generate_reply([{"role": "user", "content": "b"}]), "two")
+        models = [c.kwargs["model"] for c in client.models.generate_content.call_args_list]
+        self.assertEqual(models, [FALLBACK_MODELS[0], FALLBACK_MODELS[1], FALLBACK_MODELS[1]])
+
+    def test_after_the_rest_the_first_model_is_first_again(self):
+        ai_service._rest(FALLBACK_MODELS[0])
+        self.assertEqual(ai_service._in_order(FALLBACK_MODELS)[-1], FALLBACK_MODELS[0])
+        with mock.patch("ai_service.time.monotonic", return_value=ai_service.time.monotonic() + ai_service.QUOTA_COOLDOWN_SECONDS + 1):
+            self.assertEqual(ai_service._in_order(FALLBACK_MODELS)[0], FALLBACK_MODELS[0])
+
+    def test_helper_calls_rest_a_model_over_quota_too(self):
+        client = mock.MagicMock()
+        client.models.generate_content.side_effect = [_rate_limit_error(), _fake_response("Heat")]
+        AIService(client=client).generate_title("no heat")
+        self.assertIn(ai_service.TITLE_MODELS[0], ai_service._resting)

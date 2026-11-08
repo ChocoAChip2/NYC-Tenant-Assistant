@@ -58,3 +58,16 @@ went on to save the reply.
 - A conversation deleted while its reply was being written answers 404
   "This conversation was deleted" instead of the AI-outage message (seen in
   the logs: RLS refused the reply's insert).
+
+Update 3: the owner sent several messages; all were answered (200), in
+4-47 s. Every one first got 429 "You exceeded your current quota" from
+gemini-3.8-flash (the key's free-tier limit), sometimes after ~40 s, before
+gemini-3.5-flash-lite answered in about 4 s. A model that reports its quota
+used up is now tried last for 10 minutes (QUOTA_COOLDOWN_SECONDS), so
+replies go straight to the model that answers.
+
+Public smoke test of sidekicktidbit.com (logged out): home, street search,
+the Rockefeller Plaza case, building report, resources, learn more,
+privacy, law library, sign-up, login, forgot password, chat (-> login) and
+a 404 all answered as expected. First street/building lookups took 8-21 s
+(city data), repeats under 1 s (cache).
