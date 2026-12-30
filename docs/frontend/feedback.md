@@ -25,6 +25,11 @@ Decided on the server after each reply (`feedback.offer`, returned as
 (1,000 characters) and Send; "Not now" and "Don't ask again" underneath.
 Non-modal, above the message box, announced politely to screen readers.
 
+Restyled 2026-12-30 (CSS only; when it appears did not change): question and
+answers share a row on a desktop, the answers fill the width as 44px targets
+on a phone, and the chosen answer is filled. The two dismiss buttons lost
+their underline but keep it on hover, and every control has a focus ring.
+
 ## What is kept
 
 `submit_feedback()` (`supabase/migrations/*_feedback.sql`), signed-in users

@@ -524,33 +524,54 @@
 
     .feedback-card {
       width: min(720px, calc(100% - 28px));
-      margin: 0 auto 8px;
-      padding: 12px 14px;
+      margin: 0 auto 12px;
+      padding: 14px 18px;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       background: var(--surface);
       font-size: 14px;
+      line-height: 1.45;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px 16px;
     }
-    .feedback-card .feedback-title { margin: 0 0 8px; font-weight: 600; }
+    .feedback-card .feedback-title { margin: 0; font-size: 15px; font-weight: 600; }
     .feedback-choices, .feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .feedback-choices button, .feedback-more button {
-      font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      min-height: 36px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-weight: 500;
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
-    .feedback-choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); font-weight: 600; }
-    .feedback-more { margin-top: 10px; display: grid; gap: 6px; }
-    .feedback-more[hidden] { display: none; }
-    .feedback-more label { font-size: 13px; font-weight: 600; }
+    .feedback-choices button:hover { border-color: var(--accent); background: var(--accent-tint); }
+    .feedback-choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    .feedback-card button:focus-visible, .feedback-card textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .feedback-more, .feedback-actions, .feedback-status { grid-column: 1 / -1; }
+    .feedback-more { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .feedback-more label { font-weight: 500; }
     .feedback-more textarea {
-      width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px;
+      font: inherit; font-size: 16px; min-height: 64px; padding: 10px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical;
     }
-    .feedback-more .feedback-note { margin: 0; font-size: 12px; color: var(--muted); }
+    .feedback-more .feedback-note { margin: 0; font-size: 12.5px; color: var(--muted); }
     .feedback-more button[data-feedback-send] { justify-self: start; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-    .feedback-actions { margin-top: 8px; }
-    .feedback-actions button { font: inherit; font-size: 12.5px; background: none; border: 0; padding: 2px 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
-    .feedback-status { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+    .feedback-more button[data-feedback-send]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .feedback-card button:disabled, .feedback-card textarea:disabled { opacity: .55; cursor: default; }
+    .feedback-actions { gap: 4px 18px; }
+    .feedback-actions button { font: inherit; font-size: 13px; background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; }
+    .feedback-actions button:hover { color: var(--text); text-decoration: underline; }
+    .feedback-status { margin: 0; font-size: 13.5px; color: var(--muted); }
     .feedback-status:empty { display: none; }
+    @media (max-width: 700px) {
+      .feedback-card { grid-template-columns: 1fr; padding: 14px; }
+      .feedback-choices button { flex: 1; min-height: 44px; }
+      .feedback-more button[data-feedback-send] { min-height: 44px; }
+      .feedback-actions button { min-height: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .feedback-choices button, .feedback-more button { transition: none; }
+    }
 
     form#chat-form {
       width: min(720px, 100%);

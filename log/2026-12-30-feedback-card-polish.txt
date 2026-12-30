@@ -1,0 +1,12 @@
+2026-12-30  "Was this chat helpful?" card: cosmetic polish
+
+Requirement (Dec 30 meeting): cosmetic only; keep when it appears.
+
+What: CSS in templates/chat.html. Question and answers on one row on a
+desktop, full-width 44px answers on a phone, the chosen answer filled, quieter
+dismiss buttons, a focus ring on every control. No markup, script, wording,
+timing or feedback.py change.
+
+Evidence: looked at in headless Chrome (in-memory app), closed and with the
+comment box open, light and dark, 390 px and 1280 px. tests/test_feedback.py
+unchanged and passing.
