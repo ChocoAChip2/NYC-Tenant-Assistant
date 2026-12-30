@@ -206,9 +206,15 @@ class CurrentModelsTests(unittest.TestCase):
     def test_a_slow_model_moves_on_and_a_reply_gives_up_after_the_deadline(self, clock):
         import httpx
         import ai_service
-        clock.side_effect = [0, ai_service.REPLY_DEADLINE_SECONDS + 1, ai_service.REPLY_DEADLINE_SECONDS + 2]
+        now = [0.0]
+        clock.side_effect = lambda: now[0]
+
+        def slow(**_):
+            now[0] += ai_service.REPLY_DEADLINE_SECONDS + 1
+            raise httpx.ReadTimeout("slow")
+
         client = mock.MagicMock()
-        client.models.generate_content.side_effect = httpx.ReadTimeout("slow")
+        client.models.generate_content.side_effect = slow
         with self.assertRaises(RuntimeError):
             AIService(client=client).generate_reply([{"role": "user", "content": "hi"}])
         self.assertEqual(client.models.generate_content.call_count, 1)
@@ -271,3 +277,95 @@ class QuotaRestTests(unittest.TestCase):
         client.models.generate_content.side_effect = [_rate_limit_error(), _fake_response("Heat")]
         AIService(client=client).generate_title("no heat")
         self.assertIn(ai_service.TITLE_MODELS[0], ai_service._resting)
+
+
+class SlowFailureTests(unittest.TestCase):
+    """2026-12-30: a model that failed slowly was asked again, so the 70 s
+    deadline passed before the backup model was tried; and the SDK's own
+    timeout (httpx2) was never caught."""
+
+    MESSAGES = [{"role": "user", "content": "my private question"}]
+
+    def setUp(self):
+        self.now = 0.0
+        for patch in (mock.patch("ai_service.time.monotonic", side_effect=lambda: self.now),
+                      mock.patch("ai_service.time.sleep", side_effect=self.pass_time)):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def pass_time(self, seconds):
+        self.now += seconds
+
+    def service(self, *steps):
+        """Each step: (seconds taken, error or text)."""
+        steps = iter(steps)
+        self.models = []
+
+        def generate(model, **_):
+            self.models.append(model)
+            seconds, result = next(steps)
+            self.pass_time(seconds)
+            if isinstance(result, Exception):
+                raise result
+            return _fake_response(result)
+
+        client = mock.MagicMock()
+        client.models.generate_content.side_effect = generate
+        return AIService(client=client)
+
+    def test_a_slow_server_error_goes_straight_to_the_backup_model(self):
+        for error in (_server_error(), ServerError(504, {"error": {"message": "x", "status": "DEADLINE_EXCEEDED"}})):
+            with self.subTest(code=error.code):
+                self.now = 0.0
+                service = self.service((40, error), (4, "from the backup"))
+                with self.assertLogs("ai_service", "WARNING"):
+                    self.assertEqual(service.generate_reply(self.MESSAGES), "from the backup")
+                self.assertEqual(self.models, list(FALLBACK_MODELS[:2]))
+                self.assertLess(self.now, ai_service.REPLY_DEADLINE_SECONDS)
+
+    def test_a_504_is_never_asked_again_even_when_quick(self):
+        service = self.service((1, ServerError(504, {"error": {"message": "x", "status": "DEADLINE_EXCEEDED"}})), (1, "ok"))
+        with self.assertLogs("ai_service", "WARNING"):
+            service.generate_reply(self.MESSAGES)
+        self.assertEqual(self.models, list(FALLBACK_MODELS[:2]))
+
+    def test_every_failure_is_logged_with_its_code_and_never_the_question(self):
+        service = self.service((0.2, _server_error()), (12, _server_error()), (3, "ok"))
+        with self.assertLogs("ai_service", "WARNING") as logs:
+            service.generate_reply(self.MESSAGES)
+        first, second = logs.output
+        self.assertIn(f"{FALLBACK_MODELS[0]} failed, retrying after 0.2s: ServerError 503", first)
+        self.assertIn(f"{FALLBACK_MODELS[0]} skipped after 12.0s: ServerError 503", second)
+        self.assertNotIn("private", "".join(logs.output))
+
+    def test_the_sdks_own_timeout_tries_the_backup_model(self):
+        """Through the real SDK client, with a transport that times out."""
+        import httpx2
+        from google import genai
+        asked = []
+
+        def handler(request):
+            asked.append(request.url.path)
+            if len(asked) == 1:
+                raise httpx2.ReadTimeout("slow", request=request)
+            return httpx2.Response(200, json={"candidates": [{"content": {"role": "model", "parts": [{"text": "ok"}]}}]})
+
+        def client():
+            asked.clear()
+            return genai.Client(api_key="test", http_options={
+                "api_version": "v1beta", "httpx_client": httpx2.Client(transport=httpx2.MockTransport(handler))})
+
+        with self.assertLogs("ai_service", "WARNING") as logs:
+            self.assertEqual(AIService(client=client()).generate_reply(self.MESSAGES), "ok")
+            self.assertIn(FALLBACK_MODELS[1], asked[1])
+            self.assertEqual(AIService(client=client()).generate_title("no heat"), "ok")
+        self.assertIn("ReadTimeout", logs.output[0])
+
+    def test_the_sdk_uses_the_http_library_whose_timeouts_are_caught(self):
+        from google import genai
+        http = genai.Client(api_key="test")._api_client._httpx_client
+        self.assertTrue(any(k.__module__.split(".")[0] in ("httpx", "httpx2") for k in type(http).__mro__))
+        import httpx
+        import httpx2
+        self.assertTrue(issubclass(httpx.ReadTimeout, ai_service._TIMEOUTS))
+        self.assertTrue(issubclass(httpx2.ReadTimeout, ai_service._TIMEOUTS))

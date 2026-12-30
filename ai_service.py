@@ -4,6 +4,7 @@ import logging
 import time
 from dataclasses import dataclass
 import httpx
+import httpx2
 from google import genai
 from google.genai.errors import ClientError, ServerError
 
@@ -42,6 +43,19 @@ REQUEST_TIMEOUT_MS = 40_000
 REPLY_DEADLINE_SECONDS = 70
 REPLY_THINKING = "low"
 HELPER_THINKING = "minimal"
+
+# 2026-12-30: slow replies still went missing, in two ways (both reproduced
+# against a local stand-in for Gemini, see log/2026-12-30-slow-replies.txt).
+# 1. The SDK tells Google our 40 s limit, so a stuck request usually comes
+#    back as a 504 ServerError at about 40 s. That was retried on the same
+#    model, unlogged, and the second wait ran past REPLY_DEADLINE_SECONDS
+#    before any other model was asked. A ServerError that took this long, or
+#    a 504, now goes straight to the next model; a quick 503 still gets its
+#    one retry.
+# 2. google-genai 3.0.0 sends requests with httpx2, whose errors are not
+#    httpx errors, so our own timeout was never caught and ended the reply.
+SLOW_FAILURE_SECONDS = 10
+_TIMEOUTS = (httpx.TimeoutException, httpx2.TimeoutException)
 
 
 # 2026-11-08, Render's logs: gemini-3.8-flash answered every reply with 429
@@ -274,12 +288,13 @@ def _generate(client, model_name, contents, config, thinking=None):
         raise
 
 
-def _log_skipped(model_name, exc) -> None:
+def _log_skipped(model_name, exc, seconds=None, retrying=False) -> None:
     """Which model failed and how, never what was asked (the request holds the
     tenant's words). Google's own error text is kept, cut short: it names the
     setting or model at fault and doesn't repeat the request."""
     detail = getattr(exc, "message", None) if isinstance(exc, ClientError) else None
-    logger.warning("Gemini model %s skipped: %s %s %s", model_name, type(exc).__name__,
+    logger.warning("Gemini model %s %s%s: %s %s %s", model_name, "failed, retrying" if retrying else "skipped",
+                   "" if seconds is None else f" after {seconds:.1f}s", type(exc).__name__,
                    getattr(exc, "code", None) or getattr(exc, "status", ""), (detail or "")[:200])
 
 
@@ -364,32 +379,37 @@ class AIService:
             if last_error is not None and time.monotonic() - started > REPLY_DEADLINE_SECONDS:
                 break  # a tenant has waited long enough; say so instead of trying more models
             for attempt in range(_SERVER_ERROR_RETRIES_PER_MODEL + 1):
+                asked = time.monotonic()
                 try:
                     response = _generate(self.client, model_name, contents, config, REPLY_THINKING)
                     return (response.text or "").strip() or "I could not generate a response."
-                except httpx.TimeoutException as exc:
-                    _log_skipped(model_name, exc)
+                except _TIMEOUTS as exc:
+                    _log_skipped(model_name, exc, time.monotonic() - asked)
                     last_error = exc
                     break
                 except ClientError as exc:
                     if _is_model_not_found_error(exc):
-                        _log_skipped(model_name, exc)
+                        _log_skipped(model_name, exc, time.monotonic() - asked)
                         last_error = exc
                         break  # this model can't be used with this key -- retrying it won't help
                     if _is_rate_limited_error(exc):
                         _rest(model_name)
-                        _log_skipped(model_name, exc)
+                        _log_skipped(model_name, exc, time.monotonic() - asked)
                         last_error = exc
                         break  # this model's quota is exhausted -- try the next model, don't hammer it
                     raise
                 except ServerError as exc:
-                    # Transient (503 "overloaded", 500, etc.) -- worth a short
-                    # retry on this same model before moving on.
+                    # A quick one (503 "overloaded", 500, etc.) is worth a short
+                    # retry on this same model; a slow one has used up the wait.
                     last_error = exc
-                    if attempt < _SERVER_ERROR_RETRIES_PER_MODEL:
+                    seconds = time.monotonic() - asked
+                    slow = seconds >= SLOW_FAILURE_SECONDS or getattr(exc, "code", None) == 504
+                    retrying = attempt < _SERVER_ERROR_RETRIES_PER_MODEL and not slow
+                    _log_skipped(model_name, exc, seconds, retrying)
+                    if retrying:
                         time.sleep(_SERVER_ERROR_RETRY_DELAY_SECONDS)
                         continue
-                    break  # out of retries for this model; fall through to the next fallback model
+                    break  # slow, or out of retries: fall through to the next fallback model
 
         attempted_models = ", ".join(FALLBACK_MODELS)
         raise RuntimeError(
@@ -422,7 +442,7 @@ class AIService:
                 text = (response.text or "").strip()
                 if text:
                     return text
-            except (ClientError, ServerError, httpx.TimeoutException) as exc:
+            except (ClientError, ServerError, *_TIMEOUTS) as exc:
                 if isinstance(exc, ClientError) and _is_rate_limited_error(exc):
                     _rest(model_name)
                 _log_skipped(model_name, exc)
@@ -453,7 +473,7 @@ class AIService:
                 text = (response.text or "").strip()
                 if text:
                     return text
-            except (ClientError, ServerError, httpx.TimeoutException) as exc:
+            except (ClientError, ServerError, *_TIMEOUTS) as exc:
                 if isinstance(exc, ClientError) and _is_rate_limited_error(exc):
                     _rest(model_name)
                 _log_skipped(model_name, exc)
@@ -481,7 +501,7 @@ class AIService:
                 text = (response.text or "").strip()
                 if text:
                     return text
-            except (ClientError, ServerError, httpx.TimeoutException) as exc:
+            except (ClientError, ServerError, *_TIMEOUTS) as exc:
                 if isinstance(exc, ClientError) and _is_rate_limited_error(exc):
                     _rest(model_name)
                 _log_skipped(model_name, exc)
