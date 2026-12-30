@@ -186,9 +186,15 @@ class AreaReport:
     violations_available: bool
     officials_as_of: str | None
     truncated: bool = False
+    # A place wider than a street (place_search.py) has a title of its own.
+    kind: str = "street"                  # "street", "zip" or "neighborhood"
+    title: str | None = None
+    covers: str | None = None             # what is really shown, when that's more than the title says
 
     @property
     def label(self) -> str:
+        if self.title:
+            return self.title
         return f"{display_street(self.street)}, {self.borough}"
 
     @property
@@ -470,18 +476,28 @@ def near_cross_street(lots: list[dict], cross_lots: list[dict], meters: float = 
     return kept
 
 
+def lots_in(row: dict) -> int:
+    """How many tax lots a row stands for: 1, or its count when place_search
+    has already added lots up."""
+    return int(row.get("n") or 1)
+
+
 def _int_values(lots: list[dict], key: str) -> list[int]:
     out = Counter()
     for lot in lots:
         try:
-            out[int(str(lot.get(key)).strip())] += 1
+            out[int(str(lot.get(key)).strip())] += lots_in(lot)
         except (TypeError, ValueError):
             continue
     return [k for k, _ in out.most_common()]
 
 
 def _str_values(lots: list[dict], key: str) -> list[str]:
-    out = Counter(str(lot.get(key)).strip() for lot in lots if str(lot.get(key) or "").strip() not in ("", "None"))
+    out = Counter()
+    for lot in lots:
+        value = str(lot.get(key) or "").strip()
+        if value not in ("", "None"):
+            out[value] += lots_in(lot)
     return [k for k, _ in out.most_common()]
 
 
@@ -636,6 +652,49 @@ def _house_sort_key(address: str):
     return tuple(int(p) for p in parts) + (number,)
 
 
+def area_facts(lots: list[dict], districts: dict[str, list[int]], client=None) -> dict:
+    """The AreaReport fields that come from a set of tax lots."""
+    land = Counter()
+    homes = 0
+    for lot in lots:
+        land[str(lot.get("landuse") or "").strip().lstrip("0")] += lots_in(lot)
+        try:
+            homes += int(float(lot.get("unitsres") or 0))
+        except (TypeError, ValueError):
+            pass
+    zoning_codes = _str_values(lots, "zonedist1")
+
+    council = _int_values(lots, "council")
+    names, as_of = load_officials(client)
+    officials = []
+    for office, numbers in (("council", council), ("assembly", districts["assembly"]), ("state_senate", districts["state_senate"])):
+        for d in numbers:
+            officials.append(Official(office, d, names.get((office, d)), official_url(office, d)))
+    for d in districts["congress"]:
+        officials.append(Official("congress", d, None, HOUSE_FIND_REP_URL))
+
+    cds = _str_values(lots, "cd")
+    boards = community_boards()
+    return {
+        "lot_count": sum(lots_in(lot) for lot in lots),
+        "homes": homes,
+        "land_use": [(LAND_USE[k], n) for k, n in land.most_common() if k in LAND_USE],
+        "zoning": ZONING_KINDS.get(zoning_codes[0][:1].upper()) if zoning_codes else None,
+        "zoning_codes": zoning_codes[:3],
+        "council": council,
+        "community_districts": cds,
+        "zip_codes": _str_values(lots, "zipcode"),
+        "precincts": _str_values(lots, "policeprct"),
+        "school_districts": _str_values(lots, "schooldist"),
+        "assembly": districts["assembly"],
+        "state_senate": districts["state_senate"],
+        "congress": districts["congress"],
+        "officials": officials,
+        "community_boards": [boards[c] for c in cds if c in boards],
+        "officials_as_of": as_of,
+    }
+
+
 def lookup(street: str, borough: str, zip_code: str | None = None, cross_street: str | None = None,
            client=None) -> AreaReport:
     """Everything the area page shows. Raises InvalidArea, StreetNotFound,
@@ -668,31 +727,7 @@ def lookup(street: str, borough: str, zip_code: str | None = None, cross_street:
         lots = near
         cross_lots_used = cross_lots
 
-    land = Counter(str(l.get("landuse") or "").strip().lstrip("0") for l in lots)
-    land_use = [(LAND_USE[k], n) for k, n in land.most_common() if k in LAND_USE]
-    homes = 0
-    for lot in lots:
-        try:
-            homes += int(float(lot.get("unitsres") or 0))
-        except (TypeError, ValueError):
-            pass
-    zoning_codes = _str_values(lots, "zonedist1")
-    zoning = ZONING_KINDS.get(zoning_codes[0][:1].upper()) if zoning_codes else None
-
-    districts = districts_at(sample_points(lots))
-    council = _int_values(lots, "council")
-    names, as_of = load_officials(client)
-    officials = []
-    for office, numbers in (("council", council), ("assembly", districts["assembly"]), ("state_senate", districts["state_senate"])):
-        for d in numbers:
-            officials.append(Official(office, d, names.get((office, d)), official_url(office, d)))
-    for d in districts["congress"]:
-        officials.append(Official("congress", d, None, HOUSE_FIND_REP_URL))
-
-    cds = _str_values(lots, "cd")
-    boards = community_boards()
-    board_rows = [boards[c] for c in cds if c in boards]
-
+    facts = area_facts(lots, districts_at(sample_points(lots)), client)
     hpd = open_violations_by_building(city_street, borough)
     buildings = []
     listed = set()
@@ -729,26 +764,11 @@ def lookup(street: str, borough: str, zip_code: str | None = None, cross_street:
         borough=borough,
         zip_code=zip_code,
         cross_street=city_cross,
-        lot_count=len(lots),
-        homes=homes,
-        land_use=land_use,
-        zoning=zoning,
-        zoning_codes=zoning_codes[:3],
-        council=council,
-        community_districts=cds,
-        zip_codes=_str_values(lots, "zipcode"),
-        precincts=_str_values(lots, "policeprct"),
-        school_districts=_str_values(lots, "schooldist"),
-        assembly=districts["assembly"],
-        state_senate=districts["state_senate"],
-        congress=districts["congress"],
-        officials=officials,
-        community_boards=board_rows,
         buildings=buildings[:MAX_BUILDINGS_SHOWN],
         buildings_total=len(buildings),
         violations_available=hpd is not None,
-        officials_as_of=as_of,
         truncated=truncated,
+        **facts,
     )
 
 

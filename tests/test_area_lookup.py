@@ -17,6 +17,7 @@ import flask
 
 import area_service
 import building_service
+import place_search
 from routes import main_bp
 from tests.app_test_support import configure_test_app
 
@@ -53,6 +54,8 @@ def fake_get_json(fail=()):
             return []
         if url == building_service.VIOLATIONS_URL:
             return FX["hpd_echo"]
+        if url == place_search.NEIGHBORHOODS_URL:
+            return []
         if url == area_service.COMMUNITY_BOARDS_URL:
             return FX["community_boards"]
         for name, (layer_url, _field) in area_service.DISTRICT_LAYERS.items():

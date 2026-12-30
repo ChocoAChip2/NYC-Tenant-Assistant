@@ -3,8 +3,8 @@
 ## Why the front page asks for a street, not an address
 
 Owner, 2026-10-07: asking for an exact address up front scares people
-off. The front page now asks for a **street and borough** (ZIP code and
-cross street optional, behind a disclosure). The exact-address lookup
+off. The front page asks for a **street** (borough, ZIP code and cross street
+optional), or a wider place, below. The exact-address lookup
 (`/building`, `building.html`) is one link away, and old
 `/?address=...` links still go to it.
 
@@ -29,6 +29,34 @@ sources. What the page shows:
   files under this street, each with its open violations ("N hazardous"
   = Class C). Tapping one opens `/building` for that address, so the
   tenant never types a house number.
+
+## Also a ZIP code, a neighborhood or a borough (2026-12-30)
+
+The first box takes any of them (`place_search.py`); the borough menu is
+marked optional. Decided in `routes._find_place`, in this order:
+
+1. A cross street, a house number, `as=street`, or a name ending in a road
+   word ("Pelham Parkway") is a **street** search, unchanged.
+2. Only a ZIP code (either box) -> that **ZIP code**. Only a borough (typed
+   or picked) -> that **borough**. "Bronx" plus a ZIP is the ZIP.
+3. A name that matches a **neighborhood** in full -> that neighborhood. In
+   two boroughs (Murray Hill), the page asks "Which borough?".
+4. Anything else is a street.
+
+A bare name that is both ("Riverdale", also Riverdale Avenue) now opens the
+neighborhood, with a "Looking for a street named Riverdale?" link.
+
+- ZIP codes and neighborhoods show representatives, community boards and
+  facts, and point to a street search for buildings. A borough lists its
+  community boards only: it has too many districts to call any "yours".
+- Neighborhoods are the City's own list. It groups some, so the page says
+  what is covered ("Shows Carroll Gardens, Cobble Hill, Gowanus, Red
+  Hook."). Names only the community boards use ("Central Harlem") show that
+  whole board's area and say so.
+- Lots are added up per block by the city's data service (about 0.5 s and
+  up to 1,500 rows). Districts are checked at up to 200 blocks, because 40
+  missed two Assembly districts in 10463. If any part of a district map
+  fails, that office is left out rather than shown incomplete.
 
 ## A whole address in the street box (2026-10-14)
 

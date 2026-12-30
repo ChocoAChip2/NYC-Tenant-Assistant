@@ -24,6 +24,7 @@ import conversation_titles
 import email_codes
 import i18n
 import password_safety
+import place_search
 import profile_service
 import resources as resources_data
 import retrieval_service
@@ -396,7 +397,7 @@ def favicon():
 # connection (a library, a tenant meeting) lock everyone out of the front
 # door. Both from the 2026-09-30 review.
 def _no_lookup_requested() -> bool:
-    return not ((request.args.get("address") or "").strip() or (request.args.get("street") or "").strip())
+    return not any((request.args.get(name) or "").strip() for name in ("address", "street", "zip", "borough"))
 
 
 _building_lookup_limit = limiter.shared_limit(
@@ -437,6 +438,33 @@ def area_lookup():
     return _render_area_lookup()
 
 
+def _find_place(street, borough, zip_code, cross):
+    """("zip", code), ("borough", name), ("neighborhood", [matches]), or None
+    when this is a street search (place_search.py)."""
+    if request.args.get("as") == "street" or cross:
+        return None
+    if not street:
+        if zip_code:
+            return "zip", zip_code
+        try:
+            return ("borough", area_service.borough_from(borough)) if borough else None
+        except area_service.InvalidArea:
+            return None
+    place = place_search.read_place(street)
+    if place:
+        # "Bronx" with 10457 in the ZIP box is that ZIP code.
+        return ("zip", zip_code) if place[0] == "borough" and zip_code else place
+    typed = street_suggestions.read_street_search(street)
+    if typed.number:
+        return None
+    try:
+        chosen = area_service.borough_from(borough) if borough else typed.borough
+    except area_service.InvalidArea:
+        chosen = None
+    found = place_search.find_neighborhoods(street, chosen)
+    return ("neighborhood", found) if found else None
+
+
 def _render_area_lookup():
     street = (request.args.get("street") or "").strip()[: area_service.MAX_STREET_LENGTH]
     borough = (request.args.get("borough") or "").strip()
@@ -451,11 +479,54 @@ def _render_area_lookup():
     building_address = None
     zip_note = None
     zip_choices = []
+    boards = None
+    as_street = None
+
+    place = _find_place(street, borough, zip_code, cross)
+    if place:
+        # Not a street: a ZIP code, a neighborhood or a whole borough.
+        kind, value = place
+        try:
+            client = getattr(get_supabase_service(), "client", None)
+            if kind == "borough":
+                borough, boards = value, place_search.borough_boards(value)
+            elif kind == "zip":
+                report = place_search.lookup_zip(value, client=client)
+            elif len(value) > 1:
+                suggestions = [street_suggestions.Suggestion(n.name.upper(), n.borough) for n in value]
+                suggestions_title = _("Which borough?")
+            else:
+                as_street = value[0].name
+                try:
+                    report = place_search.lookup_neighborhood(value[0], area_service.clean_zip(zip_code), client=client)
+                except (area_service.InvalidArea, area_service.ZipNotOnStreet):
+                    report = place_search.lookup_neighborhood(value[0], client=client)
+                    zip_note = _("ZIP code %(zip)s isn't in %(place)s, so this shows the whole neighborhood.", zip=zip_code, place=value[0].name)
+            if report:
+                borough = report.borough
+        except area_service.InvalidArea as exc:
+            error_title, error, status = _("Check your search"), str(exc), 400
+        except place_search.ZipNotFound:
+            error_title = _("We couldn't find that ZIP code")
+            error = _("Check the number, or search by street or neighborhood instead.")
+            status = 404
+        except building_service.LookupUnavailable:
+            logger.warning("Place lookup unavailable for a request.", exc_info=True)
+            error_title = _("The city's data service didn't respond")
+            error = _("This is usually brief. Please try again in a minute.")
+            status = 503
+        except Exception:
+            logger.exception("Unexpected failure in place lookup.")
+            error_title = _("Something went wrong")
+            error = _("We couldn't complete that lookup. Please try again.")
+            status = 500
+    elif not street and "street" in request.args:
+        error_title, error, status = _("Check your search"), _("Enter a street, neighborhood, ZIP code or borough."), 400
 
     # A whole address typed into the street box ("231 Echo Pl Apt 3B,
     # Bronx, NY 10457") is read for its street, borough and ZIP
     # (street_suggestions.read_street_search). The menus win when set.
-    typed = street_suggestions.read_street_search(street) if street else None
+    typed = street_suggestions.read_street_search(street) if street and not place else None
     search_street = (typed.street if typed and typed.street else street)
     search_borough = borough or (typed.borough if typed else None) or ""
     typed_zip = None if zip_code else (typed.zip_code if typed else None)
@@ -473,10 +544,10 @@ def _render_area_lookup():
             zip_problem = "partial"
     # No borough: a ZIP's first digits name one; otherwise the boroughs
     # that have this street (street_suggestions.in_any_borough).
-    if street and not search_borough:
+    if typed and not search_borough:
         zip_digits = re.sub(r"\D", "", zip_code)
         search_borough = street_suggestions._ZIP_BOROUGHS.get(zip_digits[:3], "") if len(zip_digits) >= 3 else ""
-    if street and search_street and not search_borough:
+    if typed and search_street and not search_borough:
         choices = street_suggestions.in_any_borough(search_street)
         if len(choices) == 1:
             search_borough = choices[0].borough
@@ -484,7 +555,7 @@ def _render_area_lookup():
             suggestions = choices
             suggestions_title = _("Which borough?")
 
-    if street and not suggestions:
+    if typed and not suggestions:
         try:
             client = getattr(get_supabase_service(), "client", None)
             try:
@@ -515,6 +586,10 @@ def _render_area_lookup():
             # Links the tenant can tap, never a redirect. Computed inside
             # this (already counted) request; tapping one is a new lookup.
             suggestions = street_suggestions.for_street(search_street, area_service.borough_from(search_borough), exc.returned)
+            # "Fordham" with Brooklyn still picked from the last search.
+            elsewhere = [street_suggestions.Suggestion(n.name.upper(), n.borough, other_borough=True)
+                         for n in ([] if request.args.get("as") == "street" else place_search.find_neighborhoods(street))]
+            suggestions = elsewhere + [s for s in suggestions if s.label not in {e.label for e in elsewhere}]
             if not suggestions and not borough:
                 # The borough came from the address or ZIP; it may be the slip.
                 suggestions = [s for s in street_suggestions.in_any_borough(search_street)
@@ -556,6 +631,8 @@ def _render_area_lookup():
         zip_note=zip_note,
         zip_choices=zip_choices,
         building_address=building_address,
+        boards=boards,
+        as_street=as_street,
         office_titles=area_service.OFFICE_TITLES,
         display_street=area_service.display_street,
         max_street_length=area_service.MAX_STREET_LENGTH,

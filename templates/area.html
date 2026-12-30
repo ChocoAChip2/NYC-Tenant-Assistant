@@ -316,7 +316,8 @@
       border-radius: 10px; background: var(--surface); color: var(--text); font-family: inherit;
     }
     select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
-    .field-row.two { grid-template-columns: 1fr; }
+    .field-row.two { grid-template-columns: 1fr; align-items: end; }
+    .field-hint { margin: 0 0 6px; }
     @media (min-width: 560px) { .field-row.two { grid-template-columns: 3fr 2fr; } }
     details.more-fields summary { cursor: pointer; font-size: 13.5px; color: var(--accent); font-weight: 600; }
     details.more-fields[open] summary { margin-bottom: 10px; }
@@ -377,26 +378,27 @@
   <main>
     {% if not report %}
       <div>
-        <h1>{{ _("What's on your street?") }}</h1>
-        <p class="lede">{{ _("Enter your street and borough. No house number needed.") }}</p>
+        <h1>{{ _("What's in your area?") }}</h1>
+        <p class="lede">{{ _("Search a street, neighborhood, ZIP code or borough. No house number needed.") }}</p>
       </div>
     {% endif %}
 
     <form class="card lookup-form" method="GET" action="{{ url_for('main.area_lookup') }}" role="search" data-lookup-form>
       <div class="field-row two">
         <div>
-          <label for="street">{{ _("Street") }}</label>
-          <input type="text" id="street" name="street" value="{{ street }}" placeholder="{{ _("Echo Place") }}" maxlength="{{ max_street_length }}" autocomplete="off" required>
+          <label for="street">{{ _("Street, neighborhood or ZIP code") }}</label>
+          <p class="hint field-hint" id="street-hint">{{ _("For example: Echo Place, Fordham or 10457") }}</p>
+          <input type="text" id="street" name="street" value="{{ street }}" maxlength="{{ max_street_length }}" autocomplete="off" aria-describedby="street-hint">
         </div>
         <div>
-          <label for="borough">{{ _("Borough") }}</label>
+          <label for="borough">{{ _("Borough (optional)") }}</label>
           <select id="borough" name="borough">
             <option value="">{{ _("Choose a borough") }}</option>
             {% for name in boroughs %}<option value="{{ name }}"{% if name == borough %} selected{% endif %}>{{ name }}</option>{% endfor %}
           </select>
         </div>
       </div>
-      <details class="more-fields"{% if zip_code or cross or (report and report.spans_districts) or narrow_error or zip_note %} open{% endif %}>
+      <details class="more-fields"{% if zip_code or cross or (report and report.kind == "street" and report.spans_districts) or narrow_error or zip_note %} open{% endif %}>
         <summary>{{ _("Add a ZIP code or cross street (optional)") }}</summary>
         <div class="field-row two">
           <div>
@@ -431,13 +433,33 @@
       </section>
     {% endif %}
 
+    {% if boards is not none %}
+      <section class="card" aria-labelledby="area-label">
+        <h1 class="match-label" id="area-label">{{ borough }}</h1>
+        <p class="match-meta">{{ _("Add a street, neighborhood or ZIP code above to see your representatives.") }}</p>
+      </section>
+      <section class="card" aria-labelledby="boards-heading">
+        <h2 id="boards-heading">{{ _("Community boards") }}</h2>
+        {% for b in boards %}
+          <div class="resource">
+            <a href="{{ url_for('main.resources', borough=borough, cd=b.code) }}">{{ b.name }}</a>
+            {% if b.neighborhoods %}<p>{{ b.neighborhoods }}</p>{% endif %}
+          </div>
+        {% else %}
+          <p class="hint">{{ _("Community board information is unavailable right now. Please try again later.") }}</p>
+        {% endfor %}
+      </section>
+    {% endif %}
+
     {% if report %}
       <section class="card" aria-labelledby="area-label">
         <h1 class="match-label" id="area-label">{{ report.label }}</h1>
         <p class="match-meta">
           {{ report.summary }}{% if report.zoning %} · {{ _("zoned") }} {{ report.zoning }}{{ info_tip(gettext("Zoning: %(codes)s", codes=report.zoning_codes|join(", "))) }}{% endif %}
         </p>
-        {% if report.cross_street or report.zip_code %}
+        {% if report.covers %}<p class="match-meta">{{ _("Shows %(area)s.", area=report.covers) }}{{ info_tip(gettext("The City groups some neighborhoods together, and their edges aren't official.")) }}</p>{% endif %}
+        {% if as_street %}<p class="match-meta"><a href="{{ url_for('main.area_lookup', street=as_street, borough=report.borough, **{'as': 'street'}) }}">{{ _("Looking for a street named %(name)s?", name=as_street) }}</a></p>{% endif %}
+        {% if report.cross_street or (report.zip_code and report.kind != "zip") %}
           <p class="match-meta">{% if report.cross_street %}{{ _("Near") }} {{ display_street(report.cross_street) }}{% endif %}{% if report.cross_street and report.zip_code %} · {% endif %}{% if report.zip_code %}{{ _("ZIP") }} {{ report.zip_code }}{% endif %}</p>
         {% endif %}
         {% if building_address %}
@@ -456,13 +478,18 @@
 
       {% if report.spans_districts %}
         <div class="alert warning" role="note">
-          <strong>{{ _("This street crosses more than one district.") }}</strong>
-          <p>{{ _("Add your cross street or ZIP code above to narrow it down.") }}</p>
+          {% if report.kind == "street" %}
+            <strong>{{ _("This street crosses more than one district.") }}</strong>
+            <p>{{ _("Add your cross street or ZIP code above to narrow it down.") }}</p>
+          {% else %}
+            <strong>{{ _("This area crosses more than one district.") }}</strong>
+            <p>{{ _("Search your street to see which ones are yours.") }}</p>
+          {% endif %}
         </div>
       {% endif %}
 
       <section class="card" aria-labelledby="reps-heading">
-        <h2 id="reps-heading">{{ _("Your representatives") }}</h2>
+        <h2 id="reps-heading">{{ _("Your representatives") if report.kind == "street" else _("Representatives in this area") }}</h2>
         <ul class="reps">
           {% for o in report.officials %}
             <li>
@@ -500,8 +527,10 @@
       </section>
 
       <section class="card" aria-labelledby="bldg-heading">
-        <h2 id="bldg-heading">{{ _("Homes on this street") }}</h2>
-        {% if report.buildings %}
+        <h2 id="bldg-heading">{{ _("Homes on this street") if report.kind == "street" else _("Find your building") }}</h2>
+        {% if report.kind != "street" %}
+          <p class="hint">{{ _("Search your street above to see its buildings and their open violations.") }}</p>
+        {% elif report.buildings %}
           <p class="hint">{{ _("Tap your building to see its open violations.") }}{% if not report.violations_available %} {{ _("Violation counts are unavailable right now.") }}{% endif %}</p>
           <ul class="buildings">
             {% for b in report.buildings %}
