@@ -122,6 +122,7 @@
       padding-right: 18px;
       border-right: 1px solid var(--border);
     }
+    .header-actions:last-child .ref-links { padding-right: 0; border-right: 0; }
     .ref-links span.label {
       color: var(--muted);
       font-size: 12px;
@@ -322,19 +323,21 @@
     }
     main.empty-state {
       display: flex;
-      align-items: center;
+      align-items: safe center;
       justify-content: center;
       color: var(--muted);
       font-size: 14px;
     }
-    .greeting-block { max-width: 480px; padding: 0 20px; text-align: center; }
-    .greeting-eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; min-height: 16px; }
-    .greeting-title { margin: 0 0 10px; font-size: 26px; font-weight: 600; color: var(--text); }
-    .greeting-sub { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-    .suggestions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-    .fresh-greeting { margin: auto auto 0; padding-top: 24px; }
-    .fresh-greeting .greeting-title { font-size: 28px; }
-    .fresh-greeting .greeting-sub { font-size: 16px; }
+    .greeting-block { width: min(560px, 100%); padding: 24px 20px; text-align: center; }
+    .greeting-eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 14px; min-height: 17px; }
+    .greeting-title { margin: 0 0 8px; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+    .greeting-sub { margin: 0 0 24px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+    .suggestions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .suggestions.tools { grid-template-columns: 1fr 1fr; }
+    .greeting-block form#welcome-form { width: 100%; margin: 16px 0; text-align: left; }
+    .suggestions form { display: grid; margin: 0; }
+    .fresh-greeting { margin: auto auto 0; padding-bottom: 0; }
+    .fresh-greeting .suggestions { margin-bottom: 24px; }
     .chat-area.is-fresh main { flex: 0 0 auto; overflow: visible; }
     .chat-area.is-fresh #chat-box { padding: 0; }
     .chat-area.is-fresh .legal-note { margin-top: auto; }
@@ -352,21 +355,25 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
+      border-radius: 12px;
+      min-height: 48px;
+      padding: 10px 16px;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: left;
       cursor: pointer;
       font-family: inherit;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
       transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
+    .suggestion-chip.minor { background: transparent; color: var(--muted); }
     .suggestion-chip:hover, .suggestion-chip:focus-visible {
       background: var(--accent-tint);
       border-color: var(--accent);
       color: var(--accent-hover);
       outline: none;
     }
+    .suggestion-chip:focus-visible { box-shadow: 0 0 0 3px var(--accent-tint), 0 0 0 4px var(--accent); }
 
     .sidebar-footer {
       flex-shrink: 0;
@@ -444,12 +451,12 @@
     #chat-box {
       width: min(720px, 100%);
       margin: 0 auto;
-      padding: 24px 20px 8px;
+      padding: 28px 20px 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 26px;
     }
-    .message { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .message { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 
     .message.is-new { animation: message-in .22s ease-out both; }
     @keyframes message-in {
@@ -465,14 +472,16 @@
     .bubble { min-width: 0; overflow-wrap: anywhere; }
     .bubble.rich > :first-child { margin-top: 0; }
     .bubble.rich > :last-child { margin-bottom: 0; }
-    .bubble.rich p { margin: 0 0 10px; }
-    .bubble.rich ul, .bubble.rich ol { margin: 0 0 10px; padding-left: 22px; }
-    .bubble.rich li { margin: 3px 0; }
+    .bubble.rich p { margin: 0 0 12px; }
+    .bubble.rich ul, .bubble.rich ol { margin: 0 0 12px; padding-left: 24px; }
+    .bubble.rich li { margin: 6px 0; padding-left: 2px; }
     .bubble.rich h4, .bubble.rich h5, .bubble.rich h6 {
-      margin: 14px 0 6px;
-      font-size: 14px;
+      margin: 22px 0 8px;
+      font-size: 17px;
       font-weight: 600;
+      line-height: 1.35;
     }
+    .bubble.rich h6 { font-size: 16px; }
     .bubble.rich code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.92em;
@@ -495,14 +504,16 @@
     .message.user .bubble {
       background: var(--accent-tint);
       color: var(--text);
-      border-radius: 8px;
-      padding: 10px 14px;
+      border-radius: 16px 16px 4px 16px;
+      padding: 10px 16px;
       line-height: 1.5;
       white-space: pre-wrap;
       max-width: 80%;
     }
 
+    .waiting { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
     .thinking-dots {
+      flex-shrink: 0;
       display: inline-flex;
       gap: 4px;
       align-items: center;
@@ -573,7 +584,7 @@
       .feedback-choices button, .feedback-more button { transition: none; }
     }
 
-    form#chat-form {
+    :is(form#chat-form, form#welcome-form) {
       width: min(720px, 100%);
       margin: 0 auto;
       padding: 8px 14px 12px 18px;
@@ -586,7 +597,7 @@
       background: var(--surface);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     }
-    form#chat-form:focus-within {
+    :is(form#chat-form, form#welcome-form):focus-within {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-tint);
     }
@@ -604,12 +615,12 @@
       background: transparent;
       color: var(--text);
       font: inherit;
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.45;
     }
     textarea:focus { outline: none; }
 
-    #send-btn {
+    :is(#send-btn, #welcome-send) {
       flex-shrink: 0;
       align-self: flex-end;
       width: 34px;
@@ -629,8 +640,8 @@
       cursor: pointer;
       font-family: inherit;
     }
-    #send-btn:hover { background: var(--accent-hover); }
-    #send-btn:disabled { opacity: .4; cursor: not-allowed; }
+    :is(#send-btn, #welcome-send):hover { background: var(--accent-hover); }
+    :is(#send-btn, #welcome-send):disabled { opacity: .4; cursor: not-allowed; }
 
     .char-count {
       width: min(720px, 100%);
@@ -724,19 +735,19 @@
       flex-shrink: 0;
     }
 
-    .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, #send-btn {
+    .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, :is(#send-btn, #welcome-send) {
       transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease;
     }
 
-    #send-btn:active:not(:disabled) { transform: scale(0.92); }
+    :is(#send-btn, #welcome-send):active:not(:disabled) { transform: scale(0.92); }
     .suggestion-chip:active { transform: translateY(1px); }
 
     @media (prefers-reduced-motion: reduce) {
-      .message.is-new { animation: none; }
-      .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, #send-btn {
+      .message.is-new, .thinking-dots .dot { animation: none; }
+      .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, :is(#send-btn, #welcome-send) {
         transition: none;
       }
-      #send-btn:active:not(:disabled), .suggestion-chip:active { transform: none; }
+      :is(#send-btn, #welcome-send):active:not(:disabled), .suggestion-chip:active { transform: none; }
     }
 
     .warning {
@@ -758,6 +769,15 @@
     }
     .flash.success { background: var(--success-tint); color: var(--success); }
     .flash.error { background: var(--error-tint); color: var(--error); }
+    .flash.waiting-reply { background: var(--accent-tint); color: var(--text); }
+    #chat-box .flash { width: 100%; margin: 0; font-size: 14px; line-height: 1.5; }
+    .retry-btn {
+      display: block; min-height: 40px; margin-top: 10px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid currentColor; background: transparent; color: inherit;
+      font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .retry-btn:hover { background: var(--surface); }
+    .retry-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     a { color: var(--accent); }
     .sr-only {
       position: absolute;
@@ -825,9 +845,19 @@
       .row-menu-trigger { display: inline-flex; min-width: 44px; min-height: 44px; }
       .row-menu-panel { position: static; flex-basis: 100%; width: 100%; box-shadow: none; }
       .chat-area { min-height: 0; }
-      #chat-box { padding: 14px 14px 8px; }
-      form#chat-form { padding: 6px 10px 10px 14px; }
-      .greeting-title { font-size: 22px; }
+      #chat-box { padding: 20px 16px; }
+      .chat-area > .composer { width: calc(100% - 20px); }
+      :is(form#chat-form, form#welcome-form) { padding: 6px 10px 10px 14px; }
+      .greeting-block { padding: 20px 16px; }
+      .greeting-title { font-size: 24px; }
+      .suggestions { grid-template-columns: 1fr; gap: 8px; }
+      .message.user .bubble { max-width: 88%; }
+    }
+    @media (max-width: 700px) and (max-height: 640px) {
+      .fresh-greeting .greeting-eyebrow, .fresh-greeting .greeting-sub { display: none; }
+      .fresh-greeting { padding-top: 10px; }
+      .fresh-greeting .suggestions { gap: 6px; margin: 12px 0; }
+      .fresh-greeting .suggestion-chip { min-height: 44px; padding: 8px 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .sidebar, .chats-backdrop { transition: none; }
@@ -979,7 +1009,14 @@
       {% if active_conversation_id %}
         {% if not messages %}
           <div class="greeting-block fresh-greeting" id="fresh-greeting">
-            {{ greeting() }}
+            {{ greeting(new_user=new_user) }}
+            {% if new_user %}
+              <div class="suggestions">
+                <button type="button" class="suggestion-chip" data-ask="{{ _("My landlord won't fix something in my apartment. What are my rights and next steps?") }}">{{ _("My landlord won't fix something") }}</button>
+                <button type="button" class="suggestion-chip" data-ask="{{ _("I got an eviction notice. What should I do?") }}">{{ _("I got an eviction notice") }}</button>
+                <button type="button" class="suggestion-chip" data-ask="{{ _("I have a question about my security deposit.") }}">{{ _("Security deposit question") }}</button>
+              </div>
+            {% endif %}
           </div>
         {% endif %}
         <main>
@@ -1037,7 +1074,7 @@
         <main class="empty-state">
 
           <div class="greeting-block">
-            {{ greeting(show_date=true) }}
+            {{ greeting(show_date=true, new_user=new_user) }}
             <form class="continue-form" method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form data-continue-form hidden>
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
               <input type="hidden" name="title" value="{{ _("My building") }}" data-continue-title>
@@ -1045,8 +1082,6 @@
               <button type="submit" class="suggestion-chip continue-chip" data-continue-button>{{ _("Continue with your building") }}</button>
             </form>
             <div class="suggestions">
-              <a class="suggestion-chip" href="{{ url_for('main.home', chip='look_up_street') }}">{{ _("Look up my street") }}</a>
-              <a class="suggestion-chip" href="{{ url_for('main.resources', chip='free_help') }}">{{ _("Free help near me") }}</a>
               <form method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="title" value="{{ _("Repairs and heat") }}">
@@ -1065,6 +1100,17 @@
                 <input type="hidden" name="chip" value="deposit">
                 <button type="submit" class="suggestion-chip" data-prompt="{{ _("I have a question about my security deposit.") }}">{{ _("Security deposit question") }}</button>
               </form>
+            </div>
+            <form id="welcome-form" method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <label for="welcome-input" class="sr-only">{{ _("Message input") }}</label>
+              <textarea id="welcome-input" rows="1" placeholder="{{ _("Message") }} {{ product_name }}" required></textarea>
+              <button id="welcome-send" type="submit" aria-label="{{ _("Send message") }}" {% if not ai_ready %}disabled{% endif %}>&#8593;</button>
+              <p class="flash error" id="welcome-error" role="alert" hidden></p>
+            </form>
+            <div class="suggestions tools">
+              <a class="suggestion-chip minor" href="{{ url_for('main.home', chip='look_up_street') }}">{{ _("Look up my street") }}</a>
+              <a class="suggestion-chip minor" href="{{ url_for('main.resources', chip='free_help') }}">{{ _("Free help near me") }}</a>
             </div>
           </div>
         </main>
@@ -1617,7 +1663,14 @@
       let pending = null;
       let pendingTitle = "";
       try {
-        if (continueForm) sessionStorage.removeItem("pendingChatArmedAt");
+        if (continueForm) {
+          const typedAt = Number(sessionStorage.getItem("pendingChatArmedAt") || 0);
+          if (sessionStorage.getItem("pendingChatTyped") && !(Date.now() - typedAt < 120000)) {
+            sessionStorage.removeItem("pendingChatTyped");
+            sessionStorage.removeItem("pendingChatPrompt");
+          }
+          sessionStorage.removeItem("pendingChatArmedAt");
+        }
         pending = sessionStorage.getItem("pendingChatPrompt");
         pendingTitle = sessionStorage.getItem("pendingChatTitle") || "";
       } catch (error) {
@@ -1652,6 +1705,51 @@
         }
       });
     });
+
+    const welcomeForm = document.getElementById("welcome-form");
+    if (welcomeForm) {
+      const welcomeInput = document.getElementById("welcome-input");
+      const welcomeSend = document.getElementById("welcome-send");
+      const grow = () => {
+        welcomeInput.style.height = "auto";
+        welcomeInput.style.height = welcomeInput.scrollHeight + "px";
+      };
+      welcomeInput.addEventListener("input", grow);
+      welcomeInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+          event.preventDefault();
+          if (!welcomeSend.disabled) welcomeForm.requestSubmit();
+        }
+      });
+      try {
+        const unsent = sessionStorage.getItem("pendingChatTyped");
+        sessionStorage.removeItem("pendingChatTyped");
+        if (unsent) {
+          sessionStorage.removeItem("pendingChatPrompt");
+          document.querySelector("[data-continue-form]").hidden = true;
+          welcomeInput.value = unsent;
+          grow();
+        }
+      } catch (error) {
+
+      }
+      welcomeForm.addEventListener("submit", (event) => {
+        const text = welcomeInput.value.trim();
+        try {
+          if (!text) throw new Error();
+          sessionStorage.setItem("pendingChatTyped", text);
+          sessionStorage.setItem("pendingChatPrompt", text);
+          sessionStorage.setItem("pendingChatArmedAt", String(Date.now()));
+        } catch (error) {
+          event.preventDefault();
+          welcomeSend.disabled = false;
+          if (!text) return;
+          const notice = document.getElementById("welcome-error");
+          notice.textContent = {{ gettext("Your browser is blocking this box. Start a new chat and type your message there.")|tojson }};
+          notice.hidden = false;
+        }
+      });
+    }
 
     document.querySelectorAll(".suggestion-chip[data-prompt]").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -1798,32 +1896,52 @@
         return wrapper;
       }
 
+      const WAITING_TEXT = [
+        [0, {{ gettext("Writing your reply…")|tojson }}],
+        [12, {{ gettext("Still writing. This can take up to a minute.")|tojson }}],
+        [40, {{ gettext("Taking longer than usual. Please keep this page open.")|tojson }}],
+      ];
+
       function renderThinking() {
         const wrapper = document.createElement("div");
         wrapper.className = "message assistant is-new";
 
         const label = document.createElement("span");
         label.className = "label";
-        label.textContent = "Assistant";
+        label.textContent = {{ gettext("Assistant")|tojson }};
 
         const body = document.createElement("div");
-        body.className = "bubble";
+        body.className = "bubble waiting";
         const dots = document.createElement("span");
         dots.className = "thinking-dots";
-        dots.setAttribute("role", "status");
-        dots.setAttribute("aria-label", {{ gettext("Assistant is thinking")|tojson }});
+        dots.setAttribute("aria-hidden", "true");
         for (let i = 0; i < 3; i++) {
           const dot = document.createElement("span");
           dot.className = "dot";
           dots.appendChild(dot);
         }
+        const waitingText = document.createElement("span");
+        waitingText.setAttribute("role", "status");
         body.appendChild(dots);
+        body.appendChild(waitingText);
 
         wrapper.appendChild(label);
         wrapper.appendChild(body);
         chatBox.appendChild(wrapper);
+        WAITING_TEXT.forEach(([seconds, text]) => {
+          setTimeout(() => { if (wrapper.isConnected) waitingText.textContent = text; }, seconds * 1000);
+        });
         scrollChatToBottom();
         return wrapper;
+      }
+
+      function addRetryButton(notice, text, action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "retry-btn";
+        button.textContent = text;
+        button.addEventListener("click", action);
+        notice.appendChild(button);
       }
 
       let requestPending = false;
@@ -1950,7 +2068,9 @@
               const payload = await response.json();
               if (typeof payload.error === "string") message = payload.error;
             }
-            throw new Error(message);
+            const failure = new Error(message);
+            failure.canRetry = response.status >= 500 || response.status === 429;
+            throw failure;
           }
 
           if (contentType && contentType.includes("application/pdf")) {
@@ -1990,10 +2110,9 @@
           requestError.setAttribute("role", "alert");
           requestError.textContent = (error instanceof TypeError ? SLOW_REPLY_MESSAGE : error.message) || {{ gettext("Connection interrupted. Your message is still below; please try again.")|tojson }};
           if (requestError.textContent === SLOW_REPLY_MESSAGE) {
-            const reload = document.createElement("a");
-            reload.href = window.location.href;
-            reload.textContent = " " + {{ gettext("Reload")|tojson }};
-            requestError.appendChild(reload);
+            addRetryButton(requestError, {{ gettext("Check for the reply")|tojson }}, () => window.location.reload());
+          } else if (error.canRetry !== false) {
+            addRetryButton(requestError, {{ gettext("Try again")|tojson }}, () => chatForm.requestSubmit());
           }
           chatBox.appendChild(requestError);
           scrollChatToBottom();
@@ -2014,6 +2133,31 @@
         if (input) input.value = title;
       }
 
+      const lastTurn = chatBox.lastElementChild;
+      if (lastTurn && lastTurn.classList.contains("user") && !sendBtn.disabled) {
+        const unanswered = lastTurn.querySelector(".bubble").textContent;
+        requestError = document.createElement("p");
+        requestError.className = "flash waiting-reply";
+        requestError.textContent = {{ gettext("This message has no reply yet. If you just sent it, wait a minute and reload the page first.")|tojson }};
+        addRetryButton(requestError, {{ gettext("Try again")|tojson }}, () => {
+          messageInput.value = unanswered;
+          autoGrowMessageInput();
+          chatForm.requestSubmit();
+        });
+        chatBox.appendChild(requestError);
+        jumpChatToBottom();
+      }
+
+      document.querySelectorAll("[data-ask]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          if (requestPending || sendBtn.disabled) return;
+          messageInput.value = chip.dataset.ask;
+          autoGrowMessageInput();
+          updateCharCount();
+          chatForm.requestSubmit();
+        });
+      });
+
       if (chatBox && chatBox.children.length === 0) {
         let pendingPrompt = null;
         try {
@@ -2023,6 +2167,7 @@
             sessionStorage.removeItem("pendingChatPrompt");
             sessionStorage.removeItem("pendingChatTitle");
           }
+          sessionStorage.removeItem("pendingChatTyped");
           sessionStorage.removeItem("pendingChatArmedAt");
         } catch (error) {
           pendingPrompt = null;

@@ -485,7 +485,7 @@ class NoNewCookiesOrScriptsTests(_Case):
                 self.assertIsNone(re.search(r"<(?:img|iframe|link)[^>]+(?:src|href)\s*=\s*[\"']https?://", source))
                 self.assertNotIn("document.cookie", source)
                 for stored in re.findall(r"(?:localStorage|sessionStorage)\.setItem\(\s*[\"']([^\"']+)", source):
-                    self.assertIn(stored, {"theme", "pendingChatPrompt", "pendingChatTitle", "pendingChatArmedAt"}, name)
+                    self.assertIn(stored, {"theme", "pendingChatPrompt", "pendingChatTyped", "pendingChatTitle", "pendingChatArmedAt"}, name)
                 self.assertNotIn("fingerprint", source.lower())
 
 

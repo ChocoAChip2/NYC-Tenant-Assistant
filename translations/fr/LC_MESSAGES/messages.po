@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SideKick Tidbit VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 16:49-0500\n"
+"POT-Creation-Date: 2026-12-30 17:09-0500\n"
 "PO-Revision-Date: 2026-10-11 17:36-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -345,9 +345,6 @@ msgstr ""
 msgid "Assistant"
 msgstr ""
 
-msgid "Assistant is thinking"
-msgstr ""
-
 #. RULES
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -462,6 +459,9 @@ msgid ""
 msgstr ""
 
 msgid "Check each one's chapter to find yours."
+msgstr ""
+
+msgid "Check for the reply"
 msgstr ""
 
 msgid "Check the address"
@@ -773,9 +773,6 @@ msgstr ""
 msgid "Draft a landlord message"
 msgstr ""
 
-msgid "Echo Place, Fordham or 10457"
-msgstr ""
-
 msgid "Edit details"
 msgstr ""
 
@@ -875,6 +872,9 @@ msgid "First name"
 msgstr ""
 
 msgid "Floor"
+msgstr ""
+
+msgid "For example: Echo Place, Fordham or 10457"
 msgstr ""
 
 msgid ""
@@ -1739,6 +1739,9 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+msgid "Pick a topic to start, or ask in your own words."
+msgstr ""
+
 msgid "Please check your date of birth."
 msgstr ""
 
@@ -1836,9 +1839,6 @@ msgstr ""
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid "Regular mail"
-msgstr ""
-
-msgid "Reload"
 msgstr ""
 
 msgid "Reload this chat and try again."
@@ -2192,6 +2192,9 @@ msgstr ""
 msgid "Still a problem? You can challenge it and HPD will re-inspect."
 msgstr ""
 
+msgid "Still writing. This can take up to a minute."
+msgstr ""
+
 #. TRANSLATABLE
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -2199,6 +2202,9 @@ msgid "Street address"
 msgstr ""
 
 msgid "Street, neighborhood or ZIP code"
+msgstr ""
+
+msgid "Taking longer than usual. Please keep this page open."
 msgstr ""
 
 msgid "Talk this through"
@@ -2384,6 +2390,11 @@ msgstr ""
 msgid "This is usually brief. Please try again in a minute."
 msgstr ""
 
+msgid ""
+"This message has no reply yet. If you just sent it, wait a minute and "
+"reload the page first."
+msgstr ""
+
 msgid "This only takes a moment."
 msgstr ""
 
@@ -2443,6 +2454,9 @@ msgid "Too many wrong codes. Please start again."
 msgstr ""
 
 msgid "Try a number like 27-2005 or 235-b."
+msgstr ""
+
+msgid "Try again"
 msgstr ""
 
 msgid "Try again in a minute, or read it on"
@@ -2607,6 +2621,9 @@ msgstr ""
 msgid "Welcome to %(product)s"
 msgstr ""
 
+msgid "What can I help you with?"
+msgstr ""
+
 msgid "What do these mean for you?"
 msgstr ""
 
@@ -2711,6 +2728,9 @@ msgstr ""
 msgid "Working late"
 msgstr ""
 
+msgid "Writing your reply…"
+msgstr ""
+
 msgid "YYYY-MM-DD or YYYY-MM"
 msgstr ""
 
@@ -2797,6 +2817,11 @@ msgid "Your account is scheduled for deletion."
 msgstr ""
 
 msgid "Your account keeps working until then. Cancel from this page."
+msgstr ""
+
+msgid ""
+"Your browser is blocking this box. Start a new chat and type your message"
+" there."
 msgstr ""
 
 msgid "Your building:"
@@ -3046,5 +3071,26 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Street"
+#~ msgstr ""
+
+#~ msgid "Assistant is thinking"
+#~ msgstr ""
+
+#~ msgid "Ask something else"
+#~ msgstr ""
+
+#~ msgid "Echo Place, Fordham or 10457"
+#~ msgstr ""
+
+#~ msgid "Reading your message…"
+#~ msgstr ""
+
+#~ msgid "Reload"
+#~ msgstr ""
+
+#~ msgid "Still writing. A detailed answer can take up to a minute."
+#~ msgstr ""
+
+#~ msgid "This one is taking longer than usual. Please keep this page open."
 #~ msgstr ""
 

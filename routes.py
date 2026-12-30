@@ -1108,8 +1108,13 @@ def chat():
         )
         _name_older_conversation(supabase_service, user_client, active, session["user_id"], messages)
 
+    # Nothing asked yet: no chats, or only the empty one now open.
+    new_user = not archived_conversations and not messages and all(
+        c.get("id") == conversation_id for c in conversations)
+
     return render_template(
         "chat.html",
+        new_user=new_user,
         user_email=session["user_email"],
         first_name=session.get("first_name"),
         ai_ready=get_ai_service().is_ready(),
