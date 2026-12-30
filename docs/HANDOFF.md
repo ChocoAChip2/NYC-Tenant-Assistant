@@ -3,6 +3,15 @@
 Updated: 2026-10-12 (America/New_York). Status is taken from git, `log/`, the live site and the dashboards, as recorded under Verification.
 Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up to #69 are merged and `6fc29f7` (PR #67) was the deployed commit on Render when the 2026-10-11 diagnostic pass ran; its fixes are in `log/2026-10-11-diagnostic-pass.txt`.
 
+## Dec 30 2026 meeting changes (branch `claude/meeting-2026-12-30`, not merged)
+
+This section is current; the rest of this file dates from 2026-10-12, before PRs #70 to #84.
+
+- One commit each, from `main` at `88c6b82`: slow replies reach the backup model; area search by ZIP code, neighborhood or borough; feedback card polish; chat screen and new-user start; reply tone. Details: `log/2026-12-30-*.txt`. No migration, dependency or setting changes.
+- Decided: replies are not streamed yet (what it would need is at the end of `docs/frontend/chat-page.md`). The community board waits for a layout; newsletter and social posting are separate.
+- Still to check, with a Gemini key: real replies in the new tone, and "Gemini model ... skipped after" lines in Render's logs once deployed.
+- PR #77 (`fix/current-flow-debugging`) is open separately and is not included.
+
 ## Diagnostic pass, 2026-10-11 (owner: fixes allowed; code only)
 
 - **Fixed in code** (see the log): real addresses on spelled-out ordinal streets ("400 First Avenue", "350 Fifth Avenue") were 404s; focus did not move into the phone chat drawer; `citation_guard` WARNING lines quoted the reply; webhook alerts carried exception text; the gunicorn access log kept `?address=` query strings and Referers; Settings offered sign-in codes that can't be delivered yet (now behind `SIGN_IN_CODES_ENABLED`); login fields lacked autocomplete hints.
