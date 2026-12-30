@@ -44,6 +44,27 @@ REPLY_THINKING = "low"
 HELPER_THINKING = "minimal"
 
 
+# 2026-11-08, Render's logs: gemini-3.8-flash answered every reply with 429
+# "You exceeded your current quota" (the key's free-tier limit), sometimes
+# only after ~40 s, so replies took 45 s while the next model answered in
+# 4 s. A model that reports its quota used up is left alone for this long
+# by every request in this process.
+QUOTA_COOLDOWN_SECONDS = 600
+_resting: dict[str, float] = {}
+
+
+def _rest(model_name: str) -> None:
+    _resting[model_name] = time.monotonic() + QUOTA_COOLDOWN_SECONDS
+
+
+def _in_order(models) -> list[str]:
+    """The models to try: rested ones first, those over quota last (still
+    tried if nothing else answers, in case the quota came back)."""
+    now = time.monotonic()
+    ready = [m for m in models if _resting.get(m, 0) <= now]
+    return ready + [m for m in models if m not in ready]
+
+
 def _thinking(model_name: str, level: str) -> dict:
     """The thinking setting each model family understands.
 
@@ -339,7 +360,7 @@ class AIService:
 
         last_error = None
         started = time.monotonic()
-        for model_name in FALLBACK_MODELS:
+        for model_name in _in_order(FALLBACK_MODELS):
             if last_error is not None and time.monotonic() - started > REPLY_DEADLINE_SECONDS:
                 break  # a tenant has waited long enough; say so instead of trying more models
             for attempt in range(_SERVER_ERROR_RETRIES_PER_MODEL + 1):
@@ -356,6 +377,7 @@ class AIService:
                         last_error = exc
                         break  # this model can't be used with this key -- retrying it won't help
                     if _is_rate_limited_error(exc):
+                        _rest(model_name)
                         _log_skipped(model_name, exc)
                         last_error = exc
                         break  # this model's quota is exhausted -- try the next model, don't hammer it
@@ -394,13 +416,15 @@ class AIService:
             "max_output_tokens": 200,
             "temperature": 0.2,
         }
-        for model_name in TITLE_MODELS:
+        for model_name in _in_order(TITLE_MODELS):
             try:
                 response = _generate(self.client, model_name, contents, config, HELPER_THINKING)
                 text = (response.text or "").strip()
                 if text:
                     return text
             except (ClientError, ServerError, httpx.TimeoutException) as exc:
+                if isinstance(exc, ClientError) and _is_rate_limited_error(exc):
+                    _rest(model_name)
                 _log_skipped(model_name, exc)
                 continue
         return ""
@@ -423,13 +447,15 @@ class AIService:
             "temperature": 0,
             "response_mime_type": "application/json",
         }
-        for model_name in TITLE_MODELS:
+        for model_name in _in_order(TITLE_MODELS):
             try:
                 response = _generate(self.client, model_name, contents, config, HELPER_THINKING)
                 text = (response.text or "").strip()
                 if text:
                     return text
             except (ClientError, ServerError, httpx.TimeoutException) as exc:
+                if isinstance(exc, ClientError) and _is_rate_limited_error(exc):
+                    _rest(model_name)
                 _log_skipped(model_name, exc)
                 continue
         return ""
@@ -449,13 +475,15 @@ class AIService:
             "temperature": 0.2,
             "response_mime_type": "application/json",
         }
-        for model_name in FALLBACK_MODELS:
+        for model_name in _in_order(FALLBACK_MODELS):
             try:
                 response = _generate(self.client, model_name, contents, config, HELPER_THINKING)
                 text = (response.text or "").strip()
                 if text:
                     return text
             except (ClientError, ServerError, httpx.TimeoutException) as exc:
+                if isinstance(exc, ClientError) and _is_rate_limited_error(exc):
+                    _rest(model_name)
                 _log_skipped(model_name, exc)
                 continue
         return ""
