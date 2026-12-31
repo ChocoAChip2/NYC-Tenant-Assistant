@@ -17,6 +17,7 @@ import flask
 
 import area_service
 import building_service as bs
+import place_search
 import street_suggestions as ss
 from routes import main_bp
 from rate_limit import limiter
@@ -112,7 +113,7 @@ def fake_city(fail_street_list=False, extra_geo=None):
                 if f"borough='{code}'" in where and where.endswith(f"'% {street.replace(chr(39), chr(39) * 2)}'"):
                     return [{"bbl": "2028100045", "address": f"231 {street}", "zipcode": "10457"}]
             return []
-        if url == area_service.COMMUNITY_BOARDS_URL:
+        if url in (area_service.COMMUNITY_BOARDS_URL, place_search.NEIGHBORHOODS_URL):
             return []
         if any(url == layer for layer, _ in area_service.DISTRICT_LAYERS.values()):
             return {"features": []}

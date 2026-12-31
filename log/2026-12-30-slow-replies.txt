@@ -1,0 +1,34 @@
+2026-12-30  Slow or missing replies: reach the backup model in time
+
+Requirement (Dec 30 meeting): go to the next model after one slow failure,
+log each failure's error code, add tests. The cause was read from the code,
+so check it first.
+
+Cause (reproduced with the real google-genai 3.0.0 client against a local
+stand-in for Gemini, times scaled 1:20; not taken from a production log)
+1. The SDK sends our 40 s limit to Google (X-Server-Timeout), so a stuck
+   request comes back as 504 DEADLINE_EXCEEDED, a ServerError. The code
+   asked the same model again, without a log line. 40 + 1.5 + 40 s is past
+   the 70 s deadline, so the backup model was never asked.
+2. Found while checking: google-genai 3.0.0 sends requests with httpx2, not
+   httpx, and httpx2's errors are not httpx errors. When our own 40 s
+   timeout fired first, `except httpx.TimeoutException` didn't match: the
+   reply failed at once, no backup tried. Titles, "Your data" and summaries
+   had the same gap.
+
+Fixed (ai_service.py)
+- A ServerError after 10 s or more (SLOW_FAILURE_SECONDS), or any 504, goes
+  to the next model. A quick 503 still gets its one retry.
+- Timeouts from httpx and httpx2 are both caught, in replies and helpers.
+- Every failed attempt is logged: model, seconds, error type and code, and
+  whether it is retried. Never the question.
+
+Evidence
+- Before: 504 case failed after two waits on the first model; timeout case
+  failed with an uncaught httpx2.ReadTimeout. After: both answered by the
+  second model after one wait.
+- tests/test_ai_service_retry.py: 22 OK, including one through the real SDK
+  client with a transport that times out.
+
+Not checked: the live site or real Gemini. After a deploy, look for "Gemini
+model ... skipped after" in Render's logs.

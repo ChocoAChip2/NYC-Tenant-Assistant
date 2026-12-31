@@ -1,0 +1,24 @@
+2026-12-30  Reply tone: direct when frustrated, more explanation when confused
+
+Requirement (Dec 30 meeting): more direct and solution-focused when someone
+seems frustrated, more explanatory when they seem confused, no stock "I
+understand where you're coming from". Legal, citation and referral rules stay
+as they are.
+
+What: a TONE block under rule 2 of INTAKE_SYSTEM_PROMPT (ai_service.py).
+- Frustrated: the step most likely to work first, short, never a step they
+  already tried.
+- Confused: one idea at a time, terms and agencies explained, a different
+  explanation rather than the same one again.
+- No stock sympathy lines; no telling people how they feel.
+- It ends by saying tone never overrides the legal, source, disclaimer,
+  referral or form rules.
+
+Evidence: tests/test_prompt_tone.py. The rest of the prompt is identical to
+main at 88c6b82 (compared by hash).
+
+Not checked: real replies. No Gemini key on the machine used, so how the model
+follows this is untested. Worth trying before merging: "I've called 311 FIVE
+times and nobody does anything", "I don't get what HPD is or why I'd call
+them", and an angry message that mentions a court date (it must still say it
+is not a lawyer and give the referral list when asked).

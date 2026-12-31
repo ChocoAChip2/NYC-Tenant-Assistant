@@ -1,0 +1,39 @@
+2026-12-30  Chat screen: spacing, a start for new users, clearer waiting text
+
+Requirement (Dec 30 meeting): tidy spacing, type and hierarchy; a "What can I
+help you with?" start for new users; clearer waiting text while a reply is
+being written. No streaming yet; note what it would need.
+
+What (templates/chat.html, _greeting.html, routes.chat)
+- Reply headings are now larger than body text (they were smaller), lists and
+  messages have more room, the message box no longer touches the last message
+  or the screen edge on phones, and its text is 16px (below that iPhones zoom
+  in on focus). The stray divider in the header is gone.
+- New users see "What can I help you with?" and a tidy list of topics, on
+  /chat and in a first empty chat.
+- The welcome screen has a message box beside the topics, for everyone; it
+  starts a chat and sends the message.
+- The waiting dots now have words that change with time. A failed reply has a
+  "Try again" button, a late one "Check for the reply", and a chat reopened on
+  an unanswered message offers "Try again" (before, the text had to be typed
+  again).
+- The banner, the per-reply note and the footer wording and style are
+  unchanged.
+- Streaming: docs/frontend/chat-page.md, last section.
+
+Evidence
+- Headless Chrome against an in-memory app, light and dark, 390 px and
+  1280 px: new-user start, first empty chat, a conversation, waiting. Also
+  390x560. No script errors, no sideways scrolling.
+- A topic in an empty chat sent its question, and the waiting text changed at 12 s
+  and 40 s during a 44 s reply.
+- A message typed on the welcome screen (Enter, then the button) was sent in
+  its new chat and left nothing in the browser's storage. When the chat could
+  not be created, the text was back in the box.
+- Try again worked after an error and after a reload, and the message was
+  stored once each time. A 502 offers "Check for the reply"; an expired
+  session offers no retry.
+- Tab order runs top to bottom and controls show focus.
+- tests/test_chat_page_render.py (NewUserStartTests), tests/test_usage_counts.py.
+
+Not checked: a real phone, a screen reader.

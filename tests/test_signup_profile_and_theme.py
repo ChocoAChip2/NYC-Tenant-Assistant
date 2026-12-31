@@ -257,14 +257,14 @@ class GreetingTests(_Keys):
         with client.session_transaction() as session:
             session["first_name"] = "Ana"
         body = client.get("/chat").get_data(as_text=True)
-        self.assertIn(">Welcome, Ana</h1>", body)
+        self.assertIn(">Welcome, Ana</p>", body)
         self.assertIn('const firstName = "Ana";', body)
 
     def test_chat_falls_back_to_the_email_handle(self):
         client = _app(ChatFakeSupabase()).test_client()
         _logged_in_session(client)
         body = client.get("/chat").get_data(as_text=True)
-        self.assertIn(">Welcome, Tenant</h1>", body)
+        self.assertIn(">Welcome, Tenant</p>", body)
         self.assertIn('const firstName = "";', body)
 
 

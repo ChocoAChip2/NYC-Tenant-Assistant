@@ -20,9 +20,14 @@ an `X-CSRFToken` header.
   drag-to-resize corner handle, and an `input` handler sets
   `style.height = "auto"` then `= scrollHeight + "px"`. It grows to
   `max-height: 200px`, after which `overflow-y: auto` takes over.
-- **A "thinking" indicator** (three pulsing dots) is rendered the instant a
-  message is sent and removed the instant a reply or error arrives, so there
-  is never a silent gap where it looks like the click didn't register.
+- **A waiting line** (three pulsing dots and a few words) is rendered the
+  instant a message is sent and removed the instant a reply or error arrives.
+  The words change with time (`WAITING_TEXT`): "Writing your reply…",
+  "Still writing. This can take up to a minute." at 12 s, and at 40 s that it
+  is taking longer than usual and to keep the page open. They go by the clock, not by real progress,
+  so they must never claim a step that may not have happened ("Checking the
+  law…"). The text is a `role="status"`, so screen readers hear each change;
+  the dots are hidden from them and stay still under reduced motion.
 
 ### Character counter
 
@@ -179,6 +184,39 @@ like the Settings link beside it.
 
 ---
 
+## The start for new users (2026-12-30)
+
+Someone with nothing asked yet (`new_user` in `routes.chat`: no chats, or
+only the empty one that is open, and nothing archived) sees **"What can I help
+you with?"** as the heading, with the time-of-day greeting as the small line
+above it. On `/chat` the topics start a chat, as below. In a first, empty chat
+the topics (`data-ask`) fill the message box and send it there. Everyone else
+keeps the greeting described next. On phones under 640px tall the small lines
+are dropped so the message box stays on screen.
+
+### The message box on the welcome screen
+
+`/chat` has a box (`#welcome-form`) between the topics and the quieter "Look
+up my street" and "Free help near me", for new and returning users. There is
+no chat to send into yet, so it works like a topic: the text waits in
+`sessionStorage`, the form creates the chat, and the new page sends it. If the
+chat can't be created, the text (`pendingChatTyped`) is put back in the box.
+It is dropped after two minutes, so it doesn't greet the next person to sign
+in on a shared computer.
+It has no `maxlength`, so a long paste is never cut silently: the chat page
+says it is too long and keeps the text.
+
+### Trying again
+
+A failed reply shows **Try again**, which resends the text still in the box
+(not for errors that sending again can't fix, such as an expired session).
+A late one (gateway timeout, dropped connection) shows **Check for the
+reply**, which reloads: resending then could ask twice. After any reload, a
+chat whose last message has no answer says so and offers **Try again**; the
+server reuses that message instead of adding a second.
+
+---
+
 ## Time-of-day greeting
 
 Two screens show it, from one partial (`templates/_greeting.html`):
@@ -306,3 +344,27 @@ A completed PDF has a visible download link for the current page in addition to 
 automatic download. Object URLs are released when leaving the page, except when the
 browser preserves the page in its back/forward cache. The PDF is not yet a persisted
 artifact and cannot be re-downloaded from a fresh page load without regeneration.
+
+## What streaming replies would need (not built)
+
+Decided Dec 30 2026: not yet, because citations are checked on the full reply.
+
+- **Checking.** `citation_guard.check` needs the whole reply to resolve
+  `[S1]` markers and compare numbers with the sources. Either hold text back
+  until each sentence passes a per-sentence check, or show it marked as a
+  draft and replace it with the checked version. The second briefly shows a
+  number that may then be removed; that is an owner decision.
+- **RA-81 hand-off.** That reply is raw JSON and must never be shown: hold the
+  start of every reply until it is clearly not JSON.
+- **Fallback.** Another model can only take over before the first words are
+  shown; after that a failure needs "reply interrupted" and a retry.
+- **Transport.** `/chat/message` would send events instead of one JSON body
+  (read with `fetch`, to keep the CSRF header), with errors, title, sources
+  and the feedback offer as a last event. Each open stream holds a server
+  worker, so the Gunicorn worker type and count on Render need checking, and
+  that nothing in front of the app buffers the response.
+- **Saving.** Store the checked reply once, at the end, even if the tenant
+  has left the page.
+- **Display.** Markdown is rendered and escaped on the server; show plain text
+  while streaming and swap in `reply_html` at the end. Announce the finished
+  reply once to screen readers, not every piece.

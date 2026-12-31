@@ -1,0 +1,1860 @@
+{
+"source": "NYC Open Data hm78-6dwm and 64uk-42ks, captured 2026-12-30; tax-lot rows are every 12th block group of ZIP 10457",
+"nta": [
+{
+"ntaname": "Fordham Heights",
+"boroname": "Bronx",
+"boroct2020": "2023702"
+},
+{
+"ntaname": "Fordham Heights",
+"boroname": "Bronx",
+"boroct2020": "2023703"
+},
+{
+"ntaname": "Fordham Heights",
+"boroname": "Bronx",
+"boroct2020": "2023704"
+},
+{
+"ntaname": "Fordham Heights",
+"boroname": "Bronx",
+"boroct2020": "2023900"
+},
+{
+"ntaname": "Fordham Heights",
+"boroname": "Bronx",
+"boroct2020": "2038301"
+},
+{
+"ntaname": "Fordham Heights",
+"boroname": "Bronx",
+"boroct2020": "2038303"
+},
+{
+"ntaname": "Fordham Heights",
+"boroname": "Bronx",
+"boroct2020": "2039902"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2025300"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2025500"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2025700"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2026100"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2026300"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2026500"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2026900"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2039901"
+},
+{
+"ntaname": "University Heights (North)-Fordham",
+"boroname": "Bronx",
+"boroct2020": "2040100"
+},
+{
+"ntaname": "Westchester Square",
+"boroname": "Bronx",
+"boroct2020": "2009600"
+},
+{
+"ntaname": "Westchester Square",
+"boroname": "Bronx",
+"boroct2020": "2020000"
+},
+{
+"ntaname": "Westchester Square",
+"boroname": "Bronx",
+"boroct2020": "2020200"
+},
+{
+"ntaname": "Westchester Square",
+"boroname": "Bronx",
+"boroct2020": "2020400"
+},
+{
+"ntaname": "Westchester Square",
+"boroname": "Bronx",
+"boroct2020": "2020601"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2022401"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2022403"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2022404"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2022800"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2023000"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2023200"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2023600"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2023800"
+},
+{
+"ntaname": "Pelham Parkway-Van Nest",
+"boroname": "Bronx",
+"boroct2020": "2024000"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3022700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3022900"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3023300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3023500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3024100"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3024300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3024500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3024700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3024900"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3025100"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3025300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3025500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3025700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3025901"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3025902"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3026100"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3026300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3026500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3026700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3026900"
+},
+{
+"ntaname": "Bedford-Stuyvesant (West)",
+"boroname": "Brooklyn",
+"boroct2020": "3123700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3027100"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3027300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3027500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3027700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3027900"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3028100"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3028300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3028501"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3028502"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3028700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3028900"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3029100"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3029300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3029500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3029700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3029900"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3037500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3037700"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3037900"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3038100"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3038300"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3038500"
+},
+{
+"ntaname": "Bedford-Stuyvesant (East)",
+"boroname": "Brooklyn",
+"boroct2020": "3038700"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3113400"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3114400"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3115000"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3115200"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3115600"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3115800"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3116000"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3116200"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3116400"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3116600"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3119200"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3119400"
+},
+{
+"ntaname": "East New York (North)",
+"boroname": "Brooklyn",
+"boroct2020": "3119800"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3107800"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3109800"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3110400"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3110600"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3111000"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3111600"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3111800"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3112000"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3112200"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3112400"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3112600"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3112800"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3113000"
+},
+{
+"ntaname": "East New York-New Lots",
+"boroname": "Brooklyn",
+"boroct2020": "3113200"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3118600"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3118800"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3119000"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3119600"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3120000"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3120200"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3120801"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3120802"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3120803"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3121000"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3121400"
+},
+{
+"ntaname": "East New York-City Line",
+"boroname": "Brooklyn",
+"boroct2020": "3122000"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3004500"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3004700"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3004900"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3005100"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3005301"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3005302"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3005303"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3005900"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3006300"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3006500"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3006700"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3006902"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3007100"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3007500"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3007700"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3008500"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3011700"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3011901"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3011902"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3012100"
+},
+{
+"ntaname": "Carroll Gardens-Cobble Hill-Gowanus-Red Hook",
+"boroname": "Brooklyn",
+"boroct2020": "3012700"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1006200"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1006600"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1007001"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1007002"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1007200"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1007800"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1008000"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1008601"
+},
+{
+"ntaname": "Murray Hill-Kips Bay",
+"boroname": "Manhattan",
+"boroct2020": "1008800"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4086300"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4088903"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4104700"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4105900"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4114100"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4114700"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4115100"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4115500"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4115700"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4115900"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4116301"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4116302"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4116700"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4117100"
+},
+{
+"ntaname": "Murray Hill-Broadway Flushing",
+"boroname": "Queens",
+"boroct2020": "4117500"
+}
+],
+"zip_10457": [
+{
+"borough": "BX",
+"block": "2784",
+"council": "16",
+"cd": "204",
+"zipcode": "10457",
+"policeprct": "44",
+"schooldist": "9",
+"landuse": "1",
+"zonedist1": "R7-1",
+"n": "5",
+"unitsres": "10",
+"latitude": "40.8388487200000000",
+"longitude": "-73.9091366000000000"
+},
+{
+"borough": "BX",
+"block": "2790",
+"council": "15",
+"cd": "204",
+"zipcode": "10457",
+"policeprct": "44",
+"schooldist": "9",
+"landuse": "4",
+"zonedist1": "R7-1",
+"n": "1",
+"unitsres": "21",
+"latitude": "40.8436306000000000",
+"longitude": "-73.9051407000000000"
+},
+{
+"borough": "BX",
+"block": "2791",
+"council": "15",
+"cd": "204",
+"zipcode": "10457",
+"policeprct": "44",
+"schooldist": "9",
+"landuse": "4",
+"zonedist1": "R7-1",
+"n": "2",
+"unitsres": "55",
+"latitude": "40.8443148500000000",
+"longitude": "-73.9060740000000000"
+},
+{
+"borough": "BX",
+"block": "2792",
+"council": "15",
+"cd": "204",
+"zipcode": "10457",
+"policeprct": "44",
+"schooldist": "9",
+"landuse": "11",
+"zonedist1": "R8",
+"n": "2",
+"unitsres": "0",
+"latitude": "40.8435144500000000",
+"longitude": "-73.9073961000000000"
+},
+{
+"borough": "BX",
+"block": "2795",
+"council": "14",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "2",
+"zonedist1": "R8",
+"n": "6",
+"unitsres": "169",
+"latitude": "40.8460190666666667",
+"longitude": "-73.9086275333333333"
+},
+{
+"borough": "BX",
+"block": "2797",
+"council": "14",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "4",
+"zonedist1": "R8",
+"n": "2",
+"unitsres": "6",
+"latitude": "40.8465249000000000",
+"longitude": "-73.9067865500000000"
+},
+{
+"borough": "BX",
+"block": "2799",
+"council": "14",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "10",
+"zonedist1": "R7-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8457385000000000",
+"longitude": "-73.9050473000000000"
+},
+{
+"borough": "BX",
+"block": "2801",
+"council": "14",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "5",
+"zonedist1": "R8",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8481579000000000",
+"longitude": "-73.9067101000000000"
+},
+{
+"borough": "BX",
+"block": "2803",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "10",
+"zonedist1": "R7-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8482726000000000",
+"longitude": "-73.9026834000000000"
+},
+{
+"borough": "BX",
+"block": "2810",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "1",
+"zonedist1": "R8",
+"n": "1",
+"unitsres": "1",
+"latitude": "40.8501458000000000",
+"longitude": "-73.9042566000000000"
+},
+{
+"borough": "BX",
+"block": "2812",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "2",
+"zonedist1": "R8",
+"n": "3",
+"unitsres": "49",
+"latitude": "40.8511132666666667",
+"longitude": "-73.9035937666666667"
+},
+{
+"borough": "BX",
+"block": "2814",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "4",
+"zonedist1": "R8",
+"n": "8",
+"unitsres": "253",
+"latitude": "40.8508376500000000",
+"longitude": "-73.9019621625000000"
+},
+{
+"borough": "BX",
+"block": "2820",
+"council": "16",
+"cd": "204",
+"zipcode": "10457",
+"policeprct": "44",
+"schooldist": "9",
+"landuse": "2",
+"zonedist1": "R7-1",
+"n": "4",
+"unitsres": "35",
+"latitude": "40.8419843500000000",
+"longitude": "-73.9100727500000000"
+},
+{
+"borough": "BX",
+"block": "2823",
+"council": "15",
+"cd": "204",
+"zipcode": "10457",
+"policeprct": "44",
+"schooldist": "9",
+"landuse": "3",
+"zonedist1": "R8",
+"n": "2",
+"unitsres": "180",
+"latitude": "40.8442663500000000",
+"longitude": "-73.9106732500000000"
+},
+{
+"borough": "BX",
+"block": "2826",
+"council": "14",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "4",
+"zonedist1": "R8",
+"n": "1",
+"unitsres": "29",
+"latitude": "40.8472940000000000",
+"longitude": "-73.9075210000000000"
+},
+{
+"borough": "BX",
+"block": "2888",
+"council": "15",
+"cd": "204",
+"zipcode": "10457",
+"policeprct": "44",
+"schooldist": "9",
+"landuse": "8",
+"zonedist1": "R8",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8423403000000000",
+"longitude": "-73.9047124000000000"
+},
+{
+"borough": "BX",
+"block": "2890",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "2",
+"zonedist1": "R7-1",
+"n": "3",
+"unitsres": "19",
+"latitude": "40.8456412333333333",
+"longitude": "-73.9036053000000000"
+},
+{
+"borough": "BX",
+"block": "2892",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "3",
+"zonedist1": "R7-1",
+"n": "3",
+"unitsres": "263",
+"latitude": "40.8467313666666667",
+"longitude": "-73.9030627666666667"
+},
+{
+"borough": "BX",
+"block": "2896",
+"council": "16",
+"cd": "203",
+"zipcode": "10457",
+"policeprct": "42",
+"schooldist": "9",
+"landuse": "8",
+"zonedist1": "R7-1",
+"n": "2",
+"unitsres": "0",
+"latitude": "40.8389688500000000",
+"longitude": "-73.9052503000000000"
+},
+{
+"borough": "BX",
+"block": "2897",
+"council": "15",
+"cd": "203",
+"zipcode": "10457",
+"policeprct": "42",
+"schooldist": "9",
+"zonedist1": "M1-1",
+"n": "4",
+"unitsres": "0",
+"latitude": "40.8420910750000000",
+"longitude": "-73.9029518000000000"
+},
+{
+"borough": "BX",
+"block": "2899",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "5",
+"zonedist1": "M1-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8451040000000000",
+"longitude": "-73.9012315000000000"
+},
+{
+"borough": "BX",
+"block": "2900",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "8",
+"zonedist1": "C4-5X",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8469531000000000",
+"longitude": "-73.9002601000000000"
+},
+{
+"borough": "BX",
+"block": "2904",
+"council": "15",
+"cd": "203",
+"zipcode": "10457",
+"policeprct": "42",
+"schooldist": "9",
+"landuse": "6",
+"zonedist1": "M1-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8398988000000000",
+"longitude": "-73.9030607000000000"
+},
+{
+"borough": "BX",
+"block": "2905",
+"council": "15",
+"cd": "203",
+"zipcode": "10457",
+"policeprct": "42",
+"schooldist": "9",
+"landuse": "10",
+"zonedist1": "M1-4",
+"n": "2",
+"unitsres": "0",
+"latitude": "40.8406788500000000",
+"longitude": "-73.9020440000000000"
+},
+{
+"borough": "BX",
+"block": "2907",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "8",
+"zonedist1": "M1-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8436381000000000",
+"longitude": "-73.9009554000000000"
+},
+{
+"borough": "BX",
+"block": "2908",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "6",
+"zonedist1": "M1-4/R7A",
+"n": "3",
+"unitsres": "0",
+"latitude": "40.8451428666666667",
+"longitude": "-73.8996218666666667"
+},
+{
+"borough": "BX",
+"block": "2909",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "8",
+"zonedist1": "M1-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8463703000000000",
+"longitude": "-73.8992164000000000"
+},
+{
+"borough": "BX",
+"block": "2916",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "9",
+"zonedist1": "PARK",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8445038000000000",
+"longitude": "-73.8991000000000000"
+},
+{
+"borough": "BX",
+"block": "2918",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "6",
+"zonedist1": "M1-4/R7A",
+"n": "2",
+"unitsres": "0",
+"latitude": "40.8460370000000000",
+"longitude": "-73.8978416500000000"
+},
+{
+"borough": "BX",
+"block": "2923",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "2",
+"zonedist1": "M1-4/R7A",
+"n": "1",
+"unitsres": "5",
+"latitude": "40.8451695000000000",
+"longitude": "-73.8976641000000000"
+},
+{
+"borough": "BX",
+"block": "2924",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "5",
+"zonedist1": "C4-5X",
+"n": "2",
+"unitsres": "0",
+"latitude": "40.8465342000000000",
+"longitude": "-73.8967511500000000"
+},
+{
+"borough": "BX",
+"block": "2929",
+"council": "15",
+"cd": "203",
+"zipcode": "10457",
+"policeprct": "42",
+"schooldist": "9",
+"landuse": "4",
+"zonedist1": "R6",
+"n": "2",
+"unitsres": "119",
+"latitude": "40.8389658000000000",
+"longitude": "-73.8999956000000000"
+},
+{
+"borough": "BX",
+"block": "2943",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "9",
+"zonedist1": "PARK",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8452689000000000",
+"longitude": "-73.8952459000000000"
+},
+{
+"borough": "BX",
+"block": "2946",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "5",
+"zonedist1": "C4-4A",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8454276000000000",
+"longitude": "-73.8917398000000000"
+},
+{
+"borough": "BX",
+"block": "2948",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "8",
+"zonedist1": "R7-1",
+"n": "2",
+"unitsres": "40",
+"latitude": "40.8420896000000000",
+"longitude": "-73.8927445000000000"
+},
+{
+"borough": "BX",
+"block": "2950",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "4",
+"zonedist1": "C4-4A",
+"n": "1",
+"unitsres": "4",
+"latitude": "40.8447649000000000",
+"longitude": "-73.8903927000000000"
+},
+{
+"borough": "BX",
+"block": "2951",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "8",
+"zonedist1": "R7-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8438506000000000",
+"longitude": "-73.8901087000000000"
+},
+{
+"borough": "BX",
+"block": "3027",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "2",
+"zonedist1": "C4-5X",
+"n": "1",
+"unitsres": "20",
+"latitude": "40.8484049000000000",
+"longitude": "-73.9000483000000000"
+},
+{
+"borough": "BX",
+"block": "3028",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "4",
+"zonedist1": "C8-3",
+"n": "1",
+"unitsres": "24",
+"latitude": "40.8501464000000000",
+"longitude": "-73.8984372000000000"
+},
+{
+"borough": "BX",
+"block": "3029",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "7",
+"zonedist1": "M1-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8509497000000000",
+"longitude": "-73.8974491000000000"
+},
+{
+"borough": "BX",
+"block": "3030",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "7",
+"zonedist1": "M1-1",
+"n": "2",
+"unitsres": "0",
+"latitude": "40.8530058000000000",
+"longitude": "-73.8962838000000000"
+},
+{
+"borough": "BX",
+"block": "3034",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "9",
+"landuse": "7",
+"zonedist1": "M1-1",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8484254000000000",
+"longitude": "-73.8984109000000000"
+},
+{
+"borough": "BX",
+"block": "3035",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "4",
+"zonedist1": "R6A",
+"n": "1",
+"unitsres": "2",
+"latitude": "40.8487127000000000",
+"longitude": "-73.8974453000000000"
+},
+{
+"borough": "BX",
+"block": "3036",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "10",
+"zonedist1": "R5",
+"n": "2",
+"unitsres": "0",
+"latitude": "40.8513355000000000",
+"longitude": "-73.8961111000000000"
+},
+{
+"borough": "BX",
+"block": "3037",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "10",
+"zonedist1": "M1-1",
+"n": "5",
+"unitsres": "0",
+"latitude": "40.8527849800000000",
+"longitude": "-73.8958225600000000"
+},
+{
+"borough": "BX",
+"block": "3038",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"zonedist1": "M1-1",
+"n": "3",
+"unitsres": "0",
+"latitude": "40.8550604333333333",
+"longitude": "-73.8945208000000000"
+},
+{
+"borough": "BX",
+"block": "3044",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "2",
+"zonedist1": "R5",
+"n": "4",
+"unitsres": "12",
+"latitude": "40.8484548000000000",
+"longitude": "-73.8960026500000000"
+},
+{
+"borough": "BX",
+"block": "3045",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "1",
+"zonedist1": "R5",
+"n": "13",
+"unitsres": "24",
+"latitude": "40.8497615846153846",
+"longitude": "-73.8952730384615385"
+},
+{
+"borough": "BX",
+"block": "3046",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "3",
+"zonedist1": "R5",
+"n": "1",
+"unitsres": "34",
+"latitude": "40.8498616000000000",
+"longitude": "-73.8961532000000000"
+},
+{
+"borough": "BX",
+"block": "3048",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "1",
+"zonedist1": "R6A",
+"n": "8",
+"unitsres": "11",
+"latitude": "40.8527343125000000",
+"longitude": "-73.8931660625000000"
+},
+{
+"borough": "BX",
+"block": "3050",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "1",
+"zonedist1": "R6A",
+"n": "16",
+"unitsres": "30",
+"latitude": "40.8539627562500000",
+"longitude": "-73.8931717937500000"
+},
+{
+"borough": "BX",
+"block": "3060",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "1",
+"zonedist1": "C4-5X",
+"n": "3",
+"unitsres": "6",
+"latitude": "40.8474105333333333",
+"longitude": "-73.8950726666666667"
+},
+{
+"borough": "BX",
+"block": "3061",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "5",
+"zonedist1": "C4-4A",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8502848000000000",
+"longitude": "-73.8937235000000000"
+},
+{
+"borough": "BX",
+"block": "3062",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "5",
+"zonedist1": "C4-4A",
+"n": "1",
+"unitsres": "0",
+"latitude": "40.8507432000000000",
+"longitude": "-73.8937191000000000"
+},
+{
+"borough": "BX",
+"block": "3068",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "1",
+"zonedist1": "C4-5X",
+"n": "1",
+"unitsres": "1",
+"latitude": "40.8469031000000000",
+"longitude": "-73.8933928000000000"
+},
+{
+"borough": "BX",
+"block": "3068",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "3",
+"zonedist1": "C4-5X",
+"n": "1",
+"unitsres": "27",
+"latitude": "40.8464381000000000",
+"longitude": "-73.8922477000000000"
+},
+{
+"borough": "BX",
+"block": "3070",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "1",
+"zonedist1": "R7-1",
+"n": "32",
+"unitsres": "36",
+"latitude": "40.8509411250000000",
+"longitude": "-73.8899435593750000"
+},
+{
+"borough": "BX",
+"block": "3079",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "1",
+"zonedist1": "R7-1",
+"n": "25",
+"unitsres": "50",
+"latitude": "40.8466957920000000",
+"longitude": "-73.8910577480000000"
+},
+{
+"borough": "BX",
+"block": "3080",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "4",
+"zonedist1": "R7-1",
+"n": "3",
+"unitsres": "36",
+"latitude": "40.8483269666666667",
+"longitude": "-73.8898169333333333"
+},
+{
+"borough": "BX",
+"block": "3082",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "3",
+"zonedist1": "R7-1",
+"n": "1",
+"unitsres": "32",
+"latitude": "40.8508184000000000",
+"longitude": "-73.8890272000000000"
+},
+{
+"borough": "BX",
+"block": "3086",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "4",
+"zonedist1": "R7-1",
+"n": "2",
+"unitsres": "58",
+"latitude": "40.8514188500000000",
+"longitude": "-73.8883684000000000"
+},
+{
+"borough": "BX",
+"block": "3093",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "2",
+"zonedist1": "R7-1",
+"n": "14",
+"unitsres": "76",
+"latitude": "40.8453588500000000",
+"longitude": "-73.8887149285714286"
+},
+{
+"borough": "BX",
+"block": "3095",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "2",
+"zonedist1": "R7-1",
+"n": "15",
+"unitsres": "102",
+"latitude": "40.8470819933333333",
+"longitude": "-73.8891113066666667"
+},
+{
+"borough": "BX",
+"block": "3097",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "1",
+"zonedist1": "R7-1",
+"n": "22",
+"unitsres": "28",
+"latitude": "40.8487987545454545",
+"longitude": "-73.8859341045454545"
+},
+{
+"borough": "BX",
+"block": "3099",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "10",
+"landuse": "2",
+"zonedist1": "R7-1",
+"n": "25",
+"unitsres": "186",
+"latitude": "40.8501914640000000",
+"longitude": "-73.8854119440000000"
+},
+{
+"borough": "BX",
+"block": "3110",
+"council": "15",
+"cd": "206",
+"zipcode": "10457",
+"policeprct": "48",
+"schooldist": "12",
+"landuse": "9",
+"zonedist1": "R7-1",
+"n": "4",
+"unitsres": "0",
+"latitude": "40.8485370000000000",
+"longitude": "-73.8849855000000000"
+},
+{
+"borough": "BX",
+"block": "3143",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "10",
+"landuse": "4",
+"zonedist1": "R7-1",
+"n": "2",
+"unitsres": "69",
+"latitude": "40.8533178000000000",
+"longitude": "-73.8983654000000000"
+},
+{
+"borough": "BX",
+"block": "3144",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "10",
+"landuse": "4",
+"zonedist1": "R7-1",
+"n": "3",
+"unitsres": "63",
+"latitude": "40.8533720000000000",
+"longitude": "-73.8991491666666667"
+},
+{
+"borough": "BX",
+"block": "3149",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "10",
+"landuse": "2",
+"zonedist1": "R7-1",
+"n": "13",
+"unitsres": "193",
+"latitude": "40.8534916000000000",
+"longitude": "-73.9002285692307692"
+},
+{
+"borough": "BX",
+"block": "3156",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "9",
+"landuse": "4",
+"zonedist1": "R8",
+"n": "6",
+"unitsres": "196",
+"latitude": "40.8522881166666667",
+"longitude": "-73.9021299000000000"
+},
+{
+"borough": "BX",
+"block": "3157",
+"council": "15",
+"cd": "205",
+"zipcode": "10457",
+"policeprct": "46",
+"schooldist": "10",
+"landuse": "4",
+"zonedist1": "R8",
+"n": "3",
+"unitsres": "102",
+"latitude": "40.8547219333333333",
+"longitude": "-73.9007376333333333"
+}
+]
+}

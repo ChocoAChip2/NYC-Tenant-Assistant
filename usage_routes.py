@@ -72,7 +72,8 @@ def _lookup_kind(endpoint) -> str | None:
         return None
     if endpoint != "main.area_lookup" and (request.args.get("address") or "").strip():
         return "building"
-    if endpoint != "main.building_lookup" and (request.args.get("street") or "").strip():
+    if endpoint != "main.building_lookup" and any(
+            (request.args.get(name) or "").strip() for name in ("street", "zip", "borough")):
         return "area"
     return None
 

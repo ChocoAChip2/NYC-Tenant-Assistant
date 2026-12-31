@@ -1,15 +1,14 @@
-# Translations template for SideKick Tidbit.
+# Translations template for PROJECT.
 # Copyright (C) 2026 ORGANIZATION
-# This file is distributed under the same license as the SideKick Tidbit
-# project.
+# This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: SideKick Tidbit VERSION\n"
+"Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-08 23:25+0000\n"
+"POT-Creation-Date: 2026-12-30 17:09-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -240,6 +239,9 @@ msgstr ""
 msgid "Add a ZIP code or cross street (optional)"
 msgstr ""
 
+msgid "Add a street, neighborhood or ZIP code above to see your representatives."
+msgstr ""
+
 msgid "Add your cross street or ZIP code above to narrow it down."
 msgstr ""
 
@@ -341,9 +343,6 @@ msgstr ""
 msgid "Assistant"
 msgstr ""
 
-msgid "Assistant is thinking"
-msgstr ""
-
 #. RULES
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -380,6 +379,9 @@ msgstr ""
 
 #. LABELS
 msgid "Borough"
+msgstr ""
+
+msgid "Borough (optional)"
 msgstr ""
 
 #. CHOICE_LABELS
@@ -457,10 +459,16 @@ msgstr ""
 msgid "Check each one's chapter to find yours."
 msgstr ""
 
+msgid "Check for the reply"
+msgstr ""
+
 msgid "Check the address"
 msgstr ""
 
 msgid "Check the cross street, or try your ZIP code instead."
+msgstr ""
+
+msgid "Check the number, or search by street or neighborhood instead."
 msgstr ""
 
 msgid "Check the spelling and the borough. Try the full name, like Echo Place."
@@ -540,6 +548,14 @@ msgid "Code"
 msgstr ""
 
 msgid "Coming soon"
+msgstr ""
+
+msgid ""
+"Community board information is unavailable right now. Please try again "
+"later."
+msgstr ""
+
+msgid "Community boards"
 msgstr ""
 
 msgid "Community district"
@@ -755,9 +771,6 @@ msgstr ""
 msgid "Draft a landlord message"
 msgstr ""
 
-msgid "Echo Place"
-msgstr ""
-
 msgid "Edit details"
 msgstr ""
 
@@ -790,6 +803,9 @@ msgstr ""
 msgid "Enter a street name."
 msgstr ""
 
+msgid "Enter a street, neighborhood, ZIP code or borough."
+msgstr ""
+
 msgid "Enter all three to save."
 msgstr ""
 
@@ -809,9 +825,6 @@ msgid "Enter the 6-digit code we emailed to %(email)s to turn sign-in codes on."
 msgstr ""
 
 msgid "Enter your code"
-msgstr ""
-
-msgid "Enter your street and borough. No house number needed."
 msgstr ""
 
 msgid "Error"
@@ -847,6 +860,9 @@ msgstr ""
 msgid "Find help"
 msgstr ""
 
+msgid "Find your building"
+msgstr ""
+
 msgid "Find your representative"
 msgstr ""
 
@@ -854,6 +870,9 @@ msgid "First name"
 msgstr ""
 
 msgid "Floor"
+msgstr ""
+
+msgid "For example: Echo Place, Fordham or 10457"
 msgstr ""
 
 msgid ""
@@ -1318,6 +1337,10 @@ msgid ""
 "buildings on it."
 msgstr ""
 
+#, python-format
+msgid "Looking for a street named %(name)s?"
+msgstr ""
+
 msgid "Looking up…"
 msgstr ""
 
@@ -1714,6 +1737,9 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+msgid "Pick a topic to start, or ask in your own words."
+msgstr ""
+
 msgid "Please check your date of birth."
 msgstr ""
 
@@ -1813,9 +1839,6 @@ msgstr ""
 msgid "Regular mail"
 msgstr ""
 
-msgid "Reload"
-msgstr ""
-
 msgid "Reload this chat and try again."
 msgstr ""
 
@@ -1871,6 +1894,9 @@ msgid "Report a problem"
 msgstr ""
 
 msgid "Represent you or file anything for you"
+msgstr ""
+
+msgid "Representatives in this area"
 msgstr ""
 
 msgid "Request a new link"
@@ -1957,6 +1983,11 @@ msgstr ""
 msgid "School districts"
 msgstr ""
 
+msgid ""
+"Search a street, neighborhood, ZIP code or borough. No house number "
+"needed."
+msgstr ""
+
 msgid "Search by address"
 msgstr ""
 
@@ -1964,6 +1995,12 @@ msgid "Search by street"
 msgstr ""
 
 msgid "Search your street"
+msgstr ""
+
+msgid "Search your street above to see its buildings and their open violations."
+msgstr ""
+
+msgid "Search your street to see which ones are yours."
 msgstr ""
 
 msgid ""
@@ -2045,6 +2082,10 @@ msgstr ""
 
 #, python-format
 msgid "Showing the %(max_per_class)s most recent of %(value)s."
+msgstr ""
+
+#, python-format
+msgid "Shows %(area)s."
 msgstr ""
 
 #. FULL_DISCLAIMER_POINTS
@@ -2149,13 +2190,19 @@ msgstr ""
 msgid "Still a problem? You can challenge it and HPD will re-inspect."
 msgstr ""
 
-msgid "Street"
+msgid "Still writing. This can take up to a minute."
 msgstr ""
 
 #. TRANSLATABLE
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid "Street address"
+msgstr ""
+
+msgid "Street, neighborhood or ZIP code"
+msgstr ""
+
+msgid "Taking longer than usual. Please keep this page open."
 msgstr ""
 
 msgid "Talk this through"
@@ -2249,6 +2296,11 @@ msgstr ""
 msgid "The AI service is currently unavailable. Please try again shortly."
 msgstr ""
 
+msgid ""
+"The City groups some neighborhoods together, and their edges aren't "
+"official."
+msgstr ""
+
 msgid "The assistant is unavailable right now"
 msgstr ""
 
@@ -2308,6 +2360,9 @@ msgstr ""
 msgid "There's nothing to summarize yet. Ask a question first."
 msgstr ""
 
+msgid "This area crosses more than one district."
+msgstr ""
+
 msgid ""
 "This chat didn't cite a specific law or city record. Use the help "
 "contacts above to confirm what applies to you."
@@ -2331,6 +2386,11 @@ msgid ""
 msgstr ""
 
 msgid "This is usually brief. Please try again in a minute."
+msgstr ""
+
+msgid ""
+"This message has no reply yet. If you just sent it, wait a minute and "
+"reload the page first."
 msgstr ""
 
 msgid "This only takes a moment."
@@ -2392,6 +2452,9 @@ msgid "Too many wrong codes. Please start again."
 msgstr ""
 
 msgid "Try a number like 27-2005 or 235-b."
+msgstr ""
+
+msgid "Try again"
 msgstr ""
 
 msgid "Try again in a minute, or read it on"
@@ -2476,6 +2539,9 @@ msgstr ""
 msgid "We couldn't find"
 msgstr ""
 
+msgid "We couldn't find that ZIP code"
+msgstr ""
+
 msgid "We couldn't find that building"
 msgstr ""
 
@@ -2553,6 +2619,9 @@ msgstr ""
 msgid "Welcome to %(product)s"
 msgstr ""
 
+msgid "What can I help you with?"
+msgstr ""
+
 msgid "What do these mean for you?"
 msgstr ""
 
@@ -2598,6 +2667,9 @@ msgid "What would help you?"
 msgstr ""
 
 msgid "What you talked about"
+msgstr ""
+
+msgid "What's in your area?"
 msgstr ""
 
 msgid "What's on your street?"
@@ -2652,6 +2724,9 @@ msgid "Which sections of the law were opened."
 msgstr ""
 
 msgid "Working late"
+msgstr ""
+
+msgid "Writing your reply…"
 msgstr ""
 
 msgid "YYYY-MM-DD or YYYY-MM"
@@ -2740,6 +2815,11 @@ msgid "Your account is scheduled for deletion."
 msgstr ""
 
 msgid "Your account keeps working until then. Cancel from this page."
+msgstr ""
+
+msgid ""
+"Your browser is blocking this box. Start a new chat and type your message"
+" there."
 msgstr ""
 
 msgid "Your building:"
@@ -2842,11 +2922,23 @@ msgstr ""
 msgid "ZIP code"
 msgstr ""
 
+#, python-format
+msgid "ZIP code %(zip)s isn't in %(place)s, so this shows the whole neighborhood."
+msgstr ""
+
+#, python-format
+msgid "ZIP code %(zip)s, %(borough)s"
+msgstr ""
+
 msgid "ZIP codes"
 msgstr ""
 
 #, python-format
 msgid "Zoning: %(codes)s"
+msgstr ""
+
+#, python-format
+msgid "all of %(boards)s"
 msgstr ""
 
 msgid "as of"
