@@ -1,0 +1,20 @@
+2027-01-01  The "Bolder" look
+
+Requirement (design choices, Dec 31): top bar #12324d with white text, active
+link navy on white; white page in light mode, black in dark; headings about
+30px; input outlines at least 3:1; body and inputs 16px, small print 13px or
+more; 44px send button; one button style.
+
+What
+- Page background is #ffffff (light) and #000000 (dark). Two new colors on
+  every page: --field for input outlines and --soft for hovers, which used to
+  borrow the page background and would have vanished on white.
+- h1 30px (26px on phones), h2 20px, body and inputs 16px, nothing under 13px.
+  The per-reply "not legal advice" note grew from 11px to 13px.
+- Buttons: 8px corners, 44px tall, 16px semibold. Send is a 44px circle.
+- The phone browser's own bar matches the navy bar.
+
+Evidence
+- tests/test_look.py measures the outline contrast and the text sizes.
+- Viewed at 390 and 1280 px, light and dark: chat, chat start, sign-up, My
+  area, Settings, error, Learn more, password reset.

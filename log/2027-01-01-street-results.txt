@@ -1,0 +1,18 @@
+2027-01-01  Street results: violations first, politics folded
+
+Requirement (design choices, Dec 31): open-violation totals, then buildings,
+then Get help (ask the assistant, 311), then representatives, board and area
+facts folded. No ranking of buildings for a ZIP or neighborhood.
+
+What
+- New total card: open violations on the street, buildings that have any, and
+  the count per class. It counts every building, not just the 200 listed.
+- Get help sends a question the tenant can see, with the street's numbers in
+  it. It doesn't claim they live there.
+- The list says "immediately hazardous" for Class C. It said "hazardous",
+  which is the City's name for Class B.
+- ZIP codes and neighborhoods get the help card but no list, totals or
+  ranking. Their representatives stay open, since that is what they show.
+
+Evidence
+- tests/test_area_lookup.py: order, folding, totals past the cut, the question.

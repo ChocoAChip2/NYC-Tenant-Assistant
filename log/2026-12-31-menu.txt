@@ -1,0 +1,21 @@
+2026-12-31  The same menu on every page
+
+Requirement (design choices, Dec 31): Chat, My area, Resources in that order on
+every page, chat included; under the logo on phones. Log in always visible on
+phones. HPD and HCR links stay in the chat's bar on desktop and move to the top
+of Resources on phones.
+
+What
+- New templates/_header.html holds the bar. Eight pages had a copy of it, nine
+  had none; the copies are gone. The chat keeps its own bar (chats and new-chat
+  buttons) and uses the same menu.
+- "Learn more" left the bar; it is in every footer. "Open chat" and "Back to
+  chat" are now the Chat link.
+- Not on the coming-soon and team-preview pages, which show before the site is
+  open.
+- Community joins as the third link with its own page.
+
+Evidence
+- tests/test_home_page.py: same three links in the same order on every page.
+
+See docs/HANDOFF.md for what was viewed and what is left.

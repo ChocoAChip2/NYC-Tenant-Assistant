@@ -19,6 +19,12 @@ WHEN THE CHAT ASKS (deterministic; no model call)
     for a while once answered or dismissed: the answer sets a cookie for
     SNOOZE_DAYS[action]. "Don't ask again" lasts a year.
 
+THE LINK (Dec 31 2026)
+"Give feedback" in the chat's footer opens the same question whenever the
+tenant wants it, as the trigger "link". Closing it there asks nothing of the
+server and sets no cookie, so the timing above is unchanged. The database
+accepts "link" from supabase/migrations/20270101145724_feedback_link.sql on.
+
 WHAT IS KEPT
 A rating (helpful / somewhat / not helpful), an optional comment
 (encrypted, at most MAX_COMMENT characters), what prompted the question
@@ -39,7 +45,7 @@ IDLE_SECONDS = 90
 COOKIE = "feedback_asked"
 SNOOZE_DAYS = {"sent": 30, "later": 3, "never": 365}
 RATINGS = {"helpful": 3, "somewhat": 2, "not_helpful": 1}
-TRIGGERS = frozenset({"closing", "idle"})
+TRIGGERS = frozenset({"closing", "idle", "link"})
 MAX_COMMENT = 1000
 MAX_SIGN_OFF_LENGTH = 100
 

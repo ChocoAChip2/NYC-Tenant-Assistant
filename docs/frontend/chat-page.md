@@ -22,12 +22,28 @@ an `X-CSRFToken` header.
   `max-height: 200px`, after which `overflow-y: auto` takes over.
 - **A waiting line** (three pulsing dots and a few words) is rendered the
   instant a message is sent and removed the instant a reply or error arrives.
-  The words change with time (`WAITING_TEXT`): "Writing your reply…",
-  "Still writing. This can take up to a minute." at 12 s, and at 40 s that it
-  is taking longer than usual and to keep the page open. They go by the clock, not by real progress,
-  so they must never claim a step that may not have happened ("Checking the
-  law…"). The text is a `role="status"`, so screen readers hear each change;
-  the dots are hidden from them and stay still under reduced motion.
+  It starts as "Working on your reply…". "Checking official sources…" and
+  "Writing your reply…" appear only when the server says that step has just
+  started (below). At 12 s and 40 s it says it can take a while; those two go
+  by the clock, so they name no step. The text is a `role="status"`, so screen
+  readers hear each change; the dots are hidden from them and stay still under
+  reduced motion.
+- **Stop** takes the send button's place while a reply is being written, and
+  takes its focus if it had it. It stops the page waiting; it can't call back
+  a reply already being written, which is still saved. So the note says the
+  reply may show up on reload, and the message stays in the box. Sending it
+  again returns that saved reply instead of asking twice.
+
+### How a reply arrives
+
+The page sends `Accept: application/x-ndjson` and gets lines of JSON:
+`{"step": "sources"}`, `{"step": "writing"}`, then one
+`{"status": 200, "body": {...}}`. Anything else gets the single JSON body as
+before. The reply itself is never shown in pieces, because its sources are
+checked only once it is whole. If a server in between holds the lines back,
+the page just keeps its neutral wording. Before a reply is saved,
+`_answer_message` checks that the tenant's message is still the last one, so a
+late reply never lands under a newer message.
 
 ### Character counter
 
@@ -138,7 +154,7 @@ See `docs/product-pdf-summary-report.md`.
 
 ## Suggestion chips auto-send
 
-The greeting page's chips ("My landlord won't fix something", …) each carry
+The start screen's topics ("Repairs or no heat", …) each carry
 a `data-prompt`. Clicking one both **starts a conversation and asks the
 question**, which takes two steps because there is no conversation to send a
 message into until the server creates one:
@@ -184,21 +200,26 @@ like the Settings link beside it.
 
 ---
 
-## The start for new users (2026-12-30)
+## The start screen (design choices, Dec 31 2026)
 
-Someone with nothing asked yet (`new_user` in `routes.chat`: no chats, or
-only the empty one that is open, and nothing archived) sees **"What can I help
-you with?"** as the heading, with the time-of-day greeting as the small line
-above it. On `/chat` the topics start a chat, as below. In a first, empty chat
-the topics (`data-ask`) fill the message box and send it there. Everyone else
-keeps the greeting described next. On phones under 640px tall the small lines
-are dropped so the message box stays on screen.
+Everyone sees the same start, new or returning: **"What can I help you
+with?"**, four topics (repairs or no heat, eviction or court papers, rent or
+lease, security deposit), the message box, then **"Locked out, or have a court
+date? See free help now"**, which opens Resources at Free help. No name, date
+or time of day; the page no longer needs the tenant's name at all.
+
+It shows with no chat open (`/chat`) and in a chat with nothing in it yet. The
+topics are listed once, at the top of `chat.html`. On `/chat` a topic starts a
+chat (`data-prompt`, below); in an empty chat it asks there (`data-ask`).
+"Rent or lease" isn't counted in the usage numbers: the database's list of
+counted names has no entry for it, and adding one needs a migration. On
+phones under 640px tall the small line is dropped so the message box stays on
+screen.
 
 ### The message box on the welcome screen
 
-`/chat` has a box (`#welcome-form`) between the topics and the quieter "Look
-up my street" and "Free help near me", for new and returning users. There is
-no chat to send into yet, so it works like a topic: the text waits in
+`/chat` has a box (`#welcome-form`) between the topics and the
+free-help link. There is no chat to send into yet, so it works like a topic: the text waits in
 `sessionStorage`, the form creates the chat, and the new page sends it. If the
 chat can't be created, the text (`pendingChatTyped`) is put back in the box.
 It is dropped after two minutes, so it doesn't greet the next person to sign
@@ -217,25 +238,7 @@ server reuses that message instead of adding a second.
 
 ---
 
-## Time-of-day greeting
-
-Two screens show it, from one partial (`templates/_greeting.html`):
-
-- **No conversation open** (`/chat`): the date, the greeting, "How can I
-  help you today?", then "Continue with your building" and the suggestion
-  chips.
-- **A brand-new conversation with no messages**: the greeting and the same
-  line, centred, with the message box directly below, like a new-chat page.
-  No date and no chips.
-
-The partial renders a plain server-side fallback ("Welcome, Ana", or the
-email handle when there is no first name) so it's never blank before JS
-runs. The script then replaces it with a greeting based on the visitor's
-**local** clock ("Good morning" / "Good afternoon" / "Good evening" /
-"Working late") plus their name, and fills in the date where there is one.
-The server has no way to know the visitor's timezone; the browser does. The
-script finds the elements by id (`greeting-text`, `greeting-date`), so the
-partial keeps those ids and only one greeting is ever on a page.
+## An empty chat
 
 **How the new-conversation layout works.** `.chat-area` gets the class
 `is-fresh` when the conversation has no messages. Nothing is duplicated:

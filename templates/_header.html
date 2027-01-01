@@ -1,0 +1,75 @@
+{# The top bar every page shares. Import with {% from "_header.html" import site_header with context %} and call site_header("area") first in the body, after translation_notice(); the chat builds its own bar (it has the chats and new-chat buttons) and calls site_menu("chat") and site_menu_styles() instead. The menu order is Chat, My area, Resources. "active" is chat, area or resources, or nothing on a page that belongs to none of them. Needs home_url, which routes.py gives every template. See docs/frontend/README.md (The top bar). #}
+{% from "_language.html" import language_form with context %}
+{%- macro site_menu(active="") -%}
+<nav class="site-menu" aria-label="{{ _("Site") }}">
+  <a href="{{ url_for('main.chat') }}"{% if active == "chat" %} aria-current="page"{% endif %}>{{ _("Chat") }}</a>
+  <a href="{{ url_for('main.home') }}"{% if active == "area" %} aria-current="page"{% endif %}>{{ _("My area") }}</a>
+  <a href="{{ url_for('main.resources') }}"{% if active == "resources" %} aria-current="page"{% endif %}>{{ _("Resources") }}</a>
+</nav>
+{%- endmacro -%}
+
+{%- macro site_menu_styles() -%}
+<style>
+  .site-menu { display: flex; gap: 4px; align-items: center; }
+  .site-menu a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px;
+    border-radius: 8px; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .site-menu a:hover { background: rgba(255, 255, 255, 0.14); }
+  .site-menu a[aria-current="page"] { background: #ffffff; color: #12324d; }
+  .site-menu a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  @media (max-width: 700px) {
+    .site-menu a { flex: 1 1 auto; padding: 0 10px; }
+  }
+</style>
+{%- endmacro -%}
+
+{%- macro site_header(active="") -%}
+<header class="site-header">
+  <a class="brand" href="{{ home_url }}">
+    <span class="brand-mark" aria-hidden="true">{{ logo_monogram }}</span>
+    <span class="brand-name">{{ product_name }}</span>
+  </a>
+  {{ site_menu(active) }}
+  <div class="site-account">
+    {{ language_form() }}
+    {% if not session.get("user_id") %}
+      <a href="{{ url_for('main.login') }}">{{ _("Log in") }}</a>
+      <a class="primary" href="{{ url_for('main.signup') }}">{{ _("Sign up free") }}</a>
+    {% endif %}
+  </div>
+</header>
+{{ site_menu_styles() }}
+<style>
+  .site-header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 8px 20px;
+    background: #12324d; color: #ffffff;
+  }
+  .site-header .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; color: inherit; text-decoration: none; }
+  .site-header .brand-mark {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px;
+    border-radius: 8px; background: #ffffff; color: #12324d; font-size: 13px; font-weight: 700;
+  }
+  .site-header .brand-name { font-size: 16px; font-weight: 600; color: inherit; white-space: nowrap; }
+  .site-account { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .site-account > a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px;
+    color: inherit; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .site-account > a:hover { text-decoration: underline; }
+  .site-account > a.primary { border: 1px solid currentColor; }
+  .site-header a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  @media (max-width: 700px) {
+    .site-header { gap: 4px 8px; padding: 6px 12px; }
+    .site-header .site-menu { order: 1; flex-basis: 100%; }
+    .site-account > a { padding: 0 8px; }
+    .site-account > a.primary { padding: 0 10px; }
+  }
+  @media (max-width: 379px) {
+    .site-header .brand { gap: 6px; }
+    .site-header .brand-name { font-size: 14px; white-space: normal; line-height: 1.15; max-width: 5.5em; }
+    .site-account { gap: 2px; }
+    .site-account > a { font-size: 14px; }
+  }
+</style>
+{%- endmacro -%}

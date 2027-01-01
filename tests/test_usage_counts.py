@@ -365,9 +365,18 @@ class RequestCountingTests(_Case):
         with client.session_transaction() as session:
             session.update(user_id="review-user", user_email="review@example.invalid", access_token="t")
         cid = client.post("/conversations").location.split("conversation_id=")[1]
-        with mock.patch("routes._ground_reply", return_value=("Heat must be provided.", [{"label": "§ 27-2029"}])):
+        def grounded(*args, **kwargs):
+            yield "writing"
+            return "Heat must be provided.", [{"label": "§ 27-2029"}]
+
+        with mock.patch("routes._ground_reply", grounded):
             client.post("/chat/message", json={"conversation_id": cid, "content": "heat?"})
-        self.assertEqual(self.counts()[("chat", "reply_with_citations")], 1)
+            self.assertEqual(self.counts()[("chat", "reply_with_citations")], 1)
+            # Sent in steps, it counts the same, once.
+            client.post("/chat/message", json={"conversation_id": cid, "content": "and now?"},
+                        headers={"Accept": "application/x-ndjson"}).get_data()
+        self.assertEqual(self.counts()[("chat", "reply_with_citations")], 2)
+        self.assertEqual(self.counts()[("chat", "message_sent")], 2)
 
     def test_link_chips_and_unknown_chips(self):
         client = self.app().test_client()
@@ -393,7 +402,7 @@ class RequestCountingTests(_Case):
         client.get("/signup")
         with mock.patch("routes.password_safety.is_breached", return_value=False):
             client.post("/signup", data={"email": "t@example.invalid", "password": "Str0ng!pass",
-                                         "first_name": "Ana", "last_name": "Rivera", "date_of_birth": "1990-05-17"})
+                                         "date_of_birth": "1990-05-17"})
         with self.assertLogs("routes", level="WARNING"):
             client.post("/login", data={"email": "t@example.invalid", "password": "nope"})
         counts = self.counts()

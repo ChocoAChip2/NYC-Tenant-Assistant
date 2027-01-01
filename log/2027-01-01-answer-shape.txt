@@ -1,0 +1,20 @@
+2027-01-01  Answers in four parts
+
+Requirement (design choices, Dec 31): short answer, what you can do, official
+source, talk to a person. Simple questions still get a line or two. Keep every
+legal, source and referral rule.
+
+What
+- Rule 2 of the assistant's instructions now asks for those four parts when
+  someone describes a problem or asks what to do.
+- Simple questions, follow-ups and filling a form stay plain.
+- The source part may only use sources it was given. With none, it names the
+  agency that can confirm. Contacts come only from the site's own list.
+- "I'm not a lawyer" goes in the short answer when the legal rules call for it,
+  and someone asking for legal help still gets the full list first.
+
+Evidence
+- Everything outside rule 2, and the Dec 30 tone rules inside it, were compared
+  with main and are identical. tests/test_prompt_tone.py holds both.
+- No real reply was generated: this checks the instructions, not what the
+  assistant does with them.

@@ -1,0 +1,22 @@
+2027-01-01  Sign-up no longer asks for a name
+
+Requirement (owner, Jan 1): stop asking for a first and last name at sign-up and
+on the finish-your-account page. Keep the date of birth. Accounts without a name
+must work everywhere, Settings included. Leave saved names alone. In its own
+commit, so it can be dropped.
+
+What
+- Sign-up and the finish-your-account page ask for the date of birth only.
+- Settings: "Your details", with the name optional. A name can still be added,
+  changed or removed there.
+- Saved names are never overwritten by a blank: not by the finish page if
+  Settings was used meanwhile, and not by a Settings form that couldn't load the
+  name.
+- No migration. The database never held a name of its own: it is inside the
+  account's encrypted profile, where a blank one is valid. Older code reads such
+  a profile too, so this can be undone.
+
+Evidence
+- tests/test_signup_profile_and_theme.py, tests/test_account_requirements.py,
+  tests/test_settings_profile.py.
+- Not tested: a real sign-up (it would create an account).

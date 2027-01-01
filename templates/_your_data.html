@@ -31,7 +31,7 @@
     width: max-content; max-width: min(30rem, calc(100vw - 84px));
     padding: 7px 10px; border: 1px solid var(--border); border-radius: 9px;
     background: var(--surface); color: var(--text);
-    font-size: 12.5px; line-height: 1.4; text-align: left;
+    font-size: 13px; line-height: 1.4; text-align: left;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 0.12s ease, visibility 0s linear 0.12s;
@@ -49,29 +49,29 @@
     padding: 6px; border: 1px solid var(--border); border-radius: 16px;
     background: var(--surface); color: var(--text);
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
-    font-size: 13.5px; line-height: 1.45;
+    font-size: 15px; line-height: 1.45;
     opacity: 0; visibility: hidden; transform: translateY(6px) scale(0.98); transform-origin: bottom right;
     transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s linear 0.14s;
   }
   .yd-pop.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .yd-pop:focus { outline: none; }
   .yd-head { padding: 10px 12px 6px; }
-  .yd-head h2 { margin: 0; font-size: 15px; font-weight: 650; }
-  .yd-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .yd-head h2 { margin: 0; font-size: 18px; font-weight: 650; }
+  .yd-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
   .yd-summary { margin: 0; padding: 4px 12px 8px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; }
-  .yd-summary dt { color: var(--muted); font-size: 12.5px; }
+  .yd-summary dt { color: var(--muted); font-size: 13px; }
   .yd-summary dd { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .yd-empty { margin: 0; padding: 2px 12px 10px; color: var(--muted); font-size: 13px; }
-  .yd-status { margin: 0; padding: 0 12px; font-size: 12.5px; color: var(--muted); }
+  .yd-status { margin: 0; padding: 0 12px; font-size: 13px; color: var(--muted); }
   .yd-status:not(:empty) { padding-bottom: 8px; }
   .yd-status.error { color: var(--error); }
   .yd-group { padding: 4px 0; border-top: 1px solid var(--border); }
-  .yd-group h3 { margin: 0; padding: 4px 12px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); }
+  .yd-group h3 { margin: 0; padding: 4px 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); }
   .yd-row {
     display: flex; align-items: center; gap: 10px; width: 100%;
     min-height: 36px; min-width: 0; margin: 0; padding: 6px 12px;
     border: 0; border-radius: 10px; background: transparent; color: var(--text);
-    font: inherit; font-size: 13.5px; text-align: left; text-decoration: none; cursor: pointer;
+    font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer;
     transition: background 0.12s ease;
   }
   .yd-row:hover, .yd-row:focus-visible { background: var(--accent-tint); }
@@ -80,16 +80,16 @@
   .yd-row .yd-value { color: var(--muted); font-size: 13px; white-space: nowrap; }
   .yd-row .yd-mark { width: 14px; color: var(--accent); font-weight: 700; text-align: center; }
   .yd-row.yd-danger { color: var(--error); }
-  .yd-row.yd-back { color: var(--muted); font-size: 12.5px; min-height: 32px; }
-  .yd-foot { padding: 8px 12px 6px; border-top: 1px solid var(--border); font-size: 12.5px; }
+  .yd-row.yd-back { color: var(--muted); font-size: 13px; min-height: 32px; }
+  .yd-foot { padding: 8px 12px 6px; border-top: 1px solid var(--border); font-size: 13px; }
   .yd-foot a { color: var(--muted); }
   .yd-foot a:hover, .yd-foot a:focus-visible { color: var(--accent); }
   .yd-fields { display: grid; gap: 10px; padding: 4px 12px 8px; }
-  .yd-fields label { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+  .yd-fields label { display: grid; gap: 4px; font-size: 15px; color: var(--muted); }
   .yd-pop .yd-fields input, .yd-pop .yd-fields select, .yd-pop .yd-fields textarea {
     box-sizing: border-box; width: 100%; min-height: 0; max-height: none; padding: 8px 10px;
-    border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text);
-    font: inherit; font-size: 14px; line-height: 1.4; overflow-y: auto;
+    border: 1px solid var(--field); border-radius: 9px; background: var(--surface); color: var(--text);
+    font: inherit; font-size: 16px; line-height: 1.4; overflow-y: auto;
   }
   .yd-pop .yd-fields textarea { min-height: 62px; resize: vertical; }
   .yd-pop .yd-fields input:focus-visible, .yd-pop .yd-fields select:focus-visible, .yd-pop .yd-fields textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -97,7 +97,7 @@
   .yd-actions { display: flex; gap: 8px; padding: 2px 12px 10px; }
   .yd-action {
     min-height: 36px; min-width: 0; margin: 0; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px;
-    background: transparent; color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
   }
   .yd-action:hover { background: var(--accent-tint); }
   .yd-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

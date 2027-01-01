@@ -190,6 +190,19 @@ class AreaReport:
     kind: str = "street"                  # "street", "zip" or "neighborhood"
     title: str | None = None
     covers: str | None = None             # what is really shown, when that's more than the title says
+    # Every building found, not just the ones listed (MAX_BUILDINGS_SHOWN).
+    open_counts: dict[str, int] = field(default_factory=dict)
+    buildings_with_open: int = 0
+
+    @property
+    def open_total(self) -> int:
+        return sum(self.open_counts.values())
+
+    @property
+    def open_by_class(self) -> list[tuple[str, str, int]]:
+        """(class, plain name, open violations), most serious first."""
+        return [(c, building_service.CLASS_INFO[c]["name"], self.open_counts[c])
+                for c in building_service.CLASS_ORDER if self.open_counts.get(c)]
 
     @property
     def label(self) -> str:
@@ -758,6 +771,9 @@ def lookup(street: str, borough: str, zip_code: str | None = None, cross_street:
         buildings.append(Building(bbl=bbl, address=display_street(f"{entry['house']} {city_street}"), homes=0,
                                   open_counts=dict(entry["counts"])))
     buildings.sort(key=lambda b: _house_sort_key(b.address))
+    open_counts = Counter()
+    for building in buildings:
+        open_counts.update(building.open_counts)
 
     return AreaReport(
         street=city_street,
@@ -767,9 +783,27 @@ def lookup(street: str, borough: str, zip_code: str | None = None, cross_street:
         buildings=buildings[:MAX_BUILDINGS_SHOWN],
         buildings_total=len(buildings),
         violations_available=hpd is not None,
+        open_counts=dict(open_counts),
+        buildings_with_open=sum(1 for b in buildings if b.open_total),
         truncated=truncated,
         **facts,
     )
+
+
+def chat_prompt(report: AreaReport) -> str:
+    """The first message sent from "Ask the assistant". The tenant sees it as
+    their own, so it says only what the page shows, not that they live there."""
+    lines = [f"I looked up {report.label}."]
+    if report.kind == "street" and report.violations_available and report.buildings_total:
+        if report.open_total:
+            line = (f"City records show {report.open_total} open housing violations in "
+                    f"{report.buildings_with_open} of {report.buildings_total} buildings there")
+            urgent = report.open_counts.get("C")
+            lines.append(line + (f", {urgent} of them immediately hazardous (Class C)." if urgent else "."))
+        else:
+            lines.append("City records show no open housing violations there.")
+    lines.append("If something is wrong in my home, what can I do?")
+    return " ".join(lines)
 
 
 OFFICE_TITLES = {

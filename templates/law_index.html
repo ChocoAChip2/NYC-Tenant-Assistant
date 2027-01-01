@@ -1,13 +1,14 @@
 <!doctype html>
 {# Frontend rationale lives in docs/frontend/ -- this file intentionally carries no HTML/CSS/JS comments, because they would be served to anyone who opens View Source. See docs/frontend/law-page.md (The index) for why the groups start closed and why repealed sections are listed. #}
 {% from "_info.html" import info as info_tip, info_assets %}
-{% from "_language.html" import language_form, translation_notice with context %}
+{% from "_language.html" import translation_notice with context %}
+{% from "_header.html" import site_header with context %}
 <html lang="{{ html_lang() }}">
 <head>
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ product_name }} | {{ _("Law library") }}</title>
   <meta name="description" content="{{ _("Browse the official text of New York City and New York State tenant law, section by section.") }}">
@@ -23,9 +24,11 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #eef1f5;
+      --bg: #ffffff;
       --surface: #ffffff;
       --border: #d7dde5;
+      --field: #7a8896;
+      --soft: #f1f4f8;
       --text: #1c2733;
       --muted: #5b6b7c;
       --accent: #1c5d8c;
@@ -46,6 +49,8 @@
         --bg: #000000;
         --surface: #0a0a0a;
         --border: #2a2f35;
+        --field: #7b8794;
+        --soft: #16191d;
         --text: #e8edf2;
         --muted: #9aa7b4;
         --accent: #5b9bd5;
@@ -66,6 +71,8 @@
       --bg: #000000;
       --surface: #0a0a0a;
       --border: #2a2f35;
+      --field: #7b8794;
+      --soft: #16191d;
       --text: #e8edf2;
       --muted: #9aa7b4;
       --accent: #5b9bd5;
@@ -90,47 +97,6 @@
       color: var(--text);
       line-height: 1.55;
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .brand-name { font-size: 15px; font-weight: 600; }
-    nav { display: flex; gap: 16px; align-items: center; font-size: 13px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--accent); }
-    nav a.primary {
-      color: var(--on-accent);
-      background: var(--accent);
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-weight: 600;
-    }
-    nav a.primary:hover { background: var(--accent-hover); color: var(--on-accent); }
     main {
       max-width: 760px;
       margin: 0 auto;
@@ -139,8 +105,8 @@
       flex-direction: column;
       gap: 22px;
     }
-    h1 { font-size: 26px; line-height: 1.25; margin: 0; }
-    .lede { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 0; }
+    .lede { color: var(--muted); font-size: 16px; margin: 6px 0 0; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -149,11 +115,11 @@
     }
     button, .button {
       font: inherit;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       border: 0;
       border-radius: 8px;
-      padding: 11px 18px;
+      padding: 10px 18px;
       cursor: pointer;
       background: var(--accent);
       color: var(--on-accent);
@@ -163,6 +129,7 @@
       justify-content: center;
       gap: 8px;
       transition: background 0.15s ease;
+      min-height: 44px;
     }
     button:hover, .button:hover { background: var(--accent-hover); }
     button:disabled { opacity: 0.6; cursor: wait; }
@@ -175,7 +142,7 @@
     .alert {
       border-radius: 10px;
       padding: 14px 16px;
-      font-size: 14px;
+      font-size: 16px;
       border: 1px solid;
     }
     .alert.error { background: var(--error-tint); border-color: var(--error); color: var(--error); }
@@ -184,19 +151,19 @@
     .alert strong { display: block; margin-bottom: 3px; }
     .alert p { margin: 0; }
     .alert a { color: inherit; font-weight: 600; }
-    h2 { font-size: 16px; margin: 0 0 10px; }
-    .note { font-size: 13px; color: var(--muted); margin: 0; }
+    h2 { font-size: 20px; margin: 0 0 10px; }
+    .note { font-size: 16px; color: var(--muted); margin: 0; }
     .note a { color: var(--accent); }
     .goto { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
     .goto .field { flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; }
-    .goto label { font-size: 13.5px; font-weight: 600; }
+    .goto label { font-size: 15px; font-weight: 600; }
     .goto input {
       font: inherit;
       font-size: 16px;
       padding: 10px 12px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--field);
       border-radius: 8px;
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
       width: 100%;
     }
@@ -221,28 +188,27 @@
     summary::before { content: "+"; color: var(--accent); font-weight: 700; width: 12px; flex-shrink: 0; }
     details[open] > summary::before { content: "\2212"; }
     summary:hover .law-name { color: var(--accent); }
-    .law-name { font-size: 15.5px; font-weight: 600; }
-    .law-detail { font-size: 12.5px; color: var(--muted); }
-    .count { font-size: 12.5px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+    .law-name { font-size: 16px; font-weight: 600; }
+    .law-detail { font-size: 13px; color: var(--muted); }
+    .count { font-size: 13px; color: var(--muted); margin-left: auto; white-space: nowrap; }
     .sections { list-style: none; margin: 0; padding: 0 18px 12px; }
-    .sections li { padding: 8px 0; border-top: 1px solid var(--border); font-size: 14.5px; overflow-wrap: anywhere; }
+    .sections li { padding: 8px 0; border-top: 1px solid var(--border); font-size: 16px; overflow-wrap: anywhere; }
     .sections a { color: var(--text); text-decoration: none; }
     .sections a:hover { color: var(--accent); text-decoration: underline; }
     .cite { color: var(--accent); font-weight: 600; white-space: nowrap; margin-right: 6px; }
-    .tag { font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--warning-tint); color: var(--warning); font-weight: 600; white-space: nowrap; margin-left: 6px; }
+    .tag { font-size: 13px; padding: 2px 8px; border-radius: 6px; background: var(--warning-tint); color: var(--warning); font-weight: 600; white-space: nowrap; margin-left: 6px; }
     footer {
       max-width: 760px;
       margin: 0 auto;
       padding: 0 20px 40px;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       text-align: center;
     }
     footer a { color: var(--muted); text-decoration: underline; }
     footer a:hover { color: var(--accent); }
     @media (max-width: 480px) {
-      h1 { font-size: 22px; }
-      nav .hide-narrow { display: none; }
+      h1 { font-size: 26px; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
@@ -251,23 +217,7 @@
 </head>
 <body>
   {{ translation_notice() }}
-  <header>
-    <a class="brand" href="{{ home_url }}">
-      <span class="brand-mark" aria-hidden="true">{{ logo_monogram }}</span>
-      <span class="brand-name">{{ product_name }}</span>
-    </a>
-    <nav aria-label="{{ _("Site") }}">
-      {{ language_form() }}
-      <a href="{{ url_for('main.resources') }}">{{ _("Resources") }}</a>
-      <a class="hide-narrow" href="{{ url_for('main.learn_more') }}">{{ learn_more_label }}</a>
-      {% if logged_in %}
-        <a class="primary" href="{{ url_for('main.chat') }}">{{ _("Open chat") }}</a>
-      {% else %}
-        <a class="hide-narrow" href="{{ url_for('main.login') }}">{{ _("Log in") }}</a>
-        <a class="primary" href="{{ url_for('main.signup') }}">{{ _("Sign up free") }}</a>
-      {% endif %}
-    </nav>
-  </header>
+  {{ site_header() }}
   <main>
     <div>
       <h1>{{ _("Law library") }}</h1>

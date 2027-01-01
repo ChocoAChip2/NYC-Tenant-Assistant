@@ -93,7 +93,25 @@ class PublicLogoLinkTests(_CacheIsolation):
                     self.assertNotIn("url_for('main.home')", logo)
         for name in ("area", "building", "resources", "law", "law_index", "learn_more", "privacy"):
             with self.subTest(template=name):
-                self.assertIn('class="brand" href="{{ home_url }}"', (templates / f"{name}.html").read_text())
+                self.assertRegex((templates / f"{name}.html").read_text(), r'\{\{ site_header\(("[a-z]+")?\) \}\}')
+        self.assertIn('class="brand" href="{{ home_url }}"', (templates / "_header.html").read_text())
+
+    def test_every_page_has_the_same_menu_in_the_same_order(self):
+        for path in ("/", "/building", "/resources", "/learn-more", "/privacy", "/login", "/signup", "/forgot-password"):
+            with self.subTest(path=path):
+                body = _client().get(path).get_data(as_text=True)
+                menu = re.search(r'<nav class="site-menu".*?</nav>', body, re.S).group(0)
+                self.assertEqual(re.findall(r'href="([^"]+)"[^>]*>([^<]+)<', menu),
+                                 [("/chat", "Chat"), ("/", "My area"), ("/resources", "Resources")])
+                self.assertIn('href="/login">Log in</a>', body)
+
+    def test_every_page_template_has_the_menu_except_before_the_site_opens(self):
+        templates = Path(routes.__file__).parent / "templates"
+        for template in templates.glob("[a-z]*.html"):
+            source = template.read_text()
+            if "<html" in source and template.name not in ("coming_soon.html", "team_preview.html"):
+                with self.subTest(template=template.name):
+                    self.assertTrue("{{ site_header(" in source or '{{ site_menu("chat") }}' in source)
 
     def test_in_page_search_links_still_point_to_search_when_signed_in(self):
         client = _client(logged_in=True)

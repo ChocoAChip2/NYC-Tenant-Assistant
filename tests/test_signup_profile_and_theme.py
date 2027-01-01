@@ -1,9 +1,9 @@
 """Tests for the sign-up profile (name + date of birth) and the browser-matched theme.
 
-Sign-up now asks for first name, last name and date of birth, checks the
-tenant is at least 13, and stores the three fields ENCRYPTED in the new
+Sign-up asks for a date of birth (and no name since Jan 2027), checks the
+tenant is at least 13, and stores it ENCRYPTED in the new
 account's metadata (never in the clear -- if encryption isn't configured,
-nothing is stored). The first name greets the tenant in chat.
+nothing is stored). The chat no longer greets by name (Jan 2027).
 
 Every page follows the browser's light/dark preference, with dark being
 AMOLED black. See log/2026-09-30-signup-profile-and-theme.txt.
@@ -73,9 +73,12 @@ class NameValidationTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(profile_service.ProfileError):
                 self._ok(name)
 
-    def test_empty_and_too_long_are_refused_with_the_field_named(self):
-        with self.assertRaisesRegex(profile_service.ProfileError, "first name"):
-            self._ok("   ")
+    def test_a_name_is_optional(self):
+        for first, last in (("", ""), ("   ", None), ("Ana", ""), ("", "Rivera")):
+            profile = self._ok(first, last)
+            self.assertEqual((profile.first_name, profile.last_name), ((first or "").strip(), last or ""))
+
+    def test_too_long_is_refused_with_the_field_named(self):
         with self.assertRaisesRegex(profile_service.ProfileError, "last name"):
             self._ok("Ana", "x" * 51)
         self.assertEqual(len(self._ok("x" * 50).first_name), 50)
@@ -125,16 +128,16 @@ class MetadataTests(_Keys):
         self.assertEqual(json.loads(crypto_service.decrypt(metadata["profile"])),
                          {"first_name": "José", "last_name": "O'Brien", "date_of_birth": "1990-05-17"})
 
-    def test_first_name_round_trips(self):
-        self.assertEqual(profile_service.first_name_from_metadata(profile_service.to_metadata(self._profile())), "José")
+    def test_the_profile_round_trips(self):
+        profile = profile_service.read_metadata(profile_service.to_metadata(self._profile()))
+        self.assertEqual(profile["first_name"], "José")
 
-    def test_first_name_from_garbage_is_none_and_never_raises(self):
+    def test_a_garbage_profile_is_none_and_never_raises(self):
         for metadata in (None, {}, [], "x", {"profile": None}, {"profile": "José"}, {"profile": "enc:v1:k1:AAAA"},
                          {"profile": crypto_service.encrypt("not json")},
-                         {"profile": crypto_service.encrypt(json.dumps({"first_name": 5}))},
-                         {"profile": crypto_service.encrypt(json.dumps({"first_name": "  "}))}):
+                         {"profile": crypto_service.encrypt(json.dumps({"first_name": 5}))}):
             with self.subTest(metadata=metadata):
-                self.assertIsNone(profile_service.first_name_from_metadata(metadata))
+                self.assertIsNone(profile_service.read_metadata(metadata))
 
     def test_nothing_is_stored_when_encryption_is_off(self):
         with mock.patch.dict(os.environ, {"DATA_ENCRYPTION_KEYS": "", "DATA_ENCRYPTION_ACTIVE_KEY_ID": ""}):
@@ -193,8 +196,9 @@ class SignupRouteTests(_Keys):
         self.assertEqual(response.status_code, 302)
         metadata = service.sign_up_calls[0]["metadata"]
         self.assertTrue(crypto_service.is_encrypted(metadata["profile"]))
-        self.assertNotIn("Rivera", json.dumps(metadata))
-        self.assertEqual(profile_service.first_name_from_metadata(metadata), "Ana")
+        self.assertNotIn("1990", json.dumps(metadata))
+        self.assertEqual(profile_service.read_metadata(metadata),
+                         {"first_name": "", "last_name": "", "date_of_birth": "1990-05-17"})
 
     def test_under_13_never_creates_an_account(self):
         young = (date.today().replace(day=1).replace(year=date.today().year - 10)).isoformat()
@@ -203,28 +207,30 @@ class SignupRouteTests(_Keys):
         self.assertEqual(service.sign_up_calls, [])
         self.assertIn("at least 13", response.get_data(as_text=True))
 
-    def test_missing_name_never_creates_an_account(self):
-        response, service = self._post(first_name="")
-        self.assertEqual(service.sign_up_calls, [])
-        self.assertIn("Please enter your first name.", response.get_data(as_text=True))
+    def test_a_name_is_neither_asked_for_nor_kept(self):
+        page = _app(FakeSupabase()).test_client().get("/signup").get_data(as_text=True)
+        self.assertNotIn("first_name", page)
+        self.assertNotIn("last_name", page)
+        # A page left open from before still works; the name is dropped.
+        _, service = self._post(first_name="Ana", last_name="Rivera")
+        self.assertEqual(profile_service.read_metadata(service.sign_up_calls[0]["metadata"])["first_name"], "")
 
     def test_errors_keep_what_was_typed_except_the_password(self):
-        response, _ = self._post(last_name="R1vera")
+        response, service = self._post(date_of_birth="2031-05-17")
         body = response.get_data(as_text=True)
-        self.assertIn('value="Ana"', body)
-        self.assertIn('value="R1vera"', body)
-        self.assertIn('value="1990-05-17"', body)
+        self.assertEqual(service.sign_up_calls, [])
+        self.assertIn('value="2031-05-17"', body)
         self.assertIn('value="ana@example.com"', body)
         self.assertNotIn("Correct horse battery 1!", body)
 
     def test_typed_values_are_escaped_when_echoed(self):
-        body = self._post(first_name='"><script>x</script>')[0].get_data(as_text=True)
+        body = self._post(date_of_birth='"><script>x</script>')[0].get_data(as_text=True)
         self.assertNotIn("<script>x</script>", body)
 
     def test_existing_account_keeps_the_form_too(self):
         body = self._post(FakeSupabase(created=False))[0].get_data(as_text=True)
         self.assertIn("already exists", body.lower())
-        self.assertIn('value="Ana"', body)
+        self.assertIn('value="1990-05-17"', body)
 
     def test_page_explains_confidentiality_and_limits_the_date_picker(self):
         body = _app(FakeSupabase()).test_client().get("/signup").get_data(as_text=True)
@@ -232,40 +238,31 @@ class SignupRouteTests(_Keys):
         self.assertIn("Used for your account.", body)
         latest = profile_service.latest_allowed_birthday(date.today()).isoformat()
         self.assertIn(f'max="{latest}"', body)
-        for field, hint in (("first_name", "given-name"), ("last_name", "family-name"), ("date_of_birth", "bday")):
-            self.assertRegex(body, rf'name="{field}"[^>]*autocomplete="{hint}"[^>]*required')
+        self.assertRegex(body, r'name="date_of_birth"[^>]*autocomplete="bday"[^>]*required')
 
 
-class GreetingTests(_Keys):
-    def _login(self, user_metadata):
-        client = _app(FakeSupabase(user_metadata=user_metadata)).test_client()
-        client.post("/login", data={"email": "ana.r@example.com", "password": "Str0ng!pass"})
-        with client.session_transaction() as session:
-            return session.get("first_name")
+class NoGreetingByNameTests(_Keys):
+    def test_login_keeps_the_name_out_of_the_session_and_clears_an_old_one(self):
+        saved = profile_service.to_metadata(profile_service.validate("Ana", "Rivera", "1990-05-17", today=TODAY))
+        for metadata in (saved, None, {"profile": "garbage"}):
+            with self.subTest(metadata=metadata):
+                client = _app(FakeSupabase(user_metadata=metadata)).test_client()
+                with client.session_transaction() as session:
+                    session["first_name"] = "Ana"
+                client.post("/login", data={"email": "ana.r@example.com", "password": "Str0ng!pass"})
+                with client.session_transaction() as session:
+                    self.assertEqual(session["user_email"], "ana.r@example.com")
+                    self.assertNotIn("first_name", session)
 
-    def test_login_puts_the_first_name_in_the_session(self):
-        metadata = profile_service.to_metadata(profile_service.validate("Ana", "Rivera", "1990-05-17", today=TODAY))
-        self.assertEqual(self._login(metadata), "Ana")
-
-    def test_accounts_without_a_profile_log_in_normally(self):
-        self.assertIsNone(self._login(None))
-        self.assertIsNone(self._login({"profile": "garbage"}))
-
-    def test_chat_greets_by_first_name_in_the_page_and_its_script(self):
+    def test_the_chat_start_names_nobody(self):
         client = _app(ChatFakeSupabase()).test_client()
         _logged_in_session(client)
         with client.session_transaction() as session:
-            session["first_name"] = "Ana"
+            session["first_name"] = "Zelda"
         body = client.get("/chat").get_data(as_text=True)
-        self.assertIn(">Welcome, Ana</p>", body)
-        self.assertIn('const firstName = "Ana";', body)
-
-    def test_chat_falls_back_to_the_email_handle(self):
-        client = _app(ChatFakeSupabase()).test_client()
-        _logged_in_session(client)
-        body = client.get("/chat").get_data(as_text=True)
-        self.assertIn(">Welcome, Tenant</p>", body)
-        self.assertIn('const firstName = "";', body)
+        self.assertIn("What can I help you with?", body)
+        for text in ("Zelda", "Welcome", "Good morning", "Good evening"):
+            self.assertNotIn(text, body)
 
 
 def _block(source, start):
@@ -282,7 +279,9 @@ class ThemeTests(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertIn("@media (prefers-color-scheme: dark)", source)
                 self.assertIn('<meta name="color-scheme" content="light dark">', source)
-                self.assertIn('<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">', source)
+                # The browser's own bar matches the navy top bar, which the coming-soon pages don't have.
+                top = "#000000" if name in ("coming_soon.html", "team_preview.html") else "#12324d"
+                self.assertIn(f'<meta name="theme-color" content="{top}" media="(prefers-color-scheme: dark)">', source)
                 for start in self.DARK_STARTS:
                     self.assertEqual(_block(source, start)["bg"], "#000000")
 

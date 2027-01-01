@@ -14,21 +14,24 @@ sources. What the page shows:
 - **Header card:** the city's spelling of the street, what it's like
   ("Mostly elevator apartment buildings · about 561 homes · zoned
   residential", with the zoning code behind an "i").
-- **"This street crosses more than one district"** when the Council,
-  community, Assembly or State Senate district isn't single. The ZIP /
-  cross-street fields open automatically so the tenant can narrow it.
-- **Your representatives:** Council Member, Assembly Member, State
-  Senator (names from `elected_officials`, links to each official
-  district page), U.S. Representative (district number + the House's
-  "find your representative" page; we don't keep federal names).
-- **Community board:** office, phone, email, meeting time, website, from
-  the City's community board directory.
-- **Area facts:** ZIP codes, police precinct, school district, community
-  district.
+- **Open violations on this street:** the total, how many buildings have
+  any, and one box per class. Counted over every building found, before the
+  list is cut to 200. Left out when the counts are unavailable.
 - **Homes on this street:** residential lots plus corner buildings HPD
-  files under this street, each with its open violations ("N hazardous"
-  = Class C). Tapping one opens `/building` for that address, so the
-  tenant never types a house number.
+  files under this street, by house number, each with its open violations
+  ("N immediately hazardous" = Class C, the City's own words). Tapping one
+  opens `/building` for that address, so the tenant never types a number.
+- **Get help:** ask the assistant (the same saved-question hand-off as the
+  building page) or report to 311.
+- **Folded, closed on a street:** representatives (with "This street
+  crosses more than one district" when the Council, community, Assembly or
+  State Senate district isn't single; the ZIP and cross-street fields open
+  so the tenant can narrow it), community board, and area facts (ZIP codes,
+  precinct, school and community district). We don't keep federal names, so
+  Congress links to the House's own finder.
+
+A ZIP code or neighborhood has no buildings list, totals or ranking, so its
+representatives, boards and facts start open.
 
 ## Also a ZIP code, a neighborhood or a borough (2026-12-30)
 

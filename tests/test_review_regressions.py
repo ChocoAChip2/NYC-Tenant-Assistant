@@ -9,13 +9,14 @@ from unittest import mock
 from flask import Flask
 
 from routes import main_bp
-from tests.app_test_support import SIGNUP_PROFILE, configure_test_app
+from tests.app_test_support import SIGNUP_PROFILE, configure_test_app, reset_rate_limits
 from tests.review_support import MemorySupabase, ReviewAI
 from supabase_service import SupabaseService
 
 
 class ReviewJourneyTests(unittest.TestCase):
     def setUp(self):
+        reset_rate_limits()  # the limiter keeps its counts between test files
         self.service = MemorySupabase()
         self.ai = ReviewAI()
         self.app = Flask(__name__, template_folder=str(Path(__file__).resolve().parents[1] / "templates"))

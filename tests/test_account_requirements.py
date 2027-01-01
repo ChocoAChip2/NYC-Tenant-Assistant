@@ -22,7 +22,7 @@ from tests.app_test_support import configure_test_app
 from tests.test_crypto_service import KEY_A, _configured
 from tests.test_signup_profile_and_theme import TEMPLATES, FakeAI
 
-FORM = {"first_name": "Ana", "last_name": "Rivera", "date_of_birth": "1990-05-17"}
+FORM = {"date_of_birth": "1990-05-17"}
 
 
 class FakeSupabase:
@@ -95,7 +95,7 @@ class _Keys(unittest.TestCase):
         crypto_service.reload_keys()
 
     def profile_metadata(self):
-        return profile_service.to_metadata(profile_service.validate(**FORM))
+        return profile_service.to_metadata(profile_service.validate("", "", **FORM))
 
 
 class LoginTests(_Keys):
@@ -183,7 +183,8 @@ class CompletePageTests(_Keys):
         body = self._pending_client(FakeSupabase()).get("/account/complete?next=/chat").get_data(as_text=True)
         self.assertIn(account_requirements.PROFILE.title, body)
         self.assertIn("Your account was made before we asked.", body)
-        self.assertIn('name="first_name"', body)
+        self.assertIn('name="date_of_birth"', body)
+        self.assertNotIn("first_name", body)
         self.assertIn("Your details stay confidential.", body)
         self.assertNotIn("Remind me next time", body)
         self.assertIn('name="next" value="/chat"', body)
@@ -195,9 +196,11 @@ class CompletePageTests(_Keys):
         self.assertTrue(response.headers["Location"].endswith("/chat?conversation_id=c1"))
         (metadata,) = service.updates
         self.assertTrue(crypto_service.is_encrypted(metadata["profile"]))
-        self.assertNotIn("Rivera", json.dumps(metadata))
+        self.assertNotIn("1990", json.dumps(metadata))
+        self.assertEqual(profile_service.read_metadata(metadata),
+                         {"first_name": "", "last_name": "", "date_of_birth": "1990-05-17"})
         sess = _session(client)
-        self.assertEqual(sess["first_name"], "Ana")
+        self.assertNotIn("first_name", sess)
         self.assertEqual((sess["access_token"], sess["refresh_token"]), ("acc-2", "ref-2"))
         self.assertEqual(sess[account_requirements.SESSION_KEY]["missing"], [])
         self.assertEqual(client.get("/chat").status_code, 200)
@@ -209,8 +212,22 @@ class CompletePageTests(_Keys):
         self.assertEqual(response.status_code, 400)
         body = response.get_data(as_text=True)
         self.assertIn("at least 13", body)
-        self.assertIn('value="Rivera"', body)
+        self.assertIn('value="2020-01-01"', body)
         self.assertEqual(service.updates, [])
+
+    def test_a_name_saved_meanwhile_is_left_alone(self):
+        """Asked at sign-in, then filled in from Settings in another tab."""
+        saved = profile_service.to_metadata(profile_service.validate("Ana", "Rivera", "1990-05-17"))
+        service = FakeSupabase(metadata=saved)
+        client = self._pending_client(service)
+        response = client.post("/account/complete", data={**FORM, "action": "save", "next": "/chat"})
+        self.assertTrue(response.headers["Location"].endswith("/chat"))
+        self.assertEqual(service.updates, [])
+        self.assertEqual(_session(client)[account_requirements.SESSION_KEY]["missing"], [])
+
+    def test_an_account_without_a_name_is_not_asked_again(self):
+        nameless = profile_service.to_metadata(profile_service.validate("", "", "1990-05-17"))
+        self.assertEqual(account_requirements.missing(nameless), [])
 
     def test_a_failed_save_lets_the_tenant_continue(self):
         client = self._pending_client(FakeSupabase(fail_update=True))

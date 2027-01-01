@@ -90,10 +90,10 @@ instead of the form adding a box that breaks the shared gap and alignment.
 **In:** `chat.html`
 
 There is a page-wide `button { min-width: 76px; height: 44px; … }` rule
-sized for the primary buttons. The send button is a 34px circle, so it has
+sized for the primary buttons. The send button is a 44px circle, so it has
 to beat that rule. Using the id selector gives it the specificity to win
 **without `!important`**. Rewriting these as `.send-btn` would silently
-restore the 76×44 sizing and break the composer pill.
+restore the 76px width and break the composer pill.
 
 The same applies to the `.row-menu-panel` buttons, which explicitly reset
 `min-width`/`height` for the same reason — without those resets, menu items

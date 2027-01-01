@@ -1,0 +1,23 @@
+2027-01-01  Stop, and waiting text that is true
+
+Requirement (design choices, Dec 31): add Stop. Name a step like "Checking
+official sources" only while it really runs.
+
+What
+- Stop replaces the send button while a reply is being written. The message
+  stays in the box.
+- The server now tells the page when a step starts. "Checking official
+  sources" shows only when a search of the law library really begins.
+- The reply still comes whole, after its sources are checked. Other callers of
+  /chat/message get the same single answer as before.
+- A reply already being written when the tenant stops or leaves is still saved.
+  Sending the same message again shows that reply instead of asking twice, and
+  a late reply never lands under a newer message.
+
+Evidence
+- tests/test_reply_steps.py.
+- On a local gunicorn with one worker: steps arrived as they happened, and the
+  reply was saved after the connection was cut during each step.
+- In headless Chrome: both steps shown, Stop by keyboard, then sent again with
+  one reply stored.
+- Not tested: whether Render's own servers pass the lines on as they happen.

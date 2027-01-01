@@ -650,10 +650,10 @@ class ChatContinuationTests(unittest.TestCase):
         self.assertIn("data-continue-form hidden", body)
         self.assertIn('sessionStorage.getItem("pendingChatTitle")', body)
 
-    def test_the_empty_state_links_to_the_lookup(self):
+    def test_the_empty_state_links_to_the_lookup_and_free_help(self):
         body = self._chat_body()
-        self.assertIn('href="/?chip=look_up_street"', body)  # street search, the default lookup since 2026-10-07
-        self.assertIn('href="/resources?chip=free_help"', body)
+        self.assertRegex(body, r'<a href="/area"[^>]*>My area</a>|<a href="/"[^>]*>My area</a>')
+        self.assertIn('href="/resources?chip=free_help#free-help"', body)
 
     def test_plain_new_chat_clears_a_stale_pending_prompt(self):
         """Without this, a prompt stored on the building page and never

@@ -120,12 +120,8 @@ def count_request(response) -> None:
             record("chip_click", request.args.get("chip") or "")
     elif method == "POST":
         if endpoint == "main.chat_message":
-            if status == 200 and response.is_json:
-                record("chat", "message_sent")
-                if (response.get_json(silent=True) or {}).get("sources"):
-                    record("chat", "reply_with_citations")
-            elif status in (500, 503):
-                record("ai_error", "unavailable" if status == 503 else "failed")
+            if response.is_json or status != 200:  # a streamed reply counts itself when it ends
+                count_reply(status, response.get_json(silent=True) or {})
         elif endpoint == "main.create_conversation" and status == 302 and "conversation_id=" in (response.location or ""):
             record("chat", "conversation_created")
             record("chip_click", request.form.get("chip") or "")
@@ -141,6 +137,21 @@ def count_request(response) -> None:
             record("account_complete", "skipped" if request.form.get("action") == "skip" else "saved")
         elif endpoint == "main.login" and status == 200:
             record("login", "failure")
+
+
+def count_reply(status: int, body: dict) -> None:
+    """One answered (or failed) chat message, whichever way it was sent."""
+    try:
+        if opted_out():
+            return
+        if status == 200:
+            usage_metrics.record("chat", "message_sent")
+            if body.get("sources"):
+                usage_metrics.record("chat", "reply_with_citations")
+        elif status in (500, 503):
+            usage_metrics.record("ai_error", "unavailable" if status == 503 else "failed")
+    except Exception as exc:  # noqa: BLE001 -- counting must never cost a reply
+        logger.warning("Usage counting failed (%s).", type(exc).__name__)
 
 
 def _same_site() -> bool:

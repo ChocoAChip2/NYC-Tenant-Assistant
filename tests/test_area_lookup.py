@@ -190,6 +190,26 @@ class LookupTests(_Isolated):
         self.assertEqual(numbers, sorted(numbers))
         self.assertTrue(all(b.address.endswith("Echo Place") for b in report.buildings))
 
+    def test_totals_count_every_building_even_past_the_list(self):
+        full, _ = self.lookup("Echo Place", "Bronx")
+        self.assertEqual(full.open_total, sum(b.open_total for b in full.buildings))
+        self.assertEqual(full.buildings_with_open, sum(1 for b in full.buildings if b.open_total))
+        self.assertGreater(full.open_total, 0)
+        with mock.patch.object(area_service, "MAX_BUILDINGS_SHOWN", 2):
+            cut, _ = self.lookup("Echo Place", "Bronx")
+        self.assertEqual(len(cut.buildings), 2)
+        self.assertEqual(cut.open_counts, full.open_counts)
+        self.assertEqual([c for c, _, _ in full.open_by_class], [c for c in "CBAI" if full.open_counts.get(c)])
+
+    def test_the_question_sent_to_the_assistant_says_only_what_the_page_shows(self):
+        report, _ = self.lookup("Echo Place", "Bronx")
+        prompt = area_service.chat_prompt(report)
+        self.assertIn("I looked up Echo Place, Bronx.", prompt)
+        self.assertIn(f"{report.open_total} open housing violations", prompt)
+        self.assertNotIn("I live", prompt)
+        report.violations_available = False
+        self.assertNotIn("violations", area_service.chat_prompt(report))
+
     def test_corner_buildings_hpd_files_on_this_street_are_listed(self):
         # 175 Echo Place: its tax lot is addressed on another street, but
         # HPD files its 40+ open violations under Echo Place.
@@ -309,6 +329,25 @@ class RouteTests(_Isolated):
         # Public pages never name where the data comes from in the backend.
         for word in ("PLUTO", "GeoSearch", "arcgis", "Socrata"):
             self.assertNotIn(word, body)
+
+    def test_street_results_run_totals_buildings_help_then_the_folded_rest(self):
+        body = self.get("/area?street=echo+pl&borough=Bronx").get_data(as_text=True)
+        order = ["Open violations on this street", "Homes on this street", "Get help",
+                 "Your representatives", "Bronx Community Board 5", "Area facts"]
+        found = [body.index(text) for text in order]
+        self.assertEqual(found, sorted(found))
+        self.assertIn('href="https://portal.311.nyc.gov/"', body)
+        self.assertGreaterEqual(body.count('<details class="card fold'), 3)
+        self.assertNotRegex(body, r'<details class="card fold[^>]* open>')
+
+    def test_asking_the_assistant_works_signed_in_and_out(self):
+        getter, _ = fake_get_json()
+        with mock.patch.object(area_service, "_get_json", getter):
+            out = _client().get("/area?street=echo+pl&borough=Bronx").get_data(as_text=True)
+            signed_in = _client(logged_in=True).get("/area?street=echo+pl&borough=Bronx").get_data(as_text=True)
+        self.assertRegex(out, r'href="/signup" data-prompt="I looked up Echo Place')
+        self.assertRegex(signed_in, r'<button type="submit" data-prompt="I looked up Echo Place')
+        self.assertIn("pendingChatPrompt", signed_in)
 
     def test_errors_are_plain_and_have_the_right_status(self):
         cases = {

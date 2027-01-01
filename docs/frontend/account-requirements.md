@@ -29,7 +29,7 @@ reminders) would repeat that gap. This is the general fix.
    - **Save and continue** writes them in a single metadata update
      through the tenant's own session. No service-role key is involved.
    - The tenant then continues to where they were going.
-4. **Settings → Your name** edits the same data at any time, and marks
+4. **Settings → Your details** edits the same data at any time, and marks
    the requirement met for the session.
 
 ### Never a dead end
@@ -37,6 +37,9 @@ reminders) would repeat that gap. This is the general fix.
 - **Can't be collected right now:** a requirement that can't be
   collected (the profile, with no encryption key configured) is not
   asked.
+- **Filled in meanwhile:** the account is read again just before saving, so
+  a profile saved from Settings in another tab (with a name in it) is never
+  overwritten.
 - **Save fails:** the tenant carries on, and is asked again at the next
   login.
 - **Account can't be read** (auth down): nothing is gated, and the check
@@ -82,5 +85,4 @@ is asked again, so update it to look for the new data.
 - Anything personal goes through `crypto_service` before it is stored,
   as the profile does.
 - `collect` returns only what should be written to the account.
-- Session updates are for display only, like the first name for the
-  greeting. They live in the tenant's own signed cookie.
+- Session updates are for display only. They live in the tenant's own signed cookie.

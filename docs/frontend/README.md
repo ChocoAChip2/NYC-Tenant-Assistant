@@ -44,7 +44,8 @@ missed one.
 **Design tokens.** A cool-neutral, civic-blue palette — one accent color
 reused everywhere, chosen to sit in the same register as nyc.gov / ny.gov
 without copying them. `--bg`, `--surface`, `--border`, `--text`, `--muted`,
-`--accent`, `--accent-hover`, `--accent-tint`, `--on-accent`, plus
+`--accent`, `--accent-hover`, `--accent-tint`, `--on-accent`, `--field`
+(input outlines, at least 3:1), `--soft` (hovers and pills), plus
 `--error`/`--warning`/`--success` and their `-tint` pairs.
 
 **Text on an accent fill uses `--on-accent`, never `#fff`.** White on the
@@ -59,7 +60,7 @@ page carries:
 
 - `<meta name="color-scheme" content="light dark">` so form controls,
   scrollbars and the date picker match before any CSS loads;
-- two `theme-color` metas (`#eef1f5` light, `#000000` dark) for the
+- two `theme-color` metas (`#12324d`, the top bar, in both modes) for the
   mobile browser bar;
 - an inline `<script>` in `<head>`, *before* `<style>`, that reads
   `localStorage.theme` and sets `data-theme` on `<html>`. It runs

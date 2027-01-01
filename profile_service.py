@@ -1,4 +1,9 @@
-"""The sign-up profile: first name, last name and date of birth.
+"""The account profile: a date of birth, and a name for those who gave one.
+
+Sign-up and the finish-your-account page ask only for the date of birth
+(design choices, Jan 1 2027); they asked for a name too before that. A name
+can be added, changed or removed in Settings, and a saved one is never
+touched otherwise. Without one, first_name and last_name are empty strings.
 
 WHY IT IS STORED THE WAY IT IS
 At sign-up there is no session yet (the tenant still has to confirm their
@@ -14,15 +19,13 @@ If encryption is not configured on a deployment, the profile is NOT
 stored at all: the sign-up page promises it is kept encrypted, and that
 promise is only kept by not writing plaintext. The age check still runs.
 
-Accounts made before sign-up asked for a name can add one from Settings
-("Your name"), which writes the same envelope through the tenant's own
+Settings ("Your details") writes the same envelope through the tenant's own
 session (supabase_service.update_profile).
 
 WHAT IT IS USED FOR
-The first name greets the tenant in chat (kept in the session, which is
-the tenant's own browser). The date of birth confirms they are old enough
-to use the service (MIN_AGE). Nothing else reads either field, and neither
-is ever sent to the AI.
+The date of birth confirms they are old enough to use the service
+(MIN_AGE). The name is only shown back to the tenant in Settings (the chat
+greeted by it until Jan 2027). Neither is ever sent to the AI.
 """
 
 from __future__ import annotations
@@ -74,7 +77,7 @@ def latest_allowed_birthday(today: date) -> date:
 def _clean_name(raw: str, label: str) -> str:
     name = " ".join((raw or "").split())
     if not name:
-        raise ProfileError(_("Please enter your %(label)s.", label=_(label)))
+        return ""  # a name is optional
     if len(name) > MAX_NAME_LENGTH:
         raise ProfileError(_("Your %(label)s can be at most %(limit)s characters.", label=_(label), limit=MAX_NAME_LENGTH))
     if not _NAME_RE.match(name):
@@ -136,13 +139,6 @@ def read_metadata(metadata) -> dict | None:
         if not all(isinstance(value, str) for value in fields.values()):
             return None
         return fields
-    except Exception:  # noqa: BLE001 -- a greeting is never worth a failed page
+    except Exception:  # noqa: BLE001 -- a name is never worth a failed page
         logger.warning("Could not read the account profile.", exc_info=True)
         return None
-
-
-def first_name_from_metadata(metadata) -> str | None:
-    """The first name from an account's metadata, or None (never raises)."""
-    profile = read_metadata(metadata)
-    name = profile["first_name"] if profile else None
-    return name if name and name.strip() else None

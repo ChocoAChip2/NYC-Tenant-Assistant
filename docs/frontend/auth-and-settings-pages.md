@@ -69,17 +69,18 @@ this page and `chat.html` read. "Match system" *removes* the key and the
 `data-theme` attribute rather than storing a `"system"` value, so the
 `prefers-color-scheme` media query takes over.
 
-### Your name
+### Your details
 
-The same three fields as sign-up (first name, last name, date of birth),
-with the same confidentiality note, so accounts made before sign-up asked
-for a name can add one. It is pre-filled from the account's encrypted
-profile, read fresh from Supabase auth on each visit. If that read fails
-(an expired token, auth down), the form shows empty but the hint does not
-claim there is no name on file. Saving goes to `POST /settings/profile`,
-which validates with `profile_service`, writes the envelope through the
-tenant's own session (`supabase_service.update_profile`), keeps any
-rotated tokens, and updates the chat greeting straight away.
+Name (optional) and date of birth, with the same confidentiality note as
+sign-up. It is pre-filled from the account's encrypted profile, read fresh
+on each visit. If that read fails, the form shows empty but the hint does not
+claim there is nothing on file. Saving goes to `POST /settings/profile`, which
+validates with `profile_service`, writes the envelope through the tenant's own
+session, and keeps any rotated tokens.
+
+Clearing the name removes it, but only if the form was showing one
+(`name_shown`). Otherwise blank boxes may mean the read failed, so the saved
+name is looked up again and kept; if that fails too, nothing is saved.
 
 ### The account form is selected by id
 
@@ -130,20 +131,19 @@ duplicate signup directly, so the route detects it and passes it through —
 otherwise someone gets told to "check your email" for a confirmation that
 was never sent.
 
-### Name and date of birth
+### Date of birth
 
-The form asks for first name, last name and date of birth above the email
-field, with a lock-icon note directly under them saying the details are
-kept confidential. The note's promises are what the code does, so keep
+The form asks for a date of birth above the email field (and, until Jan 2027,
+a name), with a lock-icon note directly under it saying the details are kept
+confidential. Nothing in the app needs a name, so an account without one works
+everywhere. The note's promises are what the code does, so keep
 them in step with `profile_service.py`:
 
-- **"encrypted before they're stored"** — the three fields go into the new
+- **"encrypted before they're stored"** — it goes into the new
   account's Supabase `user_metadata` as one AES-GCM envelope
   (`crypto_service`). If encryption isn't configured, nothing is stored.
-- **"used only to greet you and confirm your age"** — the first name is
-  decrypted at login into the session and shown as "Good morning, Ana" in
-  chat (both the Jinja greeting and the time-of-day script prefer it over
-  the email handle). The date of birth is only checked at sign-up.
+- **the name** is only shown back in Settings. The chat greeted by it until
+  Jan 2027. The date of birth is only checked when it is entered.
 - **"never sent to the AI"** — neither field is read by the chat route.
 - **"deleted with your account"** — it lives on the `auth.users` row the
   account-deletion purge removes.

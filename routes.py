@@ -12,7 +12,7 @@ import time
 import logging
 from datetime import date
 import os
-from flask import Blueprint, abort, current_app, flash, jsonify, make_response, redirect, render_template, request, session, url_for, send_file
+from flask import Blueprint, abort, current_app, flash, jsonify, make_response, redirect, render_template, request, session, stream_with_context, url_for, send_file
 
 import account_requirements
 import area_service
@@ -261,11 +261,7 @@ def _start_session(auth_response) -> None:
     session["access_token"] = auth_response.session.access_token
     session["refresh_token"] = auth_response.session.refresh_token
     metadata = getattr(auth_response.user, "user_metadata", None)
-    first_name = profile_service.first_name_from_metadata(metadata)
-    if first_name:
-        session["first_name"] = first_name
-    else:
-        session.pop("first_name", None)
+    session.pop("first_name", None)  # kept for the chat greeting until Jan 2027
     i18n.remember_from_account(metadata)
     # A fresh login re-checks everything and forgets earlier skips.
     session.pop(account_requirements.SKIPPED_KEY, None)
@@ -636,6 +632,8 @@ def _render_area_lookup():
         office_titles=area_service.OFFICE_TITLES,
         display_street=area_service.display_street,
         max_street_length=area_service.MAX_STREET_LENGTH,
+        chat_prompt=area_service.chat_prompt(report) if report else "",
+        chat_title=report.label[:80] if report else "",
         logged_in=bool(session.get("user_id")),
     ), status
 
@@ -681,8 +679,6 @@ def signup():
         # retyped -- except the password, which is never echoed.
         entered = {
             "email": email,
-            "first_name": request.form.get("first_name", ""),
-            "last_name": request.form.get("last_name", ""),
             "date_of_birth": request.form.get("date_of_birth", ""),
         }
 
@@ -694,9 +690,7 @@ def signup():
             return retry()
 
         try:
-            profile = profile_service.validate(
-                entered["first_name"], entered["last_name"], entered["date_of_birth"], today=today
-            )
+            profile = profile_service.validate("", "", entered["date_of_birth"], today=today)
         except profile_service.ProfileError as exc:
             flash(_(str(exc)), "error")
             return retry()
@@ -1108,15 +1102,9 @@ def chat():
         )
         _name_older_conversation(supabase_service, user_client, active, session["user_id"], messages)
 
-    # Nothing asked yet: no chats, or only the empty one now open.
-    new_user = not archived_conversations and not messages and all(
-        c.get("id") == conversation_id for c in conversations)
-
     return render_template(
         "chat.html",
-        new_user=new_user,
         user_email=session["user_email"],
-        first_name=session.get("first_name"),
         ai_ready=get_ai_service().is_ready(),
         conversations=conversations,
         archived_conversations=archived_conversations,
@@ -1347,7 +1335,9 @@ def delete_conversation(conversation_id):
 def _ground_reply(user_client, question, history, context=None):
     """Retrieve law, ask for a grounded answer, and check what comes back.
 
-    Returns (reply, source_chips). Every step except the model call itself
+    A generator: it yields the name of each step as that step starts
+    ("sources" only when a search really runs, then "writing") and returns
+    (reply, source_chips). Every step except the model call itself
     is wrapped, because this whole subsystem is optional and a tenant
     asking about heat should never see an error because a vector index was
     not built. The model call is deliberately NOT wrapped: chat_message()
@@ -1367,6 +1357,7 @@ def _ground_reply(user_client, question, history, context=None):
     passages = []
     try:
         if retrieval_service.is_enabled():
+            yield "sources"
             retriever = retrieval_service.RetrievalService(
                 supabase_client=user_client,
                 gemini_client=getattr(ai_service_instance, "client", None),
@@ -1376,6 +1367,7 @@ def _ground_reply(user_client, question, history, context=None):
         logger.exception("Legal retrieval failed; answering without sources.")
         passages = []
 
+    yield "writing"
     if not passages:
         # Either grounding is off, or nothing cleared the relevance floor.
         # An uncited answer is the honest outcome, not a failure. Markers
@@ -1501,7 +1493,10 @@ def _name_older_conversation(supabase_service, user_client, conversation, user_i
 @main_bp.route("/chat/message", methods=["POST"])
 @limiter.limit("20 per minute; 300 per day")
 def chat_message():
-    """Persist a user message, generate an AI reply from the stored history, and persist that too."""
+    """Persist a user message, generate an AI reply from the stored history, and persist that too.
+
+    Answers with one JSON body, or, for a page that asks for it, with the
+    steps as they happen (_step_lines)."""
     if not session.get("user_id"):
         return jsonify({"error": _("Please log in first.")}), 401
 
@@ -1536,9 +1531,77 @@ def chat_message():
         logger.exception("Could not check the conversation before sending.")
         return jsonify({"error": _("Could not open this conversation right now. Please try again.")}), 503
 
+    steps = _answer_message(supabase_service, user_client, conversation_id, user_id, content,
+                            resend=payload.get("resend") is True)
+    if request.accept_mimetypes.best != STEPS_MIMETYPE:
+        while True:
+            try:
+                next(steps)
+            except StopIteration as finished:
+                body, status = finished.value
+                return jsonify(body), status
+    return current_app.response_class(
+        stream_with_context(_step_lines(steps)), mimetype=STEPS_MIMETYPE,
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
+
+
+STEPS_MIMETYPE = "application/x-ndjson"
+
+
+def _step_lines(steps):
+    """The reply as lines of JSON: {"step": ...} as each step starts, then one
+    {"status": ..., "body": ...}. The reply is never sent in pieces: it is
+    only true once it has been checked and saved.
+
+    If the tenant presses Stop or leaves, the lines go nowhere but the work
+    carries on, so a reply that was already being written is still saved."""
+    import usage_routes
+
+    listening = True
+    while True:
+        try:
+            step = next(steps)
+        except StopIteration as finished:
+            body, status = finished.value
+            break
+        if listening:
+            try:
+                yield json.dumps({"step": step}) + "\n"
+            except GeneratorExit:
+                listening = False
+    usage_routes.count_reply(status, body)
+    if listening:
+        yield json.dumps({"status": status, "body": body}) + "\n"
+
+
+def _reply_body(reply, sources=()):
+    return {"reply": reply, "reply_html": render_markdown(reply), "sources": list(sources)}
+
+
+def _is_answered(messages, content):
+    """Whether these messages end with a reply to this very message."""
+    return [m.get("role") for m in messages[-2:]] == ["user", "assistant"] and messages[-2].get("content") == content
+
+
+def _latest_messages(supabase_service, user_client, conversation_id):
+    """The last two messages as stored now, oldest first; [] when that can't be read."""
+    try:
+        return supabase_service.latest_messages(user_client, conversation_id, 2)
+    except Exception:  # noqa: BLE001 -- a check that can't run must not cost the tenant the reply
+        logger.warning("Could not re-read the conversation before saving a reply.", exc_info=False)
+        return []
+
+
+def _answer_message(supabase_service, user_client, conversation_id, user_id, content, resend=False):
+    """Save the message, write the reply, check it and save it. A generator of
+    step names (see _ground_reply) that returns (body, HTTP status)."""
     try:
         context = supabase_service.get_case_context(user_client, conversation_id)["context"]
         history = supabase_service.fetch_messages_for_conversation(user_client, conversation_id)
+        if resend and _is_answered(history[-2:], content):
+            # Stopped or timed out, but the reply was saved after all.
+            return _reply_body(history[-1]["content"]), 200
         # A failed model call leaves a saved, unanswered tenant turn. Reuse
         # it on retry, including after a page reload, rather than repeating
         # it in the transcript and in the model's input.
@@ -1552,12 +1615,20 @@ def chat_message():
                 "content": content,
             })
             history.append({"role": "user", "content": content})
-        reply, sources = _ground_reply(
+        reply, sources = yield from _ground_reply(
             user_client,
             content,
             [{"role": message["role"], "content": message["content"]} for message in history],
             context=context,
         )
+
+        # The tenant may have pressed Stop, or sent again, while this was
+        # being written. Never answer a message twice or out of turn.
+        latest = _latest_messages(supabase_service, user_client, conversation_id)
+        if _is_answered(latest, content):
+            return _reply_body(latest[-1]["content"]), 200
+        if latest and (latest[-1].get("role"), latest[-1].get("content")) != ("user", content):
+            return {"error": _("You sent another message while this reply was being written.")}, 409
 
         # The intake hand-off: the assistant answers with the RA-81 JSON
         # once the tenant has confirmed everything (ai_service.py). It is
@@ -1601,10 +1672,10 @@ def chat_message():
             try:
                 supabase_service.ensure_conversation_for_user(user_client, conversation_id, user_id)
             except ValueError:
-                return jsonify({"error": _("This conversation was deleted.")}), 404
+                return {"error": _("This conversation was deleted.")}, 404
             raise
 
-        body = {"reply": reply, "reply_html": render_markdown(reply), "sources": sources}
+        body = _reply_body(reply, sources)
         if intake_data is None:
             body["feedback"] = feedback.offer(
                 sum(1 for m in history if m.get("role") == "user"),
@@ -1614,15 +1685,15 @@ def chat_message():
         title = _name_new_conversation(supabase_service, user_client, conversation_id, user_id, history, reply)
         if title:
             body["title"] = title
-        return jsonify(body)
+        return body, 200
 
     except ValueError:
-        return jsonify({"error": _("No valid messages were provided.")}), 400
+        return {"error": _("No valid messages were provided.")}, 400
     except RuntimeError:
-        return jsonify({"error": _("The assistant is unavailable right now. Please try again later.")}), 503
+        return {"error": _("The assistant is unavailable right now. Please try again later.")}, 503
     except Exception:
         logger.exception("Failed to generate AI response.")
-        return jsonify({"error": _("The AI service is currently unavailable. Please try again shortly.")}), 500
+        return {"error": _("The AI service is currently unavailable. Please try again shortly.")}, 500
 
 
 @main_bp.route("/feedback", methods=["POST"])
@@ -1942,6 +2013,12 @@ def complete_account():
     access_token = session.get("access_token")
     refresh_token = session.get("refresh_token")
     try:
+        # The list was made at sign-in. Anything filled in since (Settings in
+        # another tab) is left alone: saving over it would drop a saved name.
+        current = get_supabase_service().get_user_metadata(access_token)
+        if all(r.is_met(current) for r in pending):
+            account_requirements.mark_met(session, [r.key for r in pending])
+            return redirect(next_url)
         tokens = get_supabase_service().update_user_metadata(access_token, refresh_token, metadata)
     except Exception:
         logger.exception("Failed to save missing account details.")
@@ -1978,7 +2055,7 @@ def settings():
         except Exception:
             logger.exception("Failed to look up a pending account deletion.")
 
-    # The saved name and date of birth, to pre-fill "Your name". Also
+    # The saved name and date of birth, to pre-fill "Your details". Also
     # best-effort: an older account has none, and a failed read just
     # shows the empty form.
     profile = None
@@ -2116,8 +2193,8 @@ def confirm_sign_in_code_change():
 def update_profile():
     """Save the signed-in user's name and date of birth (encrypted).
 
-    Mainly for accounts made before sign-up asked for them. Same rules and
-    same encrypted envelope as sign-up (profile_service); with no
+    The name is optional; the date of birth isn't. Same rules and same
+    encrypted envelope as sign-up (profile_service); with no
     encryption key configured nothing is saved.
     """
     if not session.get("user_id"):
@@ -2140,21 +2217,31 @@ def update_profile():
         flash(_(str(exc)), "error")
         return redirect(url_for("main.settings") + "#profile")
 
+    if not (profile.first_name or profile.last_name) and request.form.get("name_shown") != "1":
+        # The form had no name to show: either there is none, or it couldn't
+        # be read. Blank boxes only remove a name the tenant could see.
+        try:
+            saved = profile_service.read_metadata(get_supabase_service().get_user_metadata(access_token)) or {}
+        except Exception:
+            logger.warning("Could not check for a saved name before saving the profile.", exc_info=True)
+            flash(_("Your details couldn't be saved. Please try again."), "error")
+            return redirect(url_for("main.settings") + "#profile")
+        profile = profile_service.Profile(saved.get("first_name", ""), saved.get("last_name", ""), profile.date_of_birth)
+
     metadata = profile_service.to_metadata(profile)
     if metadata is None:
-        flash(_("Your name can't be saved right now. Please try again later."), "error")
+        flash(_("Your details can't be saved right now. Please try again later."), "error")
         return redirect(url_for("main.settings") + "#profile")
 
     try:
         tokens = get_supabase_service().update_user_metadata(access_token, refresh_token, metadata)
         if tokens:
             session["access_token"], session["refresh_token"] = tokens
-        session["first_name"] = profile.first_name
         account_requirements.mark_met(session, [account_requirements.PROFILE.key])
-        flash(_("Saved. We'll greet you as %(name)s.", name=profile.first_name), "success")
+        flash(_("Saved."), "success")
     except Exception:
         logger.exception("Failed to save the account profile.")
-        flash(_("Your name couldn't be saved. Please try again."), "error")
+        flash(_("Your details couldn't be saved. Please try again."), "error")
     return redirect(url_for("main.settings") + "#profile")
 
 

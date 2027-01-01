@@ -178,7 +178,7 @@ class PerMessageDisclaimerTests(unittest.TestCase):
         rule = body[rule_start:body.index("}", rule_start)]
 
         self.assertIn("color: var(--muted)", rule)
-        self.assertIn("font-size: 11px", rule)
+        self.assertIn("font-size: 13px", rule)
 
 
 class ReferralPromiseTests(unittest.TestCase):

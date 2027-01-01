@@ -192,7 +192,8 @@ class ChoosingTheLanguageTests(_Case):
                 self.assertNotIn('lang="en"', source, name)
             if "<html" in source:
                 self.assertIn('<html lang="{{ html_lang() }}">', source, name)
-                self.assertIn("{{ language_form() }}", source, name)
+                # Most pages get the language menu from the shared bar (_header.html).
+                self.assertRegex(source, r"\{\{ (language_form\(\)|site_header\()", name)
                 self.assertRegex(source, r"<body>\s*\{\{ translation_notice\(\) \}\}", name)
 
 
@@ -320,8 +321,8 @@ class TranslatedPagesTests(_Case):
             self.client.get("/privacy", headers=headers)
             self.client.get("/learn-more", headers=headers)
             self.client.get("/signup", headers=headers)
-            self.client.post("/signup", data={"email": "t@example.invalid", "password": "abc", "first_name": "Ana",
-                                              "last_name": "Rivera", "date_of_birth": "1990-05-17"}, headers=headers)
+            self.client.post("/signup", data={"email": "t@example.invalid", "password": "abc",
+                                              "date_of_birth": "1990-05-17"}, headers=headers)
         expected = [branding.SHORT_DISCLAIMER, branding.PRIVACY_NOTE, branding.PRIVACY_NOTE_TITLE, branding.PRIVACY_LEDE,
                     branding.PRIVACY_ACCOUNT_TEXT, password_safety.RULE_MESSAGE]
         expected += [section["intro"] for section in branding.PRIVACY_SECTIONS]
@@ -531,7 +532,7 @@ class NothingLeftUnwrappedTests(unittest.TestCase):
     def test_script_strings_shown_to_people_come_from_the_catalogue(self):
         with open(os.path.join(_TEMPLATES, "chat.html"), encoding="utf-8") as handle:
             chat = handle.read()
-        for text in ("Writing your reply…", "Good morning", "Connection interrupted. Your message is still below; please try again.",
+        for text in ("Writing your reply…", "Connection interrupted. Your message is still below; please try again.",
                      "Saved. Your next reply will use it.", "%(count)s characters left", "Review RA-81 draft %(number)s"):
             self.assertIn('{{ gettext("%s")|tojson }}' % text, chat)
         for path in glob.glob(os.path.join(_TEMPLATES, "*.html")):
@@ -544,11 +545,11 @@ class NothingLeftUnwrappedTests(unittest.TestCase):
     def test_messages_raised_in_other_modules_are_in_the_template(self):
         with open(os.path.join(_TRANSLATIONS, "messages.pot"), "rb") as handle:
             ids = {message.id for message in read_po(handle)}
-        for text in ("Please enter your %(label)s.", "first name", "Choose a borough.", "Enter a street name.",
+        for text in ("Your %(label)s can be at most %(limit)s characters.", "first name", "Choose a borough.", "Enter a street name.",
                      "Include the building number, e.g. 231 Echo Place, Bronx.", "%(label)s must be %(limit)s characters or fewer.",
                      "Review the details and check the confirmation box before downloading.", "your full name",
                      "We couldn't find that page", "Full name", "Owner or agent", "Certified mail", "Apartment status",
-                     "Your name and date of birth", "Message is too long (max %(limit)s characters).", "Conversation not found."):
+                     "Your date of birth", "Message is too long (max %(limit)s characters).", "Conversation not found."):
             self.assertIn(text, ids)
 
 if __name__ == "__main__":

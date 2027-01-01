@@ -278,6 +278,8 @@ class ForcedPasswordChangeTests(_Case):
         self.login(WEAK)
         page = self.text(self.client.get("/account/password"))
         hrefs = set(re.findall(r'href="(/[^"#?]*)', page)) - {"/account/password"}
+        # The menu is the same on every page; Chat waits for the new password.
+        hrefs -= {"/chat"}
         self.assertIn("/privacy", hrefs)
         for path in sorted(hrefs):
             with self.subTest(path=path):

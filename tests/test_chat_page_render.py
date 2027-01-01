@@ -7,6 +7,7 @@ fake services -- no real Supabase or Gemini call is made.
 """
 
 import os
+import re
 from html.parser import HTMLParser
 import unittest
 
@@ -132,76 +133,20 @@ class ChatPageRenderTests(unittest.TestCase):
         # No GEMINI_API_KEY warning banner when the AI service is ready.
         self.assertNotIn("The assistant is unavailable right now", body)
 
-    # Someone who has chatted before; no chats at all is NewUserStartTests.
-    RETURNING = [{"id": "old", "title": "Broken heat", "created_at": "", "updated_at": ""}]
-
-    def test_no_active_conversation_shows_dynamic_greeting(self):
-        app = _build_test_app(FakeSupabaseService(self.RETURNING), FakeAIService(ready=True))
-        client = app.test_client()
-        _logged_in_session(client)
-
-        response = client.get("/chat")
-
-        self.assertEqual(response.status_code, 200)
-        body = response.get_data(as_text=True)
-        # Server-rendered fallback greeting (JS overwrites this client-side
-        # with a real time-of-day greeting once it runs).
-        self.assertIn("Welcome, Tenant", body)
-        self.assertIn('id="greeting-text"', body)
-        self.assertIn('id="greeting-date"', body)
-
-    def test_no_active_conversation_keeps_its_date_and_chips_with_the_new_line(self):
-        app = _build_test_app(FakeSupabaseService(self.RETURNING), FakeAIService(ready=True))
-        client = app.test_client()
-        _logged_in_session(client)
-
-        body = client.get("/chat").get_data(as_text=True)
-
-        self.assertIn('<p class="greeting-sub">How can I help you today?</p>', body)
-        self.assertNotIn("Ask about repairs, evictions, deposits", body)
-        self.assertIn("Look up my street", body)
-        self.assertIn("Continue with your building", body)
-        self.assertIn("data-prompt=", body)
-        self.assertEqual(body.count('id="greeting-text"'), 1)
-        self.assertNotIn('id="fresh-greeting"', body)
-        self.assertNotIn('class="chat-area is-fresh"', body)
-
-    def test_an_empty_conversation_opens_with_the_greeting_above_one_composer(self):
+    def test_an_empty_conversation_opens_with_the_topics_above_one_composer(self):
         service = FakeSupabaseService(
-            conversations=[*self.RETURNING, {"id": "c1", "title": "New conversation", "created_at": "", "updated_at": ""}], messages=[])
-        app = _build_test_app(service, FakeAIService(ready=True))
-        client = app.test_client()
-        _logged_in_session(client)
-        with client.session_transaction() as session:
-            session["first_name"] = "Ana"
-
-        response = client.get("/chat?conversation_id=c1")
-
-        self.assertEqual(response.status_code, 200)
-        body = response.get_data(as_text=True)
-        self.assertIn('<div class="chat-area is-fresh" id="chat-area">', body)
-        self.assertIn('id="fresh-greeting"', body)
-        self.assertIn('<h1 class="greeting-title" id="greeting-text">Welcome, Ana</h1>', body)
-        self.assertIn('<p class="greeting-sub">How can I help you today?</p>', body)
-        self.assertEqual(body.count('id="greeting-text"'), 1)
-        self.assertEqual(body.count('<form id="chat-form"'), 1)
-        self.assertEqual(body.count('id="message-input"'), 1)
-        self.assertLess(body.index('id="fresh-greeting"'), body.index('<form id="chat-form"'))
-        self.assertNotIn('id="greeting-date"', body)
-        self.assertNotIn("Look up my street", body)
-        self.assertIn('id="char-count"', body)
-        self.assertIn("leaveFreshChat();", body)
-
-    def test_an_empty_conversation_falls_back_to_the_email_handle(self):
-        service = FakeSupabaseService(
-            conversations=[*self.RETURNING, {"id": "c1", "title": "New conversation", "created_at": "", "updated_at": ""}], messages=[])
-        app = _build_test_app(service, FakeAIService(ready=True))
-        client = app.test_client()
+            conversations=[{"id": "c1", "title": "New conversation", "created_at": "", "updated_at": ""}], messages=[])
+        client = _build_test_app(service, FakeAIService(ready=True)).test_client()
         _logged_in_session(client)
 
         body = client.get("/chat?conversation_id=c1").get_data(as_text=True)
 
-        self.assertIn('id="greeting-text">Welcome, Tenant</h1>', body)
+        self.assertIn('<div class="chat-area is-fresh" id="chat-area">', body)
+        self.assertEqual(body.count('<form id="chat-form"'), 1)
+        self.assertEqual(body.count('id="message-input"'), 1)
+        self.assertLess(body.index('id="fresh-greeting"'), body.index('<form id="chat-form"'))
+        self.assertIn('id="char-count"', body)
+        self.assertIn("leaveFreshChat();", body)
 
     def test_a_conversation_with_messages_has_no_greeting(self):
         service = FakeSupabaseService(
@@ -216,8 +161,8 @@ class ChatPageRenderTests(unittest.TestCase):
 
         self.assertIn('<div class="chat-area" id="chat-area">', body)
         self.assertNotIn('id="fresh-greeting"', body)
-        self.assertNotIn('id="greeting-text"', body)
-        self.assertNotIn("How can I help you today?", body)
+        self.assertNotIn("What can I help you with?", body)
+        self.assertNotIn("Locked out, or have a court date?", body)
         self.assertEqual(body.count('<form id="chat-form"'), 1)
 
     def test_archived_conversations_render_in_collapsible_section(self):
@@ -273,9 +218,9 @@ class ChatPageRenderTests(unittest.TestCase):
 
 
 
-class NewUserStartTests(unittest.TestCase):
-    """Dec 30 2026 meeting: someone with nothing asked yet starts from
-    "What can I help you with?" and a list of topics."""
+class StartScreenTests(unittest.TestCase):
+    """Everyone starts from "What can I help you with?", four topics, a
+    message box and a way to free help (design choices, Dec 31 2026)."""
 
     QUESTION = '<h1 class="greeting-title">What can I help you with?</h1>'
     EMPTY = {"id": "c1", "title": "New conversation", "created_at": "", "updated_at": ""}
@@ -286,31 +231,34 @@ class NewUserStartTests(unittest.TestCase):
         _logged_in_session(client)
         return client.get(path).get_data(as_text=True)
 
-    def test_no_chats_at_all(self):
-        body = self.page()
-        self.assertIn(self.QUESTION, body)
-        self.assertIn('<p class="greeting-eyebrow" id="greeting-text">Welcome, Tenant</p>', body)
-        self.assertNotIn("How can I help you today?", body)
-        self.assertIn('<form id="welcome-form" method="POST" action="/conversations"', body)
-        self.assertIn("Look up my street", body)
+    TOPICS = ["Repairs or no heat", "Eviction or court papers", "Rent or lease", "Security deposit"]
 
-    def test_a_first_chat_with_nothing_in_it_offers_topics_that_ask_here(self):
-        body = self.page("/chat?conversation_id=c1", conversations=[self.EMPTY])
+    def assert_start(self, body, box):
         self.assertIn(self.QUESTION, body)
-        self.assertEqual(body.count('data-ask="'), 3)
-        self.assertNotIn('data-prompt="', body)
-        self.assertLess(body.index('data-ask="'), body.index('<form id="chat-form"'))
+        self.assertEqual(re.findall(r'class="suggestion-chip" data-(?:ask|prompt)="[^"]+">([^<]+)<', body), self.TOPICS)
+        order = [body.index(">Security deposit</button>"), body.index(box), body.index("Locked out, or have a court date?")]
+        self.assertEqual(order, sorted(order))
+        self.assertIn('href="/resources?chip=free_help#free-help"', body)
+        self.assertNotIn("Welcome, ", body)
 
-    def test_anyone_who_has_asked_before_keeps_the_greeting(self):
-        message = {"role": "user", "content": "No heat", "created_at": ""}
-        for name, path, service in (
-            ("another chat", "/chat", {"conversations": [self.OTHER]}),
-            ("a new chat beside it", "/chat?conversation_id=c1", {"conversations": [self.EMPTY, self.OTHER]}),
-            ("archived only", "/chat", {"archived_conversations": [self.OTHER]}),
-            ("already talking", "/chat?conversation_id=c1", {"conversations": [self.EMPTY], "messages": [message]}),
-        ):
+    def test_the_same_start_for_new_and_returning_people(self):
+        for name, service in (("no chats", {}), ("other chats", {"conversations": [self.OTHER]}),
+                              ("archived only", {"archived_conversations": [self.OTHER]})):
             with self.subTest(name):
-                self.assertNotIn(self.QUESTION, self.page(path, **service))
+                body = self.page(**service)
+                self.assert_start(body, '<form id="welcome-form"')
+                self.assertNotIn('data-ask="', body)
+                self.assertIn("Continue with your building", body)
+
+    def test_an_empty_chat_offers_topics_that_ask_here(self):
+        for conversations in ([self.EMPTY], [self.EMPTY, self.OTHER]):
+            body = self.page("/chat?conversation_id=c1", conversations=conversations)
+            self.assert_start(body, '<form id="chat-form"')
+            self.assertNotIn('data-prompt="', body)
+
+    def test_the_free_help_link_lands_on_free_help(self):
+        with open(os.path.join(_TEMPLATES_DIR, "resources.html"), encoding="utf-8") as handle:
+            self.assertIn('id="free-help" aria-labelledby="help-heading"', handle.read())
 
     def test_the_welcome_screen_has_a_message_box_for_everyone(self):
         for conversations in ([], [self.OTHER]):

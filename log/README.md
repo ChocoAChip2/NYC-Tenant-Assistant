@@ -65,3 +65,11 @@ This folder stores deployment logs as separate `.txt` files.
 - `2026-12-30-feedback-card-polish.txt` — "Was this chat helpful?" card restyled (CSS only): answers beside the question, larger targets on phones, clearer chosen answer; when it appears is unchanged.
 - `2026-12-30-chat-screen.txt` — Chat screen tidied (spacing, type sizes, headings), new users start from "What can I help you with?" with a list of topics, the welcome screen has a message box, the waiting dots say what is happening, and a failed or late reply offers a button to try again or check; notes on what streaming would need are in `docs/frontend/chat-page.md`.
 - `2026-12-30-reply-tone.txt` — The assistant is told to be more direct and solution-first with frustrated tenants, to explain more to confused ones, and to drop stock sympathy lines; every legal, citation, referral and form rule is unchanged (checked by hash).
+- `2026-12-31-menu.txt` — One top bar on every page with Chat, My area and Resources in that order, under the logo on phones; "Log in" always visible; HPD and HCR links move to the top of Resources on phones.
+- `2027-01-01-look.txt` — The "Bolder" look: navy top bar, white or black page, larger text, clearer input outlines, one button style.
+- `2027-01-01-street-results.txt` — Street results open with violation totals, then buildings and a Get help card; representatives, community board and area facts are folded.
+- `2027-01-01-chat-start.txt` — The chat opens the same way for everyone: four topics, a message box and a link to free help. No greeting by name.
+- `2027-01-01-answer-shape.txt` — Answers about a problem come in four parts: short answer, what you can do, official source, talk to a person. Simple questions stay short.
+- `2027-01-01-stop-and-steps.txt` — A Stop button while a reply is being written, and waiting text that names a step only while it runs.
+- `2027-01-01-feedback-link.txt` — A "Give feedback" link in the chat footer opens the feedback card any time. Its migration is applied.
+- `2027-01-01-no-name-at-sign-up.txt` — Sign-up and the finish-your-account page no longer ask for a name; it is optional in Settings and saved names stay.
