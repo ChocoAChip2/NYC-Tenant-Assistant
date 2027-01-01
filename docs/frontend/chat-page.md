@@ -22,12 +22,28 @@ an `X-CSRFToken` header.
   `max-height: 200px`, after which `overflow-y: auto` takes over.
 - **A waiting line** (three pulsing dots and a few words) is rendered the
   instant a message is sent and removed the instant a reply or error arrives.
-  The words change with time (`WAITING_TEXT`): "Writing your reply…",
-  "Still writing. This can take up to a minute." at 12 s, and at 40 s that it
-  is taking longer than usual and to keep the page open. They go by the clock, not by real progress,
-  so they must never claim a step that may not have happened ("Checking the
-  law…"). The text is a `role="status"`, so screen readers hear each change;
-  the dots are hidden from them and stay still under reduced motion.
+  It starts as "Working on your reply…". "Checking official sources…" and
+  "Writing your reply…" appear only when the server says that step has just
+  started (below). At 12 s and 40 s it says it can take a while; those two go
+  by the clock, so they name no step. The text is a `role="status"`, so screen
+  readers hear each change; the dots are hidden from them and stay still under
+  reduced motion.
+- **Stop** takes the send button's place while a reply is being written, and
+  takes its focus if it had it. It stops the page waiting; it can't call back
+  a reply already being written, which is still saved. So the note says the
+  reply may show up on reload, and the message stays in the box. Sending it
+  again returns that saved reply instead of asking twice.
+
+### How a reply arrives
+
+The page sends `Accept: application/x-ndjson` and gets lines of JSON:
+`{"step": "sources"}`, `{"step": "writing"}`, then one
+`{"status": 200, "body": {...}}`. Anything else gets the single JSON body as
+before. The reply itself is never shown in pieces, because its sources are
+checked only once it is whole. If a server in between holds the lines back,
+the page just keeps its neutral wording. Before a reply is saved,
+`_answer_message` checks that the tenant's message is still the last one, so a
+late reply never lands under a newer message.
 
 ### Character counter
 

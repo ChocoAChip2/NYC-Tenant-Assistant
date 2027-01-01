@@ -57,7 +57,7 @@ class LookTests(unittest.TestCase):
 
     def test_the_send_button_is_44px(self):
         body = next(body for selector, body in _rules((TEMPLATES / "chat.html").read_text())
-                    if selector == ":is(#send-btn, #welcome-send)")
+                    if selector == ":is(#send-btn, #stop-btn, #welcome-send)")
         self.assertIn("width: 44px", body)
         self.assertIn("height: 44px", body)
 

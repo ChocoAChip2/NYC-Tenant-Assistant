@@ -12,7 +12,7 @@ import time
 import logging
 from datetime import date
 import os
-from flask import Blueprint, abort, current_app, flash, jsonify, make_response, redirect, render_template, request, session, url_for, send_file
+from flask import Blueprint, abort, current_app, flash, jsonify, make_response, redirect, render_template, request, session, stream_with_context, url_for, send_file
 
 import account_requirements
 import area_service
@@ -1339,7 +1339,9 @@ def delete_conversation(conversation_id):
 def _ground_reply(user_client, question, history, context=None):
     """Retrieve law, ask for a grounded answer, and check what comes back.
 
-    Returns (reply, source_chips). Every step except the model call itself
+    A generator: it yields the name of each step as that step starts
+    ("sources" only when a search really runs, then "writing") and returns
+    (reply, source_chips). Every step except the model call itself
     is wrapped, because this whole subsystem is optional and a tenant
     asking about heat should never see an error because a vector index was
     not built. The model call is deliberately NOT wrapped: chat_message()
@@ -1359,6 +1361,7 @@ def _ground_reply(user_client, question, history, context=None):
     passages = []
     try:
         if retrieval_service.is_enabled():
+            yield "sources"
             retriever = retrieval_service.RetrievalService(
                 supabase_client=user_client,
                 gemini_client=getattr(ai_service_instance, "client", None),
@@ -1368,6 +1371,7 @@ def _ground_reply(user_client, question, history, context=None):
         logger.exception("Legal retrieval failed; answering without sources.")
         passages = []
 
+    yield "writing"
     if not passages:
         # Either grounding is off, or nothing cleared the relevance floor.
         # An uncited answer is the honest outcome, not a failure. Markers
@@ -1493,7 +1497,10 @@ def _name_older_conversation(supabase_service, user_client, conversation, user_i
 @main_bp.route("/chat/message", methods=["POST"])
 @limiter.limit("20 per minute; 300 per day")
 def chat_message():
-    """Persist a user message, generate an AI reply from the stored history, and persist that too."""
+    """Persist a user message, generate an AI reply from the stored history, and persist that too.
+
+    Answers with one JSON body, or, for a page that asks for it, with the
+    steps as they happen (_step_lines)."""
     if not session.get("user_id"):
         return jsonify({"error": _("Please log in first.")}), 401
 
@@ -1528,9 +1535,77 @@ def chat_message():
         logger.exception("Could not check the conversation before sending.")
         return jsonify({"error": _("Could not open this conversation right now. Please try again.")}), 503
 
+    steps = _answer_message(supabase_service, user_client, conversation_id, user_id, content,
+                            resend=payload.get("resend") is True)
+    if request.accept_mimetypes.best != STEPS_MIMETYPE:
+        while True:
+            try:
+                next(steps)
+            except StopIteration as finished:
+                body, status = finished.value
+                return jsonify(body), status
+    return current_app.response_class(
+        stream_with_context(_step_lines(steps)), mimetype=STEPS_MIMETYPE,
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
+
+
+STEPS_MIMETYPE = "application/x-ndjson"
+
+
+def _step_lines(steps):
+    """The reply as lines of JSON: {"step": ...} as each step starts, then one
+    {"status": ..., "body": ...}. The reply is never sent in pieces: it is
+    only true once it has been checked and saved.
+
+    If the tenant presses Stop or leaves, the lines go nowhere but the work
+    carries on, so a reply that was already being written is still saved."""
+    import usage_routes
+
+    listening = True
+    while True:
+        try:
+            step = next(steps)
+        except StopIteration as finished:
+            body, status = finished.value
+            break
+        if listening:
+            try:
+                yield json.dumps({"step": step}) + "\n"
+            except GeneratorExit:
+                listening = False
+    usage_routes.count_reply(status, body)
+    if listening:
+        yield json.dumps({"status": status, "body": body}) + "\n"
+
+
+def _reply_body(reply, sources=()):
+    return {"reply": reply, "reply_html": render_markdown(reply), "sources": list(sources)}
+
+
+def _is_answered(messages, content):
+    """Whether these messages end with a reply to this very message."""
+    return [m.get("role") for m in messages[-2:]] == ["user", "assistant"] and messages[-2].get("content") == content
+
+
+def _latest_messages(supabase_service, user_client, conversation_id):
+    """The last two messages as stored now, oldest first; [] when that can't be read."""
+    try:
+        return supabase_service.latest_messages(user_client, conversation_id, 2)
+    except Exception:  # noqa: BLE001 -- a check that can't run must not cost the tenant the reply
+        logger.warning("Could not re-read the conversation before saving a reply.", exc_info=False)
+        return []
+
+
+def _answer_message(supabase_service, user_client, conversation_id, user_id, content, resend=False):
+    """Save the message, write the reply, check it and save it. A generator of
+    step names (see _ground_reply) that returns (body, HTTP status)."""
     try:
         context = supabase_service.get_case_context(user_client, conversation_id)["context"]
         history = supabase_service.fetch_messages_for_conversation(user_client, conversation_id)
+        if resend and _is_answered(history[-2:], content):
+            # Stopped or timed out, but the reply was saved after all.
+            return _reply_body(history[-1]["content"]), 200
         # A failed model call leaves a saved, unanswered tenant turn. Reuse
         # it on retry, including after a page reload, rather than repeating
         # it in the transcript and in the model's input.
@@ -1544,12 +1619,20 @@ def chat_message():
                 "content": content,
             })
             history.append({"role": "user", "content": content})
-        reply, sources = _ground_reply(
+        reply, sources = yield from _ground_reply(
             user_client,
             content,
             [{"role": message["role"], "content": message["content"]} for message in history],
             context=context,
         )
+
+        # The tenant may have pressed Stop, or sent again, while this was
+        # being written. Never answer a message twice or out of turn.
+        latest = _latest_messages(supabase_service, user_client, conversation_id)
+        if _is_answered(latest, content):
+            return _reply_body(latest[-1]["content"]), 200
+        if latest and (latest[-1].get("role"), latest[-1].get("content")) != ("user", content):
+            return {"error": _("You sent another message while this reply was being written.")}, 409
 
         # The intake hand-off: the assistant answers with the RA-81 JSON
         # once the tenant has confirmed everything (ai_service.py). It is
@@ -1593,10 +1676,10 @@ def chat_message():
             try:
                 supabase_service.ensure_conversation_for_user(user_client, conversation_id, user_id)
             except ValueError:
-                return jsonify({"error": _("This conversation was deleted.")}), 404
+                return {"error": _("This conversation was deleted.")}, 404
             raise
 
-        body = {"reply": reply, "reply_html": render_markdown(reply), "sources": sources}
+        body = _reply_body(reply, sources)
         if intake_data is None:
             body["feedback"] = feedback.offer(
                 sum(1 for m in history if m.get("role") == "user"),
@@ -1606,15 +1689,15 @@ def chat_message():
         title = _name_new_conversation(supabase_service, user_client, conversation_id, user_id, history, reply)
         if title:
             body["title"] = title
-        return jsonify(body)
+        return body, 200
 
     except ValueError:
-        return jsonify({"error": _("No valid messages were provided.")}), 400
+        return {"error": _("No valid messages were provided.")}, 400
     except RuntimeError:
-        return jsonify({"error": _("The assistant is unavailable right now. Please try again later.")}), 503
+        return {"error": _("The assistant is unavailable right now. Please try again later.")}, 503
     except Exception:
         logger.exception("Failed to generate AI response.")
-        return jsonify({"error": _("The AI service is currently unavailable. Please try again shortly.")}), 500
+        return {"error": _("The AI service is currently unavailable. Please try again shortly.")}, 500
 
 
 @main_bp.route("/feedback", methods=["POST"])

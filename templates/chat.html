@@ -638,7 +638,7 @@
     }
     textarea:focus { outline: none; }
 
-    :is(#send-btn, #welcome-send) {
+    :is(#send-btn, #stop-btn, #welcome-send) {
       flex-shrink: 0;
       align-self: flex-end;
       width: 44px;
@@ -658,8 +658,9 @@
       cursor: pointer;
       font-family: inherit;
     }
-    :is(#send-btn, #welcome-send):hover { background: var(--accent-hover); }
-    :is(#send-btn, #welcome-send):disabled { opacity: .4; cursor: not-allowed; }
+    #stop-btn[hidden], #send-btn[hidden] { display: none; }
+    :is(#send-btn, #stop-btn, #welcome-send):hover { background: var(--accent-hover); }
+    :is(#send-btn, #stop-btn, #welcome-send):disabled { opacity: .4; cursor: not-allowed; }
 
     .char-count {
       width: min(720px, 100%);
@@ -753,19 +754,19 @@
       flex-shrink: 0;
     }
 
-    .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, :is(#send-btn, #welcome-send) {
+    .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, :is(#send-btn, #stop-btn, #welcome-send) {
       transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease;
     }
 
-    :is(#send-btn, #welcome-send):active:not(:disabled) { transform: scale(0.92); }
+    :is(#send-btn, #stop-btn, #welcome-send):active:not(:disabled) { transform: scale(0.92); }
     .suggestion-chip:active { transform: translateY(1px); }
 
     @media (prefers-reduced-motion: reduce) {
       .message.is-new, .thinking-dots .dot { animation: none; }
-      .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, :is(#send-btn, #welcome-send) {
+      .conversation-link, .row-menu-trigger, .suggestion-chip, .user-menu-trigger, :is(#send-btn, #stop-btn, #welcome-send) {
         transition: none;
       }
-      :is(#send-btn, #welcome-send):active:not(:disabled), .suggestion-chip:active { transform: none; }
+      :is(#send-btn, #stop-btn, #welcome-send):active:not(:disabled), .suggestion-chip:active { transform: none; }
     }
 
     .warning {
@@ -1083,6 +1084,7 @@
             <div class="composer-tools">
               {{ your_data_button() }}
               <button id="send-btn" type="submit" aria-label="{{ _("Send message") }}" title="{% if not ai_ready %}{{ _("The assistant is unavailable right now") }}{% else %}{{ _("Send message") }}{% endif %}" {% if not ai_ready %}disabled{% endif %}>&#8593;</button>
+              <button id="stop-btn" type="button" aria-label="{{ _("Stop") }}" title="{{ _("Stop") }}" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
             </div>
           </form>
           {{ your_data_popover(active_conversation_id) }}
@@ -1772,6 +1774,7 @@
     if (chatForm) {
       const messageInput = document.getElementById("message-input");
       const sendBtn = document.getElementById("send-btn");
+      const stopBtn = document.getElementById("stop-btn");
       const conversationId = chatForm.dataset.conversationId;
 
       messageInput.addEventListener("keydown", (event) => {
@@ -1876,10 +1879,14 @@
       }
 
       const WAITING_TEXT = [
-        [0, {{ gettext("Writing your reply…")|tojson }}],
-        [12, {{ gettext("Still writing. This can take up to a minute.")|tojson }}],
+        [12, {{ gettext("Still working. This can take up to a minute.")|tojson }}],
         [40, {{ gettext("Taking longer than usual. Please keep this page open.")|tojson }}],
       ];
+
+      const STEP_TEXT = {
+        sources: {{ gettext("Checking official sources…")|tojson }},
+        writing: {{ gettext("Writing your reply…")|tojson }},
+      };
 
       function renderThinking() {
         const wrapper = document.createElement("div");
@@ -1907,11 +1914,38 @@
         wrapper.appendChild(label);
         wrapper.appendChild(body);
         chatBox.appendChild(wrapper);
+        waitingText.textContent = {{ gettext("Working on your reply…")|tojson }};
+        wrapper.showStep = (step) => { if (STEP_TEXT[step]) waitingText.textContent = STEP_TEXT[step]; };
         WAITING_TEXT.forEach(([seconds, text]) => {
           setTimeout(() => { if (wrapper.isConnected) waitingText.textContent = text; }, seconds * 1000);
         });
         scrollChatToBottom();
         return wrapper;
+      }
+
+      function replyFailure(status, message) {
+        const failure = new Error(message);
+        failure.canRetry = status >= 500 || status === 429;
+        return failure;
+      }
+
+      async function readSteps(response, showStep) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let waiting = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          waiting += done ? decoder.decode() : decoder.decode(value, { stream: true });
+          const lines = waiting.split("\n");
+          waiting = lines.pop();
+          for (const line of lines) {
+            const item = JSON.parse(line);
+            if (item.step) { showStep(item.step); continue; }
+            if (item.status === 200) return item.body;
+            throw replyFailure(item.status, item.body.error);
+          }
+          if (done) throw new Error(SLOW_REPLY_MESSAGE);
+        }
       }
 
       function addRetryButton(notice, text, action) {
@@ -2025,17 +2059,24 @@
         requestPending = true;
         messageInput.readOnly = true;
         sendBtn.disabled = true;
+        const stopper = new AbortController();
+        const sendHadFocus = document.activeElement === sendBtn;
+        stopBtn.onclick = () => stopper.abort();
+        sendBtn.hidden = true;
+        stopBtn.hidden = false;
+        if (sendHadFocus) stopBtn.focus();
         const thinkingEl = renderThinking();
 
         try {
           const response = await fetch("{{ url_for('main.chat_message') }}", {
             method: "POST",
+            signal: stopper.signal,
             headers: {
               "Content-Type": "application/json",
-
+              "Accept": "body" in Response.prototype ? "application/x-ndjson" : "application/json",
               "X-CSRFToken": CSRF_TOKEN,
             },
-            body: JSON.stringify({ conversation_id: conversationId, content: text })
+            body: JSON.stringify({ conversation_id: conversationId, content: text, resend: Boolean(retrying) })
           });
 
           const contentType = response.headers.get("content-type");
@@ -2047,9 +2088,7 @@
               const payload = await response.json();
               if (typeof payload.error === "string") message = payload.error;
             }
-            const failure = new Error(message);
-            failure.canRetry = response.status >= 500 || response.status === 429;
-            throw failure;
+            throw replyFailure(response.status, message);
           }
 
           if (contentType && contentType.includes("application/pdf")) {
@@ -2066,10 +2105,11 @@
             ready.querySelector(".bubble").appendChild(link);
             link.click();
           } else {
-            if (!contentType || !contentType.includes("application/json")) {
+            const inSteps = contentType && contentType.includes("application/x-ndjson");
+            if (!inSteps && !(contentType && contentType.includes("application/json"))) {
               throw new Error({{ gettext("Please reload this page and log in again if asked. Your message is still below.")|tojson }});
             }
-            const payload = await response.json();
+            const payload = inSteps ? await readSteps(response, thinkingEl.showStep) : await response.json();
             if (typeof payload.reply !== "string" || !payload.reply.trim()) {
               throw new Error({{ gettext("The assistant returned an empty response. Please try again.")|tojson }});
             }
@@ -2085,9 +2125,17 @@
         } catch (error) {
           thinkingEl.remove();
           requestError = document.createElement("p");
+          if (stopper.signal.aborted) {
+            requestError.className = "flash waiting-reply";
+            requestError.setAttribute("role", "status");
+            chatBox.appendChild(requestError);
+            requestError.textContent = {{ gettext("Stopped. Your message is still below. A reply already being written may show up when you reload.")|tojson }};
+            scrollChatToBottom();
+            return;
+          }
           requestError.className = "flash error";
           requestError.setAttribute("role", "alert");
-          requestError.textContent = (error instanceof TypeError ? SLOW_REPLY_MESSAGE : error.message) || {{ gettext("Connection interrupted. Your message is still below; please try again.")|tojson }};
+          requestError.textContent = (error instanceof TypeError || error instanceof SyntaxError ? SLOW_REPLY_MESSAGE : error.message) || {{ gettext("Connection interrupted. Your message is still below; please try again.")|tojson }};
           if (requestError.textContent === SLOW_REPLY_MESSAGE) {
             addRetryButton(requestError, {{ gettext("Check for the reply")|tojson }}, () => window.location.reload());
           } else if (error.canRetry !== false) {
@@ -2099,6 +2147,8 @@
           requestPending = false;
           messageInput.readOnly = false;
           sendBtn.disabled = false;
+          sendBtn.hidden = false;
+          stopBtn.hidden = true;
           messageInput.focus();
         }
       });

@@ -53,6 +53,9 @@ class MemorySupabase:
     def fetch_messages_for_conversation(self, client, cid):
         return deepcopy(self.messages[cid])
 
+    def latest_messages(self, client, cid, count):
+        return [{"role": m["role"], "content": m["content"]} for m in self.messages[cid][-count:]]
+
     def insert_message(self, client, message):
         self.messages[message["conversation_id"]].append(deepcopy(message))
 

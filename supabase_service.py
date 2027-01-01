@@ -292,6 +292,21 @@ class SupabaseService:
     #: instead of making any one of them slow.
     REWRAP_BATCH_LIMIT = 25
 
+    def latest_messages(self, user_client: Client, conversation_id: str, count: int) -> list[dict]:
+        """The last few messages (role and content), oldest first."""
+        rows = (
+            user_client
+            .table("messages")
+            .select("id,role,content")
+            .eq("conversation_id", conversation_id)
+            .order("created_at", desc=True)
+            .order("id", desc=True)
+            .limit(count)
+            .execute()
+        ).data or []
+        return [{"role": row["role"], "content": _safe_decrypt(row.get("content"), what="message", row_id=row.get("id"))}
+                for row in reversed(rows)]
+
     def _rewrap_messages(self, user_client: Client, stale_ids: list[str], rows: list[dict]) -> None:
         """Re-encrypt message bodies under the current scheme, best-effort.
 

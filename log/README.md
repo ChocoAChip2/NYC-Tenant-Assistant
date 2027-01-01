@@ -70,3 +70,4 @@ This folder stores deployment logs as separate `.txt` files.
 - `2027-01-01-street-results.txt` — Street results open with violation totals, then buildings and a Get help card; representatives, community board and area facts are folded.
 - `2027-01-01-chat-start.txt` — The chat opens the same way for everyone: four topics, a message box and a link to free help. No greeting by name.
 - `2027-01-01-answer-shape.txt` — Answers about a problem come in four parts: short answer, what you can do, official source, talk to a person. Simple questions stay short.
+- `2027-01-01-stop-and-steps.txt` — A Stop button while a reply is being written, and waiting text that names a step only while it runs.

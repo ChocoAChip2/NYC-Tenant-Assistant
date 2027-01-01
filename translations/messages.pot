@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 09:02-0500\n"
+"POT-Creation-Date: 2027-01-01 09:06-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -478,6 +478,9 @@ msgid "Check your search"
 msgstr ""
 
 msgid "Checked"
+msgstr ""
+
+msgid "Checking official sources…"
 msgstr ""
 
 msgid "Checking…"
@@ -2195,7 +2198,15 @@ msgstr ""
 msgid "Still a problem? You can challenge it and HPD will re-inspect."
 msgstr ""
 
-msgid "Still writing. This can take up to a minute."
+msgid "Still working. This can take up to a minute."
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid ""
+"Stopped. Your message is still below. A reply already being written may "
+"show up when you reload."
 msgstr ""
 
 #. TRANSLATABLE
@@ -2718,6 +2729,9 @@ msgstr ""
 msgid "Which sections of the law were opened."
 msgstr ""
 
+msgid "Working on your reply…"
+msgstr ""
+
 msgid "Writing your reply…"
 msgstr ""
 
@@ -2762,6 +2776,9 @@ msgstr ""
 
 #, python-format
 msgid "You must be at least %(min_age)s years old."
+msgstr ""
+
+msgid "You sent another message while this reply was being written."
 msgstr ""
 
 msgid "You'll confirm your email before your first login."
