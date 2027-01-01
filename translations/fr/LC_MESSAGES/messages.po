@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SideKick Tidbit VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 21:27-0500\n"
+"POT-Creation-Date: 2027-01-01 08:54-0500\n"
 "PO-Revision-Date: 2026-10-11 17:36-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -332,6 +332,12 @@ msgid ""
 "summary with next steps."
 msgstr ""
 
+msgid "Ask the assistant"
+msgstr ""
+
+msgid "Ask what you can do about a problem at home, or report it to 311."
+msgstr ""
+
 #, python-format
 msgid "Ask: %(who)s."
 msgstr ""
@@ -652,6 +658,9 @@ msgstr ""
 msgid "Could not update account. Check your details and try again shortly."
 msgstr ""
 
+msgid "Create a free account to ask"
+msgstr ""
+
 msgid "Create a free account to talk this through"
 msgstr ""
 
@@ -963,6 +972,9 @@ msgid "Get a rent-reduction complaint form ready for a rent-stabilized apartment
 msgstr ""
 
 msgid "Get an email when we open"
+msgstr ""
+
+msgid "Get help"
 msgstr ""
 
 msgid "Give you legal advice about your case"
@@ -1545,6 +1557,9 @@ msgstr ""
 msgid "No web addresses, which can contain what you searched for."
 msgstr ""
 
+msgid "None on record. Problem at home? You can still report it."
+msgstr ""
+
 msgid "None open"
 msgstr ""
 
@@ -1677,6 +1692,9 @@ msgstr ""
 msgid "Open violations for that building, from city records."
 msgstr ""
 
+msgid "Open violations on this street"
+msgstr ""
+
 #. TRANSLATABLE
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -1800,7 +1818,8 @@ msgstr ""
 msgid ""
 "Property, district, community board and violation records published by "
 "the City of New York, and member lists published by the State. "
-"\"Hazardous\" counts Class C violations, the most serious kind."
+"\"Immediately hazardous\" counts Class C violations, the most serious "
+"kind."
 msgstr ""
 
 msgid "Publisher's notes"
@@ -1887,6 +1906,9 @@ msgid "Report a new problem to 311"
 msgstr ""
 
 msgid "Report a problem"
+msgstr ""
+
+msgid "Report a problem to 311"
 msgstr ""
 
 msgid "Represent you or file anything for you"
@@ -2994,6 +3016,10 @@ msgstr ""
 msgid "open in your unit."
 msgstr ""
 
+#, python-format
+msgid "open, in %(count)s of %(total)s buildings"
+msgstr ""
+
 msgid "rent impairing"
 msgstr ""
 
@@ -3095,5 +3121,14 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Open chat"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Property, district, community board and "
+#~ "violation records published by the City"
+#~ " of New York, and member lists "
+#~ "published by the State. \"Hazardous\" "
+#~ "counts Class C violations, the most "
+#~ "serious kind."
 #~ msgstr ""
 

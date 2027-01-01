@@ -7,11 +7,10 @@ Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up 
 
 Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
-**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`).
+**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`).
 
 **Not started (owner's wording, shortened):**
 
-3. Street results: open-violation totals, buildings, Get help (ask the assistant, 311), then representatives, board and area facts folded. No ranking of buildings for a ZIP or neighborhood. Sum the totals in `area_service.lookup` before the list is cut to 200.
 4. Chat start: no greeting by name. Four topics (repairs or no heat, eviction or court papers, rent or lease, deposit), message box, and "Locked out, or have a court date? See free help now". Settings says the name is "Used to greet you", which stops being true.
 5. Answers: short answer, what you can do, official source, talk to a person (`branding.HELP_RESOURCES`). Simple questions still get a line or two. Change prompt rule 2 only; keep every legal, source and referral rule (`tests/test_prompt_tone.py` holds a hash of the rest) and the tone block.
 6. Waiting: a Stop button; name a step like "Checking official sources" only while it really runs. Plan: `/chat/message` sends step events then the checked reply as the last one (never a partial reply), finishes and saves if the tenant leaves, and does not save a reply under a newer message.

@@ -636,6 +636,8 @@ def _render_area_lookup():
         office_titles=area_service.OFFICE_TITLES,
         display_street=area_service.display_street,
         max_street_length=area_service.MAX_STREET_LENGTH,
+        chat_prompt=area_service.chat_prompt(report) if report else "",
+        chat_title=report.label[:80] if report else "",
         logged_in=bool(session.get("user_id")),
     ), status
 
