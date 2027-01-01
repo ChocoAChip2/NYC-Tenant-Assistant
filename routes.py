@@ -205,7 +205,7 @@ _OPEN_WITHOUT_NEW_PASSWORD = frozenset({
     "main.logout",
     # Public too. Missing from the first list, so the Privacy link on the
     # new-password page led straight back to it (owner, 2026-11-01).
-    "main.privacy", "main.set_language", "main.usage_click",
+    "main.privacy", "main.set_language", "main.usage_click", "main.community", "main.community_thread",
 })
 
 _IDENTITY_KEYS = ("user_id", "user_email", "access_token", "refresh_token", "first_name")
@@ -1110,6 +1110,7 @@ def chat():
         archived_conversations=archived_conversations,
         active_conversation_id=conversation_id,
         messages=messages,
+        community_posts=[] if conversation_id else community_routes.posts_for_chat(user_client),
         max_message_length=MAX_MESSAGE_LENGTH,
         form_ready_message=form_service.READY_MESSAGE,
         form_ready_html=render_markdown(form_service.READY_MESSAGE),
@@ -2463,5 +2464,8 @@ case_routes.register(main_bp)
 
 import usage_routes
 usage_routes.register(main_bp)
+
+import community_routes
+community_routes.register(main_bp)
 
 i18n.register(main_bp)

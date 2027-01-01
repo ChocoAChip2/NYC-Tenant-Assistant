@@ -452,7 +452,7 @@
         </form>
       {% else %}
         <p class="hint">
-          {{ _("Deletes your account and all conversations. You have %(deletion_grace_period_days)s days to cancel; after that it can't be undone.", deletion_grace_period_days=deletion_grace_period_days) }}{{ info_tip(gettext("Your account keeps working until then. Cancel from this page.")) }}
+          {{ _("Deletes your account and all conversations. You have %(deletion_grace_period_days)s days to cancel; after that it can't be undone.", deletion_grace_period_days=deletion_grace_period_days) }}{% if community_enabled %} {{ _("Your Community posts are deleted too.") }}{% endif %}{{ info_tip(gettext("Your account keeps working until then. Cancel from this page.")) }}
         </p>
         <button type="button" class="danger" id="delete-account-start">{{ _("Delete my account") }}</button>
 
