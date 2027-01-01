@@ -4,7 +4,9 @@
 <nav class="site-menu" aria-label="{{ _("Site") }}">
   <a href="{{ url_for('main.chat') }}"{% if active == "chat" %} aria-current="page"{% endif %}>{{ _("Chat") }}</a>
   <a href="{{ url_for('main.home') }}"{% if active == "area" %} aria-current="page"{% endif %}>{{ _("My area") }}</a>
-  {% if community_enabled %}<a href="{{ url_for('main.community') }}"{% if active == "community" %} aria-current="page"{% endif %}>{{ _("Community") }}</a>{% endif %}
+  {%- if community_enabled %}
+  <a href="{{ url_for('main.community') }}"{% if active == "community" %} aria-current="page"{% endif %}>{{ _("Community") }}</a>
+  {%- endif %}
   <a href="{{ url_for('main.resources') }}"{% if active == "resources" %} aria-current="page"{% endif %}>{{ _("Resources") }}</a>
 </nav>
 {%- endmacro -%}
@@ -22,10 +24,12 @@
   @media (max-width: 700px) {
     .site-menu a { flex: 1 1 auto; padding: 0 10px; }
   }
+  {%- if community_enabled %}
   @media (max-width: 379px) {
     .site-menu { gap: 2px; }
     .site-menu a { padding: 0 6px; font-size: 14px; }
   }
+  {%- endif %}
 </style>
 {%- endmacro -%}
 

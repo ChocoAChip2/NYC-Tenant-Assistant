@@ -19,7 +19,7 @@ What
 - Privacy page and the account-deletion text mention Community while it is on.
 
 Evidence
-- tests/test_community.py.
+- tests/test_community.py; full suite 1,342 tests, 0 failures, 1 skipped.
 - supabase/checks/20270101_community_checks.sql on a throwaway local Postgres:
   another account's id can't be read, signed in or out; someone else's question
   or reply can't be deleted; deleting an account removes its posts.
