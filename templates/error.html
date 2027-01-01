@@ -6,8 +6,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ product_name }} | {{ heading }}</title>
   <script>
@@ -22,9 +22,11 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #eef1f5;
+      --bg: #ffffff;
       --surface: #ffffff;
       --border: #d7dde5;
+      --field: #7a8896;
+      --soft: #f1f4f8;
       --text: #1c2733;
       --muted: #5b6b7c;
       --accent: #1c5d8c;
@@ -37,6 +39,8 @@
         --bg: #000000;
         --surface: #0a0a0a;
         --border: #2a2f35;
+        --field: #7b8794;
+        --soft: #16191d;
         --text: #e8edf2;
         --muted: #9aa7b4;
         --accent: #5b9bd5;
@@ -49,6 +53,8 @@
       --bg: #000000;
       --surface: #0a0a0a;
       --border: #2a2f35;
+      --field: #7b8794;
+      --soft: #16191d;
       --text: #e8edf2;
       --muted: #9aa7b4;
       --accent: #5b9bd5;
@@ -75,23 +81,24 @@
       padding: 28px 24px;
     }
     .code { color: var(--muted); font-size: 13px; margin: 0 0 4px; }
-    h1 { font-size: 20px; margin: 0 0 8px; }
-    p.message { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+    h1 { font-size: 30px; margin: 0 0 8px; }
+    p.message { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 0 20px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .button {
       display: inline-flex;
       align-items: center;
-      padding: 10px 14px;
-      border-radius: 9px;
-      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 16px;
       font-weight: 600;
       text-decoration: none;
       background: var(--accent);
       color: var(--on-accent);
+      min-height: 44px;
     }
     .button:hover { background: var(--accent-hover); }
     .button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--border); }
-    .legal-note { max-width: 440px; margin: 16px auto 24px; padding: 0 16px; font-size: 12px; line-height: 1.5; color: var(--muted); text-align: center; }
+    .legal-note { max-width: 440px; margin: 16px auto 24px; padding: 0 16px; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; }
     .legal-note a { color: var(--accent); }
   </style>
 </head>

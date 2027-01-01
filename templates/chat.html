@@ -9,8 +9,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -30,9 +30,11 @@
     :root {
 
       color-scheme: light;
-      --bg: #eef1f5;
+      --bg: #ffffff;
       --surface: #ffffff;
       --border: #d7dde5;
+      --field: #7a8896;
+      --soft: #f1f4f8;
       --text: #1c2733;
       --muted: #5b6b7c;
       --accent: #1c5d8c;
@@ -52,6 +54,8 @@
         --bg: #000000;
         --surface: #0a0a0a;
         --border: #2a2f35;
+        --field: #7b8794;
+        --soft: #16191d;
         --text: #e8edf2;
         --muted: #9aa7b4;
         --accent: #5b9bd5;
@@ -71,6 +75,8 @@
       --bg: #000000;
       --surface: #0a0a0a;
       --border: #2a2f35;
+      --field: #7b8794;
+      --soft: #16191d;
       --text: #e8edf2;
       --muted: #9aa7b4;
       --accent: #5b9bd5;
@@ -101,13 +107,13 @@
       align-items: center;
       gap: 20px;
       padding: 8px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
+      background: #12324d;
+      color: #ffffff;
     }
     header h1 { margin: 0; font-size: 16px; font-weight: 600; }
 
     header h1 a { color: inherit; text-decoration: none; }
-    header h1 a:hover { color: var(--accent); }
+    header a:focus-visible, header button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
     .meta { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
     .header-actions {
       margin-left: auto;
@@ -124,26 +130,25 @@
     }
     .header-actions:last-child .ref-links { padding-right: 0; border-right: 0; }
     .ref-links span.label {
-      color: var(--muted);
-      font-size: 12px;
+      color: #ffffff;
+      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .ref-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--accent-tint);
-      color: var(--accent-hover);
-      font-size: 12px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #ffffff;
+      color: #ffffff;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
     }
-    .ref-link:hover { background: var(--accent); color: var(--on-accent); }
+    .ref-link:hover { background: #ffffff; color: #12324d; }
 
     #chats-toggle, #header-new-chat, .drawer-heading, .chats-backdrop { display: none; }
 
@@ -182,9 +187,10 @@
       background: var(--accent);
       color: var(--on-accent);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 16px;
       cursor: pointer;
-      padding: 8px 10px;
+      padding: 10px 18px;
+      min-height: 44px;
     }
     .new-chat-form button:hover { background: var(--accent-hover); }
     .conversation-list {
@@ -198,7 +204,7 @@
       border-radius: 8px;
       position: relative;
     }
-    .conversation-row:hover, .conversation-row:focus-within { background: var(--bg); }
+    .conversation-row:hover, .conversation-row:focus-within { background: var(--soft); }
     .conversation-row.active { background: var(--accent-tint); }
     .conversation-link {
       flex: 1;
@@ -207,7 +213,7 @@
       padding: 8px 10px;
       color: var(--text);
       text-decoration: none;
-      font-size: 13px;
+      font-size: 15px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -225,7 +231,7 @@
       background: var(--surface);
       color: var(--text);
       font: inherit;
-      font-size: 13px;
+      font-size: 16px;
     }
     .rename-form input:focus {
       outline: none;
@@ -286,19 +292,19 @@
       background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 400;
       cursor: pointer;
     }
-    .row-menu-panel button:hover { background: var(--bg); }
+    .row-menu-panel button:hover { background: var(--soft); }
     .row-menu-panel button.delete-btn:hover { background: var(--error-tint); color: var(--error); }
-    .empty-hint { color: var(--muted); font-size: 13px; margin: 0; }
+    .empty-hint { color: var(--muted); font-size: 16px; margin: 0; }
 
     .archived-section { font-size: 13px; color: var(--muted); }
     .archived-section summary {
       cursor: pointer;
       padding: 4px 2px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -323,11 +329,11 @@
       align-items: safe center;
       justify-content: center;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 16px;
     }
     .greeting-block { width: min(560px, 100%); padding: 24px 20px; text-align: center; }
-    .greeting-eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 14px; min-height: 17px; }
-    .greeting-title { margin: 0 0 8px; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+    .greeting-eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 16px; min-height: 17px; }
+    .greeting-title { margin: 0 0 8px; font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
     .greeting-sub { margin: 0 0 24px; color: var(--muted); font-size: 16px; line-height: 1.5; }
     .suggestions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .suggestions.tools { grid-template-columns: 1fr 1fr; }
@@ -349,13 +355,13 @@
     .suggestion-chip.continue-chip:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
     a.suggestion-chip { text-decoration: none; display: inline-flex; align-items: center; }
     .suggestion-chip {
-      border: 1px solid var(--border);
+      border: 1px solid var(--field);
       background: var(--surface);
       color: var(--text);
-      border-radius: 12px;
-      min-height: 48px;
+      border-radius: 8px;
+      min-height: 44px;
       padding: 10px 16px;
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 500;
       line-height: 1.35;
       text-align: left;
@@ -391,11 +397,11 @@
       background: transparent;
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 15px;
       cursor: pointer;
       text-align: left;
     }
-    .user-menu-trigger:hover, .user-menu-trigger[aria-expanded="true"] { background: var(--bg); }
+    .user-menu-trigger:hover, .user-menu-trigger[aria-expanded="true"] { background: var(--soft); }
     .user-avatar {
       width: 26px;
       height: 26px;
@@ -440,10 +446,10 @@
       color: var(--text);
       text-decoration: none;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 15px;
       cursor: pointer;
     }
-    .user-menu a:hover, .user-menu button:hover { background: var(--bg); }
+    .user-menu a:hover, .user-menu button:hover { background: var(--soft); }
 
     #chat-box {
       width: min(720px, 100%);
@@ -461,7 +467,7 @@
       to { opacity: 1; transform: none; }
     }
     .message .label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
     }
@@ -508,7 +514,7 @@
       max-width: 80%;
     }
 
-    .waiting { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .waiting { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 16px; line-height: 1.5; }
     .thinking-dots {
       flex-shrink: 0;
       display: inline-flex;
@@ -537,19 +543,19 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--surface);
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.45;
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 12px 16px;
     }
-    .feedback-card .feedback-title { margin: 0; font-size: 15px; font-weight: 600; }
+    .feedback-card .feedback-title { margin: 0; font-size: 16px; font-weight: 600; }
     .feedback-choices, .feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .feedback-choices button, .feedback-more button {
-      min-height: 36px; padding: 0 16px; border-radius: 999px; cursor: pointer;
-      font: inherit; font-weight: 500;
-      border: 1px solid var(--border); background: transparent; color: var(--text);
+      min-height: 44px; padding: 10px 18px; border-radius: 8px; cursor: pointer;
+      font: inherit; font-weight: 600;
+      border: 1px solid var(--field); background: transparent; color: var(--text);
       transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
     .feedback-choices button:hover { border-color: var(--accent); background: var(--accent-tint); }
@@ -560,16 +566,16 @@
     .feedback-more label { font-weight: 500; }
     .feedback-more textarea {
       font: inherit; font-size: 16px; min-height: 64px; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical;
+      border: 1px solid var(--field); background: var(--surface); color: var(--text); resize: vertical;
     }
-    .feedback-more .feedback-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .feedback-more .feedback-note { margin: 0; font-size: 13px; color: var(--muted); }
     .feedback-more button[data-feedback-send] { justify-self: start; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
     .feedback-more button[data-feedback-send]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .feedback-card button:disabled, .feedback-card textarea:disabled { opacity: .55; cursor: default; }
     .feedback-actions { gap: 4px 18px; }
-    .feedback-actions button { font: inherit; font-size: 13px; background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; }
+    .feedback-actions button { font: inherit; font-size: 15px; background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; }
     .feedback-actions button:hover { color: var(--text); text-decoration: underline; }
-    .feedback-status { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .feedback-status { margin: 0; font-size: 16px; color: var(--muted); }
     .feedback-status:empty { display: none; }
     @media (max-width: 700px) {
       .feedback-card { grid-template-columns: 1fr; padding: 14px; }
@@ -589,7 +595,7 @@
       flex-direction: column;
       align-items: stretch;
       gap: 2px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--field);
       border-radius: 22px;
       background: var(--surface);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -620,8 +626,8 @@
     :is(#send-btn, #welcome-send) {
       flex-shrink: 0;
       align-self: flex-end;
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       min-width: 0;
       margin: 0;
       padding: 0;
@@ -645,7 +651,7 @@
       margin: 0 auto;
       padding: 4px 24px 10px;
       text-align: right;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
       visibility: hidden;
     }
@@ -657,7 +663,7 @@
       margin: 0 auto;
       padding: 0 24px 10px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 13px;
       line-height: 1.4;
       color: var(--muted);
     }
@@ -693,12 +699,12 @@
     .top-disclaimer strong { font-weight: 700; }
     .top-disclaimer .info-tip > .info-btn { border-color: currentColor; color: inherit; }
     @media (max-width: 700px) {
-      .top-disclaimer { padding: 10px 14px; font-size: 12px; }
+      .top-disclaimer { padding: 10px 14px; font-size: 13px; }
     }
     .message-disclaimer {
       margin: 5px 0 0;
       padding-left: 2px;
-      font-size: 11px;
+      font-size: 13px;
       line-height: 1.35;
       color: var(--muted);
       font-style: italic;
@@ -722,8 +728,8 @@
       width: 24px;
       height: 24px;
       border-radius: 7px;
-      background: var(--accent);
-      color: var(--on-accent);
+      background: #ffffff;
+      color: #12324d;
       font-size: 11px;
       font-weight: 700;
       display: inline-flex;
@@ -754,7 +760,7 @@
       color: var(--warning);
       padding: 10px 14px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 16px;
     }
 
     .flash {
@@ -762,14 +768,14 @@
       width: min(720px, calc(100% - 40px));
       padding: 10px 14px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 16px;
     }
     .flash.success { background: var(--success-tint); color: var(--success); }
     .flash.error { background: var(--error-tint); color: var(--error); }
     .flash.waiting-reply { background: var(--accent-tint); color: var(--text); }
-    #chat-box .flash { width: 100%; margin: 0; font-size: 14px; line-height: 1.5; }
+    #chat-box .flash { width: 100%; margin: 0; font-size: 16px; line-height: 1.5; }
     .retry-btn {
-      display: block; min-height: 40px; margin-top: 10px; padding: 0 16px; border-radius: 999px;
+      display: block; min-height: 44px; margin-top: 10px; padding: 10px 18px; border-radius: 8px;
       border: 1px solid currentColor; background: transparent; color: inherit;
       font: inherit; font-weight: 600; cursor: pointer;
     }
@@ -804,8 +810,10 @@
         border-radius: 8px;
         cursor: pointer;
       }
-      #chats-toggle, #chats-close { background: transparent; color: var(--text); }
-      #chats-toggle:hover, #chats-close:hover { background: var(--bg); }
+      #chats-toggle, #header-new-chat button { background: transparent; color: #ffffff; }
+      #chats-close { background: transparent; color: var(--text); }
+      #chats-toggle:hover, #header-new-chat button:hover { background: rgba(255, 255, 255, 0.14); }
+      #chats-close:hover { background: var(--soft); }
       .drawer-heading { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
       .drawer-heading h2 { margin: 0; font-size: 16px; }
       .sidebar {
@@ -846,7 +854,7 @@
       .chat-area > .composer { width: calc(100% - 20px); }
       :is(form#chat-form, form#welcome-form) { padding: 6px 10px 10px 14px; }
       .greeting-block { padding: 20px 16px; }
-      .greeting-title { font-size: 24px; }
+      .greeting-title { font-size: 26px; }
       .suggestions { grid-template-columns: 1fr; gap: 8px; }
       .message.user .bubble { max-width: 88%; }
     }

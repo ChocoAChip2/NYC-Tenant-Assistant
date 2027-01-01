@@ -8,8 +8,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: dark)">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ product_name }} | {{ _("Settings") }}</title>
   <script>
@@ -27,9 +27,11 @@
     :root {
 
       color-scheme: light;
-      --bg: #eef1f5;
+      --bg: #ffffff;
       --surface: #ffffff;
       --border: #d7dde5;
+      --field: #7a8896;
+      --soft: #f1f4f8;
       --text: #1c2733;
       --muted: #5b6b7c;
       --accent: #1c5d8c;
@@ -49,6 +51,8 @@
         --bg: #000000;
         --surface: #0a0a0a;
         --border: #2a2f35;
+        --field: #7b8794;
+        --soft: #16191d;
         --text: #e8edf2;
         --muted: #9aa7b4;
         --accent: #5b9bd5;
@@ -68,6 +72,8 @@
       --bg: #000000;
       --surface: #0a0a0a;
       --border: #2a2f35;
+      --field: #7b8794;
+      --soft: #16191d;
       --text: #e8edf2;
       --muted: #9aa7b4;
       --accent: #5b9bd5;
@@ -105,8 +111,8 @@
       border-radius: 8px;
       padding: 22px;
     }
-    .card h2 { margin: 0 0 4px; font-size: 15px; }
-    .card p.hint { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    .card h2 { margin: 0 0 4px; font-size: 20px; }
+    .card p.hint { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
     .theme-options {
       display: flex;
       gap: 10px;
@@ -120,7 +126,7 @@
       border-radius: 6px;
       border: 1px solid var(--border);
       cursor: pointer;
-      font-size: 13px;
+      font-size: 16px;
       flex: 1;
       min-width: 120px;
     }
@@ -132,15 +138,15 @@
     }
     .theme-option input { accent-color: var(--accent); }
     form.stack { display: grid; gap: 12px; }
-    label { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+    label { font-size: 15px; color: var(--muted); display: grid; gap: 6px; }
     input[type="email"], input[type="password"], input[type="text"], input[type="date"] {
       padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border: 1px solid var(--field);
+      background: var(--surface);
       color: var(--text);
       font: inherit;
-      font-size: 14px;
+      font-size: 16px;
     }
     .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 420px) { .name-row { grid-template-columns: 1fr; } }
@@ -180,7 +186,7 @@
       border-radius: 6px;
       font-family: inherit;
     }
-    .password-toggle:hover { background: var(--bg); color: var(--text); }
+    .password-toggle:hover { background: var(--soft); color: var(--text); }
     .password-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .password-toggle svg { display: block; }
     button, a.button {
@@ -189,15 +195,16 @@
       background: var(--accent);
       color: var(--on-accent);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 16px;
       cursor: pointer;
-      padding: 10px 14px;
+      padding: 10px 18px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: fit-content;
       transition: background-color .15s ease, opacity .15s ease;
+      min-height: 44px;
     }
     button:hover, a.button:hover { background: var(--accent-hover); }
     button:disabled { opacity: .6; cursor: not-allowed; }
@@ -206,11 +213,11 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-    a.button.secondary:hover { background: var(--bg); color: var(--accent); }
+    a.button.secondary:hover { background: var(--soft); color: var(--accent); }
     .notice {
       border-radius: 6px;
       padding: 10px 14px;
-      font-size: 13px;
+      font-size: 16px;
       margin: 0 0 16px;
     }
     .notice.error { background: var(--error-tint); color: var(--error); }
@@ -228,7 +235,7 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-    button.secondary-button:hover { background: var(--bg); color: var(--accent); }
+    button.secondary-button:hover { background: var(--soft); color: var(--accent); }
     .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
     button.link-button { display: inline; width: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
     button.link-button:hover { background: none; text-decoration: underline; }
@@ -251,7 +258,7 @@
     .legal-note {
       margin: 0;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 13px;
       line-height: 1.5;
       color: var(--muted);
     }
@@ -285,7 +292,7 @@
       text-align: center;
     }
     @media (max-width: 700px) {
-      .top-disclaimer { padding: 10px 14px; font-size: 12px; }
+      .top-disclaimer { padding: 10px 14px; font-size: 13px; }
     }
     .top-disclaimer .info-tip > .info-btn { border-color: currentColor; color: inherit; }
   </style>

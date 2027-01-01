@@ -282,7 +282,9 @@ class ThemeTests(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertIn("@media (prefers-color-scheme: dark)", source)
                 self.assertIn('<meta name="color-scheme" content="light dark">', source)
-                self.assertIn('<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">', source)
+                # The browser's own bar matches the navy top bar, which the coming-soon pages don't have.
+                top = "#000000" if name in ("coming_soon.html", "team_preview.html") else "#12324d"
+                self.assertIn(f'<meta name="theme-color" content="{top}" media="(prefers-color-scheme: dark)">', source)
                 for start in self.DARK_STARTS:
                     self.assertEqual(_block(source, start)["bg"], "#000000")
 

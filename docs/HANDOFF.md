@@ -7,11 +7,10 @@ Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up 
 
 Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
-**Done:** item 1, the menu (`log/2026-12-31-menu.txt`).
+**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`).
 
 **Not started (owner's wording, shortened):**
 
-2. Look "Bolder": top bar `#12324d`, white text, active link navy on white; white page in light mode, black in dark; headings about 30px; input outlines at least 3:1 (`#7a8896` light); body and inputs 16px, small print 13px or more; 44px send button; one button style. The bar's colors are all in `_header.html` and the chat's `header` rule. Notes: some hovers use `--bg` on `--surface`, which disappears once both are white; `tests/test_prominent_disclaimers.py` pins the per-reply note at 11px.
 3. Street results: open-violation totals, buildings, Get help (ask the assistant, 311), then representatives, board and area facts folded. No ranking of buildings for a ZIP or neighborhood. Sum the totals in `area_service.lookup` before the list is cut to 200.
 4. Chat start: no greeting by name. Four topics (repairs or no heat, eviction or court papers, rent or lease, deposit), message box, and "Locked out, or have a court date? See free help now". Settings says the name is "Used to greet you", which stops being true.
 5. Answers: short answer, what you can do, official source, talk to a person (`branding.HELP_RESOURCES`). Simple questions still get a line or two. Change prompt rule 2 only; keep every legal, source and referral rule (`tests/test_prompt_tone.py` holds a hash of the rest) and the tone block.
@@ -19,6 +18,8 @@ Sarwar answered the design choices; Mohammed approved building them. One commit 
 7. Feedback card: keep its timing; add a "Give feedback" link in the chat footer. It needs a migration (the database accepts only `closing` and `idle` as triggers): write it, don't apply it.
 
 Then: full suite, 390 px and desktop, light and dark, and list what couldn't be tested.
+
+8. (Added Jan 1, own commit so it can be dropped.) Stop asking for a first and last name at sign-up and on the finish-your-account page. Keep date of birth. Accounts without a name must work everywhere, Settings included; saved names stay. If the database requires a name, write the migration, don't apply it, and say in the PR it goes in first.
 
 **Part 2, only after part 1 is finished: the Community page** (branch `claude/community-2026-12-31` from this branch, own worktree, draft PR). Behind a setting that is off by default: no menu link and a 404 while off. Migration written, not applied.
 
