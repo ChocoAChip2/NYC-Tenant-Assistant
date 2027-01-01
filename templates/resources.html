@@ -372,7 +372,7 @@
       <p class="hint">{{ _("Read the official text of City and State tenant law.") }} <a href="{{ url_for('main.law_index') }}">{{ _("Browse the law library") }}</a></p>
     </section>
 
-    <section class="card" aria-labelledby="help-heading">
+    <section class="card" id="free-help" aria-labelledby="help-heading">
       <h2 id="help-heading">{{ _("Free help") }}</h2>
       {% for r in help_resources %}
         <div class="resource">

@@ -82,5 +82,4 @@ is asked again, so update it to look for the new data.
 - Anything personal goes through `crypto_service` before it is stored,
   as the profile does.
 - `collect` returns only what should be written to the account.
-- Session updates are for display only, like the first name for the
-  greeting. They live in the tenant's own signed cookie.
+- Session updates are for display only. They live in the tenant's own signed cookie.

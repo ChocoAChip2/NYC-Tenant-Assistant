@@ -338,9 +338,9 @@
     <section class="card" id="profile">
       <h2>{{ _("Your name") }}</h2>
       {% if has_profile %}
-      <p class="hint">{{ _("Used to greet you.") }}{% if not profile %} {{ _("Enter all three to save.") }}{% endif %}</p>
+      <p class="hint">{{ _("Kept with your account.") }}{% if not profile %} {{ _("Enter all three to save.") }}{% endif %}</p>
       {% else %}
-      <p class="hint">{{ _("Add your name so we can greet you.") }}</p>
+      <p class="hint">{{ _("Not on your account yet.") }}</p>
       {% endif %}
       <form class="stack" id="profile-form" method="POST" action="{{ url_for('main.update_profile') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

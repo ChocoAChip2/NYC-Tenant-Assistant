@@ -78,8 +78,8 @@ profile, read fresh from Supabase auth on each visit. If that read fails
 (an expired token, auth down), the form shows empty but the hint does not
 claim there is no name on file. Saving goes to `POST /settings/profile`,
 which validates with `profile_service`, writes the envelope through the
-tenant's own session (`supabase_service.update_profile`), keeps any
-rotated tokens, and updates the chat greeting straight away.
+tenant's own session (`supabase_service.update_profile`), and keeps
+any rotated tokens.
 
 ### The account form is selected by id
 
@@ -140,10 +140,8 @@ them in step with `profile_service.py`:
 - **"encrypted before they're stored"** — the three fields go into the new
   account's Supabase `user_metadata` as one AES-GCM envelope
   (`crypto_service`). If encryption isn't configured, nothing is stored.
-- **"used only to greet you and confirm your age"** — the first name is
-  decrypted at login into the session and shown as "Good morning, Ana" in
-  chat (both the Jinja greeting and the time-of-day script prefer it over
-  the email handle). The date of birth is only checked at sign-up.
+- **the name** is only shown back in Settings. The chat greeted by it until
+  Jan 2027. The date of birth is only checked when it is entered.
 - **"never sent to the AI"** — neither field is read by the chat route.
 - **"deleted with your account"** — it lives on the `auth.users` row the
   account-deletion purge removes.

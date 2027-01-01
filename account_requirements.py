@@ -77,14 +77,14 @@ def _profile_collect(form: dict, today: date) -> Collected:
     metadata = profile_service.to_metadata(profile)
     if metadata is None:
         raise RequirementError(gettext("Your name can't be saved right now."))
-    return Collected(metadata, {"first_name": profile.first_name})
+    return Collected(metadata)
 
 
 PROFILE = Requirement(
     key="profile",
     version=1,
     title="Your name and date of birth",
-    why=f"Used to greet you and confirm you're {profile_service.MIN_AGE} or older.",
+    why=f"Kept with your account. Your date of birth confirms you're {profile_service.MIN_AGE} or older.",
     why_detail="We now ask everyone for these. Your account was made before we asked.",
     template="_requirement_profile.html",
     # The age check is the point, so there's no "remind me next time".

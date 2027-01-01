@@ -1,8 +1,7 @@
 """Tests for Settings -> "Your name": adding or updating the profile after sign-up.
 
-Accounts made before sign-up asked for a name had no way to add one, so
-chat greeted them by their email handle forever. Settings now shows the
-same three fields, pre-filled when a profile exists, and saves them as the
+Accounts made before sign-up asked for a name had no way to add one.
+Settings shows the same three fields, pre-filled when a profile exists, and saves them as the
 same encrypted envelope through the tenant's own session.
 """
 
@@ -80,7 +79,7 @@ class SettingsProfileCardTests(_Keys):
     def test_older_account_sees_an_empty_form_inviting_a_name(self):
         body = _client(FakeSupabase(metadata={"email_verified": True})).get("/settings").get_data(as_text=True)
         self.assertIn('id="profile-form"', body)
-        self.assertIn("Add your name so we can greet you.", body)
+        self.assertIn("Not on your account yet.", body)
         self.assertIn('name="first_name" value=""', body)
         self.assertIn("Your details stay confidential.", body)
         latest = profile_service.latest_allowed_birthday(date.today()).isoformat()
@@ -92,7 +91,7 @@ class SettingsProfileCardTests(_Keys):
         self.assertIn('value="José"', body)
         self.assertIn('value="O&#39;Brien"', body)
         self.assertIn('value="1990-05-17"', body)
-        self.assertIn("Used to greet you.", body)
+        self.assertIn("Kept with your account.", body)
 
     def test_settings_still_render_when_auth_cannot_be_read(self):
         response = _client(FakeSupabase(fail_read=True)).get("/settings")
@@ -100,7 +99,7 @@ class SettingsProfileCardTests(_Keys):
         body = response.get_data(as_text=True)
         self.assertIn('id="profile-form"', body)
         # Unknown is not "you have no name": don't tell someone who has one to add one.
-        self.assertNotIn("Add your name so we can greet you.", body)
+        self.assertNotIn("Not on your account yet.", body)
 
 
 class SaveProfileTests(_Keys):
@@ -110,7 +109,7 @@ class SaveProfileTests(_Keys):
         with client.session_transaction() as sess:
             return response, dict(sess)
 
-    def test_saves_an_encrypted_envelope_and_greets_by_the_new_name(self):
+    def test_saves_an_encrypted_envelope(self):
         service = FakeSupabase()
         response, sess = self._post(service)
         self.assertEqual(response.status_code, 302)
@@ -122,7 +121,8 @@ class SaveProfileTests(_Keys):
         self.assertNotIn("Rivera", json.dumps(metadata))
         self.assertEqual(profile_service.read_metadata(metadata),
                          {"first_name": "Ana", "last_name": "Rivera", "date_of_birth": "1990-05-17"})
-        self.assertEqual(sess["first_name"], "Ana")
+        self.assertNotIn("first_name", sess)
+        self.assertIn("Saved.", str(sess["_flashes"]))
 
     def test_rotated_tokens_are_kept(self):
         _, sess = self._post(FakeSupabase(new_tokens=("acc-9", "ref-9")))
@@ -147,7 +147,7 @@ class SaveProfileTests(_Keys):
         self.assertEqual(service.updates, [])
         self.assertIn("can't be saved right now", str(sess.get("_flashes")))
 
-    def test_an_auth_failure_is_reported_and_the_greeting_is_unchanged(self):
+    def test_an_auth_failure_is_reported(self):
         _, sess = self._post(FakeSupabase(fail_update=True))
         self.assertNotIn("first_name", sess)
         self.assertIn("couldn't be saved", str(sess.get("_flashes")))

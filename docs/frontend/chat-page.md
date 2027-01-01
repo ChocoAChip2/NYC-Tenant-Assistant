@@ -138,7 +138,7 @@ See `docs/product-pdf-summary-report.md`.
 
 ## Suggestion chips auto-send
 
-The greeting page's chips ("My landlord won't fix something", …) each carry
+The start screen's topics ("Repairs or no heat", …) each carry
 a `data-prompt`. Clicking one both **starts a conversation and asks the
 question**, which takes two steps because there is no conversation to send a
 message into until the server creates one:
@@ -184,21 +184,26 @@ like the Settings link beside it.
 
 ---
 
-## The start for new users (2026-12-30)
+## The start screen (design choices, Dec 31 2026)
 
-Someone with nothing asked yet (`new_user` in `routes.chat`: no chats, or
-only the empty one that is open, and nothing archived) sees **"What can I help
-you with?"** as the heading, with the time-of-day greeting as the small line
-above it. On `/chat` the topics start a chat, as below. In a first, empty chat
-the topics (`data-ask`) fill the message box and send it there. Everyone else
-keeps the greeting described next. On phones under 640px tall the small lines
-are dropped so the message box stays on screen.
+Everyone sees the same start, new or returning: **"What can I help you
+with?"**, four topics (repairs or no heat, eviction or court papers, rent or
+lease, security deposit), the message box, then **"Locked out, or have a court
+date? See free help now"**, which opens Resources at Free help. No name, date
+or time of day; the page no longer needs the tenant's name at all.
+
+It shows with no chat open (`/chat`) and in a chat with nothing in it yet. The
+topics are listed once, at the top of `chat.html`. On `/chat` a topic starts a
+chat (`data-prompt`, below); in an empty chat it asks there (`data-ask`).
+"Rent or lease" isn't counted in the usage numbers: the database's list of
+counted names has no entry for it, and adding one needs a migration. On
+phones under 640px tall the small line is dropped so the message box stays on
+screen.
 
 ### The message box on the welcome screen
 
-`/chat` has a box (`#welcome-form`) between the topics and the quieter "Look
-up my street" and "Free help near me", for new and returning users. There is
-no chat to send into yet, so it works like a topic: the text waits in
+`/chat` has a box (`#welcome-form`) between the topics and the
+free-help link. There is no chat to send into yet, so it works like a topic: the text waits in
 `sessionStorage`, the form creates the chat, and the new page sends it. If the
 chat can't be created, the text (`pendingChatTyped`) is put back in the box.
 It is dropped after two minutes, so it doesn't greet the next person to sign
@@ -217,25 +222,7 @@ server reuses that message instead of adding a second.
 
 ---
 
-## Time-of-day greeting
-
-Two screens show it, from one partial (`templates/_greeting.html`):
-
-- **No conversation open** (`/chat`): the date, the greeting, "How can I
-  help you today?", then "Continue with your building" and the suggestion
-  chips.
-- **A brand-new conversation with no messages**: the greeting and the same
-  line, centred, with the message box directly below, like a new-chat page.
-  No date and no chips.
-
-The partial renders a plain server-side fallback ("Welcome, Ana", or the
-email handle when there is no first name) so it's never blank before JS
-runs. The script then replaces it with a greeting based on the visitor's
-**local** clock ("Good morning" / "Good afternoon" / "Good evening" /
-"Working late") plus their name, and fills in the date where there is one.
-The server has no way to know the visitor's timezone; the browser does. The
-script finds the elements by id (`greeting-text`, `greeting-date`), so the
-partial keeps those ids and only one greeting is ever on a page.
+## An empty chat
 
 **How the new-conversation layout works.** `.chat-area` gets the class
 `is-fresh` when the conversation has no messages. Nothing is duplicated:

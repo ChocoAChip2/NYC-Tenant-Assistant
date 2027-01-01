@@ -1,0 +1,21 @@
+2027-01-01  One start screen for the chat
+
+Requirement (design choices, Dec 31): drop the greeting by name. Four topics
+(repairs or no heat, eviction or court papers, rent or lease, deposit), message
+box, and "Locked out, or have a court date? See free help now".
+
+What
+- New and returning people, with or without a chat open, get the same start:
+  "What can I help you with?", the topics, the box, the free-help link.
+- The link opens Resources at Free help.
+- "Look up my street" and "Free help near me" are gone from the start; both are
+  in the menu now.
+- The first name is no longer kept in the browser session. Settings and the
+  finish-your-account page no longer say it is used for a greeting.
+- "Continue with your building" still appears after a building lookup.
+
+Not counted: "Rent or lease" clicks. The database's list of counted names needs
+a migration for that.
+
+Evidence
+- tests/test_chat_page_render.py, tests/test_signup_profile_and_theme.py.

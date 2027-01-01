@@ -532,7 +532,7 @@ class NothingLeftUnwrappedTests(unittest.TestCase):
     def test_script_strings_shown_to_people_come_from_the_catalogue(self):
         with open(os.path.join(_TEMPLATES, "chat.html"), encoding="utf-8") as handle:
             chat = handle.read()
-        for text in ("Writing your reply…", "Good morning", "Connection interrupted. Your message is still below; please try again.",
+        for text in ("Writing your reply…", "Connection interrupted. Your message is still below; please try again.",
                      "Saved. Your next reply will use it.", "%(count)s characters left", "Review RA-81 draft %(number)s"):
             self.assertIn('{{ gettext("%s")|tojson }}' % text, chat)
         for path in glob.glob(os.path.join(_TEMPLATES, "*.html")):

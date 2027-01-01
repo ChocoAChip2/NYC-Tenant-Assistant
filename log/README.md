@@ -68,3 +68,4 @@ This folder stores deployment logs as separate `.txt` files.
 - `2026-12-31-menu.txt` — One top bar on every page with Chat, My area and Resources in that order, under the logo on phones; "Log in" always visible; HPD and HCR links move to the top of Resources on phones.
 - `2027-01-01-look.txt` — The "Bolder" look: navy top bar, white or black page, larger text, clearer input outlines, one button style.
 - `2027-01-01-street-results.txt` — Street results open with violation totals, then buildings and a Get help card; representatives, community board and area facts are folded.
+- `2027-01-01-chat-start.txt` — The chat opens the same way for everyone: four topics, a message box and a link to free help. No greeting by name.

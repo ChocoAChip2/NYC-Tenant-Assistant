@@ -7,11 +7,10 @@ Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up 
 
 Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
-**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`).
+**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`).
 
 **Not started (owner's wording, shortened):**
 
-4. Chat start: no greeting by name. Four topics (repairs or no heat, eviction or court papers, rent or lease, deposit), message box, and "Locked out, or have a court date? See free help now". Settings says the name is "Used to greet you", which stops being true.
 5. Answers: short answer, what you can do, official source, talk to a person (`branding.HELP_RESOURCES`). Simple questions still get a line or two. Change prompt rule 2 only; keep every legal, source and referral rule (`tests/test_prompt_tone.py` holds a hash of the rest) and the tone block.
 6. Waiting: a Stop button; name a step like "Checking official sources" only while it really runs. Plan: `/chat/message` sends step events then the checked reply as the last one (never a partial reply), finishes and saves if the tenant leaves, and does not save a reply under a newer message.
 7. Feedback card: keep its timing; add a "Give feedback" link in the chat footer. It needs a migration (the database accepts only `closing` and `idle` as triggers): write it, don't apply it.

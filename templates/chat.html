@@ -2,7 +2,20 @@
 {# Frontend rationale lives in docs/frontend/ -- this file intentionally carries no HTML/CSS/JS comments, because they would be served to anyone who opens View Source. Jinja comments like this one are stripped before the response is written. Read docs/frontend/css-gotchas.md before deleting a CSS rule here you don't recognise. #}
 {% from "_info.html" import info as info_tip, info_assets %}
 {% from "_your_data.html" import your_data_button, your_data_popover with context %}
-{% from "_greeting.html" import greeting with context %}
+{# The topics on both start screens: button text, the question it asks, the new chat's title, the usage name (rent has none: the database's list of counted names doesn't know it). See docs/frontend/chat-page.md. #}
+{% set topics = [
+  (_("Repairs or no heat"), _("I need help with repairs or no heat. What are my rights and next steps?"), _("Repairs and heat"), "repairs"),
+  (_("Eviction or court papers"), _("I got an eviction notice or court papers. What should I do?"), _("Eviction or court papers"), "eviction"),
+  (_("Rent or lease"), _("I have a question about my rent or lease. What are my rights?"), _("Rent or lease"), ""),
+  (_("Security deposit"), _("I have a question about my security deposit. What are my rights?"), _("Security deposit"), "deposit"),
+] %}
+{% macro start_heading() %}
+            <h1 class="greeting-title">{{ _("What can I help you with?") }}</h1>
+            <p class="greeting-sub">{{ _("Pick a topic to start, or ask in your own words.") }}</p>
+{% endmacro %}
+{% macro urgent_help() %}
+      <p class="urgent-help"><a href="{{ url_for('main.resources', chip='free_help', _anchor='free-help') }}">{{ _("Locked out, or have a court date?") }} <strong>{{ _("See free help now") }}</strong></a></p>
+{% endmacro %}
 {% from "_language.html" import language_form, translation_notice with context %}
 {% from "_header.html" import site_menu, site_menu_styles with context %}
 <html lang="{{ html_lang() }}">
@@ -332,11 +345,9 @@
       font-size: 16px;
     }
     .greeting-block { width: min(560px, 100%); padding: 24px 20px; text-align: center; }
-    .greeting-eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 16px; min-height: 17px; }
     .greeting-title { margin: 0 0 8px; font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
     .greeting-sub { margin: 0 0 24px; color: var(--muted); font-size: 16px; line-height: 1.5; }
-    .suggestions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .suggestions.tools { grid-template-columns: 1fr 1fr; }
+    .suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .greeting-block form#welcome-form { width: 100%; margin: 16px 0; text-align: left; }
     .suggestions form { display: grid; margin: 0; }
     .fresh-greeting { margin: auto auto 0; padding-bottom: 0; }
@@ -369,7 +380,11 @@
       font-family: inherit;
       transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
-    .suggestion-chip.minor { background: transparent; color: var(--muted); }
+    .urgent-help { margin: 0; text-align: center; font-size: 16px; line-height: 1.5; }
+    .urgent-help a { display: inline-block; padding: 10px 16px; color: var(--text); text-decoration: none; }
+    .urgent-help strong { color: var(--accent); text-decoration: underline; white-space: nowrap; }
+    .urgent-help a:hover strong { color: var(--accent-hover); }
+    .chat-area:not(.is-fresh) > .urgent-help { display: none; }
     .suggestion-chip:hover, .suggestion-chip:focus-visible {
       background: var(--accent-tint);
       border-color: var(--accent);
@@ -855,11 +870,11 @@
       :is(form#chat-form, form#welcome-form) { padding: 6px 10px 10px 14px; }
       .greeting-block { padding: 20px 16px; }
       .greeting-title { font-size: 26px; }
-      .suggestions { grid-template-columns: 1fr; gap: 8px; }
+      .suggestions { gap: 8px; }
       .message.user .bubble { max-width: 88%; }
     }
     @media (max-width: 700px) and (max-height: 640px) {
-      .fresh-greeting .greeting-eyebrow, .fresh-greeting .greeting-sub { display: none; }
+      .fresh-greeting .greeting-sub { display: none; }
       .fresh-greeting { padding-top: 10px; }
       .fresh-greeting .suggestions { gap: 6px; margin: 12px 0; }
       .fresh-greeting .suggestion-chip { min-height: 44px; padding: 8px 14px; }
@@ -1015,14 +1030,12 @@
       {% if active_conversation_id %}
         {% if not messages %}
           <div class="greeting-block fresh-greeting" id="fresh-greeting">
-            {{ greeting(new_user=new_user) }}
-            {% if new_user %}
-              <div class="suggestions">
-                <button type="button" class="suggestion-chip" data-ask="{{ _("My landlord won't fix something in my apartment. What are my rights and next steps?") }}">{{ _("My landlord won't fix something") }}</button>
-                <button type="button" class="suggestion-chip" data-ask="{{ _("I got an eviction notice. What should I do?") }}">{{ _("I got an eviction notice") }}</button>
-                <button type="button" class="suggestion-chip" data-ask="{{ _("I have a question about my security deposit.") }}">{{ _("Security deposit question") }}</button>
-              </div>
-            {% endif %}
+            {{ start_heading() }}
+            <div class="suggestions">
+              {% for label, question, title, chip in topics %}
+                <button type="button" class="suggestion-chip" data-ask="{{ question }}">{{ label }}</button>
+              {% endfor %}
+            </div>
           </div>
         {% endif %}
         <main>
@@ -1076,11 +1089,12 @@
         </div>
 
         <p class="char-count" id="char-count" aria-live="polite"></p>
+        {% if not messages %}{{ urgent_help() }}{% endif %}
       {% else %}
         <main class="empty-state">
 
           <div class="greeting-block">
-            {{ greeting(show_date=true, new_user=new_user) }}
+            {{ start_heading() }}
             <form class="continue-form" method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form data-continue-form hidden>
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
               <input type="hidden" name="title" value="{{ _("My building") }}" data-continue-title>
@@ -1088,24 +1102,14 @@
               <button type="submit" class="suggestion-chip continue-chip" data-continue-button>{{ _("Continue with your building") }}</button>
             </form>
             <div class="suggestions">
-              <form method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <input type="hidden" name="title" value="{{ _("Repairs and heat") }}">
-                <input type="hidden" name="chip" value="repairs">
-                <button type="submit" class="suggestion-chip" data-prompt="{{ _("My landlord won't fix something in my apartment. What are my rights and next steps?") }}">{{ _("My landlord won't fix something") }}</button>
-              </form>
-              <form method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <input type="hidden" name="title" value="{{ _("Eviction notice") }}">
-                <input type="hidden" name="chip" value="eviction">
-                <button type="submit" class="suggestion-chip" data-prompt="{{ _("I got an eviction notice. What should I do?") }}">{{ _("I got an eviction notice") }}</button>
-              </form>
-              <form method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <input type="hidden" name="title" value="{{ _("Security deposit") }}">
-                <input type="hidden" name="chip" value="deposit">
-                <button type="submit" class="suggestion-chip" data-prompt="{{ _("I have a question about my security deposit.") }}">{{ _("Security deposit question") }}</button>
-              </form>
+              {% for label, question, title, chip in topics %}
+                <form method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="title" value="{{ title }}">
+                  {% if chip %}<input type="hidden" name="chip" value="{{ chip }}">{% endif %}
+                  <button type="submit" class="suggestion-chip" data-prompt="{{ question }}">{{ label }}</button>
+                </form>
+              {% endfor %}
             </div>
             <form id="welcome-form" method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -1114,10 +1118,7 @@
               <button id="welcome-send" type="submit" aria-label="{{ _("Send message") }}" {% if not ai_ready %}disabled{% endif %}>&#8593;</button>
               <p class="flash error" id="welcome-error" role="alert" hidden></p>
             </form>
-            <div class="suggestions tools">
-              <a class="suggestion-chip minor" href="{{ url_for('main.home', chip='look_up_street') }}">{{ _("Look up my street") }}</a>
-              <a class="suggestion-chip minor" href="{{ url_for('main.resources', chip='free_help') }}">{{ _("Free help near me") }}</a>
-            </div>
+            {{ urgent_help() }}
           </div>
         </main>
       {% endif %}
@@ -1767,34 +1768,6 @@
         }
       });
     });
-
-    (function () {
-      const greetingText = document.getElementById("greeting-text");
-      const greetingDate = document.getElementById("greeting-date");
-      if (!greetingText) return;
-
-      const firstName = {{ (first_name or "")|tojson }};
-      const name = firstName || {{ (user_email.split("@")[0] if user_email else "")|tojson }};
-      const capitalizedName = firstName || (name ? name.charAt(0).toUpperCase() + name.slice(1) : "");
-
-      const hour = new Date().getHours();
-      let timeGreeting;
-      if (hour < 5) timeGreeting = {{ gettext("Working late")|tojson }};
-      else if (hour < 12) timeGreeting = {{ gettext("Good morning")|tojson }};
-      else if (hour < 17) timeGreeting = {{ gettext("Good afternoon")|tojson }};
-      else if (hour < 21) timeGreeting = {{ gettext("Good evening")|tojson }};
-      else timeGreeting = {{ gettext("Good evening")|tojson }};
-
-      greetingText.textContent = capitalizedName ? `${timeGreeting}, ${capitalizedName}` : timeGreeting;
-
-      if (greetingDate) {
-        greetingDate.textContent = new Date().toLocaleDateString(document.documentElement.lang === "en" ? undefined : document.documentElement.lang, {
-          weekday: "long",
-          month: "long",
-          day: "numeric",
-        });
-      }
-    })();
 
     if (chatForm) {
       const messageInput = document.getElementById("message-input");

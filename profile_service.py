@@ -19,10 +19,9 @@ Accounts made before sign-up asked for a name can add one from Settings
 session (supabase_service.update_profile).
 
 WHAT IT IS USED FOR
-The first name greets the tenant in chat (kept in the session, which is
-the tenant's own browser). The date of birth confirms they are old enough
-to use the service (MIN_AGE). Nothing else reads either field, and neither
-is ever sent to the AI.
+The date of birth confirms they are old enough to use the service
+(MIN_AGE). The name is only shown back to the tenant in Settings (the chat
+greeted by it until Jan 2027). Neither is ever sent to the AI.
 """
 
 from __future__ import annotations
@@ -136,13 +135,6 @@ def read_metadata(metadata) -> dict | None:
         if not all(isinstance(value, str) for value in fields.values()):
             return None
         return fields
-    except Exception:  # noqa: BLE001 -- a greeting is never worth a failed page
+    except Exception:  # noqa: BLE001 -- a name is never worth a failed page
         logger.warning("Could not read the account profile.", exc_info=True)
         return None
-
-
-def first_name_from_metadata(metadata) -> str | None:
-    """The first name from an account's metadata, or None (never raises)."""
-    profile = read_metadata(metadata)
-    name = profile["first_name"] if profile else None
-    return name if name and name.strip() else None

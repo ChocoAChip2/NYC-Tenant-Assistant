@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 08:54-0500\n"
+"POT-Creation-Date: 2027-01-01 09:02-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -237,9 +237,6 @@ msgid "Add a street, neighborhood or ZIP code above to see your representatives.
 msgstr ""
 
 msgid "Add your cross street or ZIP code above to narrow it down."
-msgstr ""
-
-msgid "Add your name so we can greet you."
 msgstr ""
 
 msgid "Added by the publisher for reference. Not part of the law."
@@ -833,7 +830,7 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-msgid "Eviction notice"
+msgid "Eviction or court papers"
 msgstr ""
 
 msgid "Explain how NYC housing rules generally work"
@@ -920,9 +917,6 @@ msgid ""
 "works."
 msgstr ""
 
-msgid "Free help near me"
-msgstr ""
-
 #. HELP_RESOURCES
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -996,15 +990,6 @@ msgstr ""
 
 #. SUMMARY_LABELS
 msgid "Goal"
-msgstr ""
-
-msgid "Good afternoon"
-msgstr ""
-
-msgid "Good evening"
-msgstr ""
-
-msgid "Good morning"
 msgstr ""
 
 msgid "Grand Concourse"
@@ -1083,9 +1068,6 @@ msgstr ""
 msgid "Housing Court in"
 msgstr ""
 
-msgid "How can I help you today?"
-msgstr ""
-
 msgid "How it works"
 msgstr ""
 
@@ -1140,13 +1122,16 @@ msgstr ""
 msgid "I don't know"
 msgstr ""
 
-msgid "I got an eviction notice"
+msgid "I got an eviction notice or court papers. What should I do?"
 msgstr ""
 
-msgid "I got an eviction notice. What should I do?"
+msgid "I have a question about my rent or lease. What are my rights?"
 msgstr ""
 
-msgid "I have a question about my security deposit."
+msgid "I have a question about my security deposit. What are my rights?"
+msgstr ""
+
+msgid "I need help with repairs or no heat. What are my rights and next steps?"
 msgstr ""
 
 msgid ""
@@ -1255,6 +1240,13 @@ msgstr ""
 msgid "Kept here so older links still work."
 msgstr ""
 
+msgid "Kept with your account."
+msgstr ""
+
+#. TRANSLATABLE
+msgid "Kept with your account. Your date of birth confirms you're 13 or older."
+msgstr ""
+
 #. TRANSLATABLE
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -1303,6 +1295,9 @@ msgstr ""
 msgid "Local resources for this area"
 msgstr ""
 
+msgid "Locked out, or have a court date?"
+msgstr ""
+
 msgid "Log in"
 msgstr ""
 
@@ -1324,9 +1319,6 @@ msgid ""
 msgstr ""
 
 msgid "Look up"
-msgstr ""
-
-msgid "Look up my street"
 msgstr ""
 
 msgid "Look up your building"
@@ -1413,14 +1405,6 @@ msgid "My area"
 msgstr ""
 
 msgid "My building"
-msgstr ""
-
-msgid "My landlord won't fix something"
-msgstr ""
-
-msgid ""
-"My landlord won't fix something in my apartment. What are my rights and "
-"next steps?"
 msgstr ""
 
 #. TRANSLATABLE
@@ -1587,6 +1571,9 @@ msgid "Not now"
 msgstr ""
 
 msgid "Not now?"
+msgstr ""
+
+msgid "Not on your account yet."
 msgstr ""
 
 msgid "Not ready to sign up?"
@@ -1880,11 +1867,17 @@ msgstr ""
 msgid "Rent impairing"
 msgstr ""
 
+msgid "Rent or lease"
+msgstr ""
+
 #. CHOICE_LABELS
 msgid "Rent stabilized"
 msgstr ""
 
 msgid "Repairs and heat"
+msgstr ""
+
+msgid "Repairs or no heat"
 msgstr ""
 
 msgid "Repealed"
@@ -1977,10 +1970,6 @@ msgstr ""
 msgid "Saved."
 msgstr ""
 
-#, python-format
-msgid "Saved. We'll greet you as %(name)s."
-msgstr ""
-
 msgid "Saved. Your next reply will use it."
 msgstr ""
 
@@ -2033,15 +2022,15 @@ msgstr ""
 msgid "Security deposit"
 msgstr ""
 
-msgid "Security deposit question"
-msgstr ""
-
 msgid "See all buildings on"
 msgstr ""
 
 msgid ""
 "See every open NYC housing violation HPD has on record for your building."
 " Free, no account needed."
+msgstr ""
+
+msgid "See free help now"
 msgstr ""
 
 msgid "See open housing violations for any NYC address. Free, no account needed."
@@ -2517,13 +2506,6 @@ msgstr ""
 msgid "Used for your account."
 msgstr ""
 
-#. TRANSLATABLE
-msgid "Used to greet you and confirm you're 13 or older."
-msgstr ""
-
-msgid "Used to greet you."
-msgstr ""
-
 #, python-format
 msgid "Violation #%(number)s"
 msgstr ""
@@ -2626,9 +2608,6 @@ msgid "We'll email you a link to choose a new one."
 msgstr ""
 
 msgid "Website"
-msgstr ""
-
-msgid "Welcome"
 msgstr ""
 
 #, python-format
@@ -2737,9 +2716,6 @@ msgstr ""
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid "Which sections of the law were opened."
-msgstr ""
-
-msgid "Working late"
 msgstr ""
 
 msgid "Writing your reply…"

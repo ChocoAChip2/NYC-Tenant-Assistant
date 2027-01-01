@@ -261,11 +261,7 @@ def _start_session(auth_response) -> None:
     session["access_token"] = auth_response.session.access_token
     session["refresh_token"] = auth_response.session.refresh_token
     metadata = getattr(auth_response.user, "user_metadata", None)
-    first_name = profile_service.first_name_from_metadata(metadata)
-    if first_name:
-        session["first_name"] = first_name
-    else:
-        session.pop("first_name", None)
+    session.pop("first_name", None)  # kept for the chat greeting until Jan 2027
     i18n.remember_from_account(metadata)
     # A fresh login re-checks everything and forgets earlier skips.
     session.pop(account_requirements.SKIPPED_KEY, None)
@@ -1110,15 +1106,9 @@ def chat():
         )
         _name_older_conversation(supabase_service, user_client, active, session["user_id"], messages)
 
-    # Nothing asked yet: no chats, or only the empty one now open.
-    new_user = not archived_conversations and not messages and all(
-        c.get("id") == conversation_id for c in conversations)
-
     return render_template(
         "chat.html",
-        new_user=new_user,
         user_email=session["user_email"],
-        first_name=session.get("first_name"),
         ai_ready=get_ai_service().is_ready(),
         conversations=conversations,
         archived_conversations=archived_conversations,
@@ -2151,9 +2141,8 @@ def update_profile():
         tokens = get_supabase_service().update_user_metadata(access_token, refresh_token, metadata)
         if tokens:
             session["access_token"], session["refresh_token"] = tokens
-        session["first_name"] = profile.first_name
         account_requirements.mark_met(session, [account_requirements.PROFILE.key])
-        flash(_("Saved. We'll greet you as %(name)s.", name=profile.first_name), "success")
+        flash(_("Saved."), "success")
     except Exception:
         logger.exception("Failed to save the account profile.")
         flash(_("Your name couldn't be saved. Please try again."), "error")

@@ -197,7 +197,7 @@ class CompletePageTests(_Keys):
         self.assertTrue(crypto_service.is_encrypted(metadata["profile"]))
         self.assertNotIn("Rivera", json.dumps(metadata))
         sess = _session(client)
-        self.assertEqual(sess["first_name"], "Ana")
+        self.assertNotIn("first_name", sess)
         self.assertEqual((sess["access_token"], sess["refresh_token"]), ("acc-2", "ref-2"))
         self.assertEqual(sess[account_requirements.SESSION_KEY]["missing"], [])
         self.assertEqual(client.get("/chat").status_code, 200)
