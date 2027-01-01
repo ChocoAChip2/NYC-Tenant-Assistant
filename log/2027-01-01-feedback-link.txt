@@ -1,0 +1,18 @@
+2027-01-01  "Give feedback" in the chat footer
+
+Requirement (design choices, Dec 31): keep the feedback card's timing and add a
+Give feedback link in the chat footer. If it needs a migration, write it but
+don't apply it.
+
+What
+- The link opens the same card. Its own Close button sets no cookie, so when
+  the card appears by itself has not changed.
+- Migration 20270101150000_feedback_link.sql lets the database accept answers
+  given through the link. NOT APPLIED. It has to go in before this is deployed;
+  without it, an answer given through the link isn't saved and the card says so.
+- Privacy page: "If you tell us how a chat went", which covers both ways.
+
+Evidence
+- tests/test_feedback.py.
+- The migration was run on a throwaway local database: the link's answer is
+  refused before it and saved after it, and the old triggers still work.

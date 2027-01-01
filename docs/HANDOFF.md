@@ -7,11 +7,10 @@ Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up 
 
 Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
-**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`).
+**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`); item 7, feedback link (`log/2027-01-01-feedback-link.txt`; `20270101150000_feedback_link.sql` is not applied and goes in before the code).
 
 **Not started (owner's wording, shortened):**
 
-7. Feedback card: keep its timing; add a "Give feedback" link in the chat footer. It needs a migration (the database accepts only `closing` and `idle` as triggers): write it, don't apply it.
 
 Then: full suite, 390 px and desktop, light and dark, and list what couldn't be tested.
 

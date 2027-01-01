@@ -110,7 +110,7 @@ PRIVACY_SECTIONS = [
     },
     {
         "title": "Feedback",
-        "intro": "If you answer the question about how a chat went, we keep your answer and any comment "
+        "intro": "If you tell us how a chat went, we keep your answer and any comment "
                  "(encrypted) with the day and the page language only. It isn't linked to your account or the chat, "
                  "and it is deleted after 12 months.",
         "points": [],

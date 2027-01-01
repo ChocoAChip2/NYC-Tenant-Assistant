@@ -153,6 +153,37 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(service.user_client.calls, [])
         self.assertIn("Max-Age=%d" % (3 * 24 * 3600), response.headers["Set-Cookie"])
 
+    def test_the_footer_link_is_its_own_trigger(self):
+        service = FeedbackSupabase()
+        response = _client(service, FakeAI()).post("/feedback", json={
+            "action": "sent", "rating": "somewhat", "trigger": "link"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(service.user_client.calls[0][1]["p_trigger"], "link")
+
+    def test_the_link_sits_in_the_chat_footer_of_an_open_chat(self):
+        with open(os.path.join(TEMPLATES, "chat.html"), encoding="utf-8") as handle:
+            source = handle.read()
+        footer = source[source.index('<p class="legal-note">'):]
+        footer = footer[:footer.index("</p>")]
+        self.assertRegex(footer, r'{% if active_conversation_id %}<span class="feedback-link">.*id="feedback-link"')
+        self.assertIn(".chat-area.is-fresh .feedback-link", source)
+
+    def test_closing_what_the_link_opened_sets_no_cookie(self):
+        """Closing never calls the server; only "Not now" and "Don't ask again" do."""
+        with open(os.path.join(TEMPLATES, "chat.html"), encoding="utf-8") as handle:
+            source = handle.read()
+        handler = source[source.index('closeButton.addEventListener("click"'):]
+        handler = handler[:handler.index("});")]
+        self.assertNotIn("answer(", handler)
+        self.assertNotIn("fetch(", handler)
+
+    def test_every_trigger_is_one_the_newest_migration_accepts(self):
+        folder = os.path.join(os.path.dirname(TEMPLATES), "supabase", "migrations")
+        newest = sorted(n for n in os.listdir(folder) if "feedback" in n)[-1]
+        with open(os.path.join(folder, newest), encoding="utf-8") as handle:
+            accepted = re.search(r"p_trigger not in \(([^)]*)\)", handle.read()).group(1)
+        self.assertEqual(set(re.findall(r"'(\w+)'", accepted)), feedback.TRIGGERS)
+
     def test_bad_answers_and_database_trouble(self):
         self.assertEqual(_client(FeedbackSupabase(), FakeAI()).post("/feedback", json={"action": "sent"}).status_code, 400)
         response = _client(FeedbackSupabase(fail=True), FakeAI()).post("/feedback", json={

@@ -684,7 +684,9 @@
       color: var(--muted);
     }
     .legal-note a { color: var(--muted); text-decoration: underline; }
-    .legal-note a:hover { color: var(--accent); }
+    .legal-note a:hover, .legal-note button:hover { color: var(--accent); }
+    .legal-note button { font: inherit; color: var(--muted); text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer; }
+    .chat-area.is-fresh .feedback-link, .feedback-link[hidden], .feedback-actions [hidden] { display: none; }
     .top-disclaimer {
       display: flex;
       align-items: flex-start;
@@ -1073,6 +1075,7 @@
           <div class="feedback-actions">
             <button type="button" data-feedback-dismiss="later">{{ _("Not now") }}</button>
             <button type="button" data-feedback-dismiss="never">{{ _("Don't ask again") }}</button>
+            <button type="button" data-feedback-close hidden>{{ _("Close") }}</button>
           </div>
           <p class="feedback-status" role="status" aria-live="polite"></p>
         </section>
@@ -1124,7 +1127,7 @@
           </div>
         </main>
       {% endif %}
-      <p class="legal-note">{{ short_disclaimer }} <a href="{{ url_for('main.learn_more') }}">{{ learn_more_label }}</a> · <a href="{{ url_for('main.privacy') }}">{{ privacy_label }}</a></p>
+      <p class="legal-note">{{ short_disclaimer }} <a href="{{ url_for('main.learn_more') }}">{{ learn_more_label }}</a> · <a href="{{ url_for('main.privacy') }}">{{ privacy_label }}</a>{% if active_conversation_id %}<span class="feedback-link"> · <button type="button" id="feedback-link" aria-controls="feedback-card">{{ _("Give feedback") }}</button></span>{% endif %}</p>
     </div>
   </div>
 
@@ -1972,6 +1975,32 @@
         let trigger = null;
         let rating = null;
         let idleTimer = null;
+        const link = document.getElementById("feedback-link");
+        const closeButton = card.querySelector("[data-feedback-close]");
+        const dismissButtons = card.querySelectorAll("[data-feedback-dismiss]");
+
+        function openedByTenant(yes) {
+          dismissButtons.forEach((button) => { button.hidden = yes; });
+          closeButton.hidden = !yes;
+        }
+        link.addEventListener("click", () => {
+          cancel();
+          if (card.hidden) {
+            shown = true;
+            trigger = "link";
+            openedByTenant(true);
+            card.hidden = false;
+          }
+          card.scrollIntoView({ block: "nearest" });
+          card.querySelector("[data-feedback-rating]").focus();
+        });
+        closeButton.addEventListener("click", () => {
+          card.hidden = true;
+          shown = false;
+          status.textContent = "";
+          openedByTenant(false);
+          link.focus();
+        });
 
         function cancel() {
           if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
@@ -2012,6 +2041,7 @@
             }
             finished = true;
             if (action === "sent") {
+              link.parentElement.hidden = true;
               card.querySelectorAll("button, textarea").forEach((el) => { el.disabled = true; });
               status.textContent = {{ gettext("Thank you. This helps us improve the site.")|tojson }};
               setTimeout(() => { card.hidden = true; }, 4000);

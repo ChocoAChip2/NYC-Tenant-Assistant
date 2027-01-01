@@ -19,6 +19,18 @@ Decided on the server after each reply (`feedback.offer`, returned as
 - After an answer the `feedback_asked` cookie rests the question: 30 days
   after sending, 3 days after "Not now", a year after "Don't ask again".
 
+## The "Give feedback" link (Dec 31 2026)
+
+In the chat's footer, once the chat has messages. It opens the same card any
+time, with the focus on the first answer. Opened that way the card has one
+**Close** button instead of "Not now" and "Don't ask again"; closing it calls
+nothing and sets no cookie, so the timing above is unchanged. Sending through
+it does rest the question for 30 days. The link goes away once an answer is
+sent on that page.
+
+Needs `20270101150000_feedback_link.sql` (not applied yet): until then the
+database refuses the trigger `link` and the card says it couldn't save.
+
 ## The card
 
 "Was this chat helpful?" Yes / Somewhat / No, then an optional comment
@@ -34,7 +46,7 @@ their underline but keep it on hover, and every control has a focus ring.
 
 `submit_feedback()` (`supabase/migrations/*_feedback.sql`), signed-in users
 only: rating 1-3, comment encrypted by the app (dropped if encryption is
-off), trigger (`closing` or `idle`), page language and the day. No account,
+off), trigger (`closing`, `idle` or `link`), page language and the day. No account,
 conversation or time of day. Deleted after 12 months by pg_cron. Read
 from the SQL editor; decrypt comments with the data key as for the launch
 list. POST /feedback is limited to 10 a day.

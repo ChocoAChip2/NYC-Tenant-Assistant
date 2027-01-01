@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SideKick Tidbit VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 09:06-0500\n"
+"POT-Creation-Date: 2027-01-01 09:15-0500\n"
 "PO-Revision-Date: 2026-10-11 17:36-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -537,6 +537,9 @@ msgstr ""
 msgid "Clear details?"
 msgstr ""
 
+msgid "Close"
+msgstr ""
+
 msgid "Close chats"
 msgstr ""
 
@@ -974,6 +977,9 @@ msgstr ""
 msgid "Get help"
 msgstr ""
 
+msgid "Give feedback"
+msgstr ""
+
 msgid "Give you legal advice about your case"
 msgstr ""
 
@@ -1159,16 +1165,6 @@ msgstr ""
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid ""
-"If you answer the question about how a chat went, we keep your answer and"
-" any comment (encrypted) with the day and the page language only. It "
-"isn't linked to your account or the chat, and it is deleted after 12 "
-"months."
-msgstr ""
-
-#. PRIVACY_SECTIONS
-#. REVIEW: legal or high-stakes wording; shown with its English original
-#. beneath it.
-msgid ""
 "If you leave your email to hear when the site opens, we keep it "
 "encrypted, use it only for that message, then delete it. It is never "
 "shared."
@@ -1180,6 +1176,15 @@ msgstr ""
 msgid ""
 "If you pick a language, that choice is remembered on this device, and on "
 "your account if you are signed in. It is not used for the counts."
+msgstr ""
+
+#. PRIVACY_SECTIONS
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid ""
+"If you tell us how a chat went, we keep your answer and any comment "
+"(encrypted) with the day and the page language only. It isn't linked to "
+"your account or the chat, and it is deleted after 12 months."
 msgstr ""
 
 #. COPY
@@ -3186,5 +3191,15 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Still writing. This can take up to a minute."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If you answer the question about "
+#~ "how a chat went, we keep your "
+#~ "answer and any comment (encrypted) with"
+#~ " the day and the page language "
+#~ "only. It isn't linked to your "
+#~ "account or the chat, and it is "
+#~ "deleted after 12 months."
 #~ msgstr ""
 
