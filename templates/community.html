@@ -147,6 +147,7 @@
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
     .card > p + p, .card > p + .buttons { margin-top: 10px; }
     .meta { color: var(--muted); font-size: 15px; }
+    .together { white-space: nowrap; }
     .written { white-space: pre-wrap; overflow-wrap: anywhere; }
     .title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; }
     .posts, .replies { list-style: none; margin: 0; padding: 0; }
@@ -230,7 +231,7 @@
         <ul class="posts">
           {% for p in posts %}
             <li><a href="{{ url_for('main.community_thread', post_id=p.id) }}"><strong>{{ p.question }}</strong>
-              <span class="meta">{{ tenant(p.borough) }} · {{ topics[p.topic] }} · {{ format_date(day(p.day), "medium") }} · {% if p.replies == 1 %}{{ _("1 reply") }}{% else %}{{ _("%(count)s replies", count=p.replies) }}{% endif %}</span></a></li>
+              <span class="meta">{{ tenant(p.borough) }} · {{ topics[p.topic] }} · {{ format_date(day(p.day), "medium") }} · <span class="together">{% if p.replies == 1 %}{{ _("1 reply") }}{% else %}{{ _("%(count)s replies", count=p.replies) }}{% endif %}</span></span></a></li>
           {% endfor %}
         </ul>
       {% elif not total %}

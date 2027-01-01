@@ -1,0 +1,27 @@
+2027-01-01  The Community page, off by default
+
+Requirement (Sarwar's design, approved by Mohammed, Dec 31): a page where
+tenants ask each other questions. Anyone reads; accounts aged 18+ post and
+reply. No AI-written answers, no photos, no votes, no names.
+
+What
+- community.py, community_routes.py, templates/community.html. Behind
+  COMMUNITY_ENABLED: while off there is no link and every address is a 404.
+- Ask form, then a check screen that marks possible names, phone numbers,
+  emails and addresses, then Post. Replies go through it too.
+- Each question shows official help and 311 for its topic from the site's own
+  lists, and "Ask the assistant privately".
+- Delete on your own posts, Report on everyone else's. Reports are recorded
+  only.
+- Three questions under the chat's start screen once there are ten.
+- 20270101160000_community.sql: three tables nobody can read directly and six
+  functions. NOT APPLIED. Apply before turning the setting on.
+- Privacy page and the account-deletion text mention Community while it is on.
+
+Evidence
+- tests/test_community.py.
+- supabase/checks/20270101_community_checks.sql on a throwaway local Postgres:
+  another account's id can't be read, signed in or out; someone else's question
+  or reply can't be deleted; deleting an account removes its posts.
+- The whole flow clicked through in headless Chrome on that database, partly
+  by keyboard, and 320 to 1280 px checked for overflow.

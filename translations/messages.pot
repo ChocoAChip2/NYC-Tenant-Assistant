@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 09:16-0500\n"
+"POT-Creation-Date: 2027-01-01 09:37-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,6 +41,10 @@ msgstr ""
 
 #, python-format
 msgid "%(count)s is certified as fixed by the landlord."
+msgstr ""
+
+#, python-format
+msgid "%(count)s replies"
 msgstr ""
 
 #, python-format
@@ -139,6 +143,9 @@ msgstr ""
 msgid "1 character left"
 msgstr ""
 
+msgid "1 reply"
+msgstr ""
+
 msgid "1 second"
 msgstr ""
 
@@ -199,6 +206,10 @@ msgid ""
 " without it you can't log in. We'll email a code to confirm this change."
 msgstr ""
 
+#, python-format
+msgid "A reply can be at most %(limit)s characters."
+msgstr ""
+
 #. RULES
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -242,6 +253,9 @@ msgstr ""
 msgid "Added by the publisher for reference. Not part of the law."
 msgstr ""
 
+msgid "Address"
+msgstr ""
+
 msgid "Address matched with"
 msgstr ""
 
@@ -251,6 +265,9 @@ msgid ""
 msgstr ""
 
 msgid "All buildings on"
+msgstr ""
+
+msgid "All questions"
 msgstr ""
 
 msgid "Already confirmed?"
@@ -279,12 +296,33 @@ msgstr ""
 msgid "Answer length"
 msgstr ""
 
+msgid "Anyone can read this once it's posted."
+msgstr ""
+
+msgid ""
+"Anyone can read this. Leave out names, phone numbers, emails and "
+"addresses."
+msgstr ""
+
+msgid ""
+"Anyone can read. To post, reply or report, log in. You need to be 18 or "
+"older to post."
+msgstr ""
+
 msgid ""
 "Anything about court, eviction, deadlines or money owed: talk to a tenant"
 " attorney or legal aid before you act."
 msgstr ""
 
 msgid "Anything we could do better? (optional)"
+msgstr ""
+
+#. COMMUNITY_PRIVACY
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid ""
+"Anything you post in Community is public. It shows your borough, and "
+"never your name, email or account."
 msgstr ""
 
 #. SUMMARY_LABELS
@@ -322,12 +360,24 @@ msgid ""
 "do."
 msgstr ""
 
+msgid "Ask a question"
+msgstr ""
+
 msgid ""
 "Ask about repairs, heat, rent and eviction in plain language, and get a "
 "summary with next steps."
 msgstr ""
 
+msgid "Ask other tenants about repairs, heat, rent and more."
+msgstr ""
+
 msgid "Ask the assistant"
+msgstr ""
+
+msgid "Ask the assistant privately"
+msgstr ""
+
+msgid "Ask the first question"
 msgstr ""
 
 msgid "Ask what you can do about a problem at home, or report it to 311."
@@ -453,6 +503,9 @@ msgid ""
 "Downloading does not file the form or sign it for you."
 msgstr ""
 
+msgid "Check before you post"
+msgstr ""
+
 msgid "Check each one's chapter to find yours."
 msgstr ""
 
@@ -486,6 +539,9 @@ msgstr ""
 msgid "Checking…"
 msgstr ""
 
+msgid "Choose"
+msgstr ""
+
 msgid "Choose a borough"
 msgstr ""
 
@@ -493,6 +549,9 @@ msgid "Choose a borough."
 msgstr ""
 
 msgid "Choose a new password"
+msgstr ""
+
+msgid "Choose a topic."
 msgstr ""
 
 #, python-format
@@ -551,6 +610,12 @@ msgid "Code"
 msgstr ""
 
 msgid "Coming soon"
+msgstr ""
+
+#. COMMUNITY_PRIVACY
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid "Community"
 msgstr ""
 
 msgid ""
@@ -659,6 +724,9 @@ msgstr ""
 msgid "Could not update account. Check your details and try again shortly."
 msgstr ""
 
+msgid "Create a free account"
+msgstr ""
+
 msgid "Create a free account to ask"
 msgstr ""
 
@@ -709,7 +777,13 @@ msgstr ""
 msgid "Delete account"
 msgstr ""
 
+msgid "Delete for good"
+msgstr ""
+
 msgid "Delete my account"
+msgstr ""
+
+msgid "Deleted."
 msgstr ""
 
 #, python-format
@@ -717,6 +791,12 @@ msgid ""
 "Deletes your account and all conversations. You have "
 "%(deletion_grace_period_days)s days to cancel; after that it can't be "
 "undone."
+msgstr ""
+
+#. COMMUNITY_PRIVACY
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid "Deleting your account deletes your posts."
 msgstr ""
 
 msgid ""
@@ -730,11 +810,18 @@ msgstr ""
 msgid "Delivered by hand"
 msgstr ""
 
+msgid "Deposit"
+msgstr ""
+
 #. CHOICE_LABELS
 msgid "Detailed"
 msgstr ""
 
 msgid "Details"
+msgstr ""
+
+#, python-format
+msgid "Details can be at most %(limit)s characters."
 msgstr ""
 
 msgid "Details cleared."
@@ -775,6 +862,9 @@ msgstr ""
 
 #. CHOICE_LABELS
 msgid "Draft a landlord message"
+msgstr ""
+
+msgid "Edit"
 msgstr ""
 
 msgid "Edit details"
@@ -831,6 +921,9 @@ msgid "Enter your code"
 msgstr ""
 
 msgid "Error"
+msgstr ""
+
+msgid "Eviction"
 msgstr ""
 
 msgid "Eviction or court papers"
@@ -948,6 +1041,9 @@ msgstr ""
 msgid "From public City and State records."
 msgstr ""
 
+msgid "From the community"
+msgstr ""
+
 msgid "Full list"
 msgstr ""
 
@@ -1032,6 +1128,9 @@ msgstr ""
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid "Hall inside apartment"
+msgstr ""
+
+msgid "Heat"
 msgstr ""
 
 msgid "Heat or hot water — HHW-1"
@@ -1131,10 +1230,24 @@ msgstr ""
 msgid "I got an eviction notice or court papers. What should I do?"
 msgstr ""
 
+msgid ""
+"I have a problem with heat or hot water. What are the rules, and what can"
+" I do?"
+msgstr ""
+
+msgid "I have a question about my apartment. Where should I start?"
+msgstr ""
+
 msgid "I have a question about my rent or lease. What are my rights?"
 msgstr ""
 
+msgid "I have a question about my rent. What should I check first?"
+msgstr ""
+
 msgid "I have a question about my security deposit. What are my rights?"
+msgstr ""
+
+msgid "I have a question about my security deposit. What are the rules?"
 msgstr ""
 
 msgid "I need help with repairs or no heat. What are my rights and next steps?"
@@ -1149,6 +1262,11 @@ msgstr ""
 msgid ""
 "I understand my conversations will be permanently deleted after "
 "%(deletion_grace_period_days)s days."
+msgstr ""
+
+msgid ""
+"I'm worried about eviction. What are my rights, and where can I get free "
+"help?"
 msgstr ""
 
 msgid ""
@@ -1171,6 +1289,12 @@ msgstr ""
 msgid ""
 "If you pick a language, that choice is remembered on this device, and on "
 "your account if you are signed in. It is not used for the counts."
+msgstr ""
+
+#. COMMUNITY_PRIVACY
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid "If you report a post, we keep the report and the account it came from."
 msgstr ""
 
 #. PRIVACY_SECTIONS
@@ -1204,6 +1328,9 @@ msgid "Include the house number. Borough or ZIP helps. Rather not?"
 msgstr ""
 
 msgid "Inspected"
+msgstr ""
+
+msgid "Is this about your home?"
 msgstr ""
 
 #. SUMMARY_LABELS
@@ -1302,7 +1429,13 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
+msgid "Log in first"
+msgstr ""
+
 msgid "Log in instead, or use a different email below."
+msgstr ""
+
+msgid "Log in to reply. You need to be 18 or older."
 msgstr ""
 
 msgid "Log out"
@@ -1408,6 +1541,9 @@ msgstr ""
 msgid "My building"
 msgstr ""
 
+msgid "My landlord isn't fixing something in my apartment. What can I do?"
+msgstr ""
+
 #. TRANSLATABLE
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -1430,6 +1566,9 @@ msgstr ""
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid "NYCHA"
+msgstr ""
+
+msgid "Name"
 msgstr ""
 
 msgid "Near"
@@ -1459,7 +1598,13 @@ msgid ""
 "certifies the repair."
 msgstr ""
 
+msgid "Newer"
+msgstr ""
+
 msgid "Next steps"
+msgstr ""
+
+msgid "Next: check it"
 msgstr ""
 
 #. TRANSLATABLE
@@ -1516,6 +1661,9 @@ msgstr ""
 msgid "No longer in the official code"
 msgstr ""
 
+msgid "No more questions."
+msgstr ""
+
 #. PRIVACY_SECTIONS
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
@@ -1523,6 +1671,17 @@ msgid "No name, email address or account."
 msgstr ""
 
 msgid "No open violations on record."
+msgstr ""
+
+msgid ""
+"No personal details spotted. This check can miss some, so read it once "
+"yourself."
+msgstr ""
+
+msgid "No questions yet"
+msgstr ""
+
+msgid "No replies yet."
 msgstr ""
 
 #. PRIVACY_SECTIONS
@@ -1640,6 +1799,9 @@ msgstr ""
 msgid "Official blank RA-81"
 msgstr ""
 
+msgid "Official help"
+msgstr ""
+
 msgid "Official sources"
 msgstr ""
 
@@ -1649,6 +1811,9 @@ msgstr ""
 msgid ""
 "Official text. How it applies depends on your facts; this is not legal "
 "advice."
+msgstr ""
+
+msgid "Older"
 msgstr ""
 
 msgid "On."
@@ -1670,6 +1835,9 @@ msgid "Open chats"
 msgstr ""
 
 msgid "Open in total"
+msgstr ""
+
+msgid "Open the chat"
 msgstr ""
 
 msgid "Open the site"
@@ -1725,6 +1893,9 @@ msgstr ""
 msgid "Owner street address"
 msgstr ""
 
+msgid "Pages"
+msgstr ""
+
 msgid "Password"
 msgstr ""
 
@@ -1735,6 +1906,9 @@ msgid "Passwords do not match."
 msgstr ""
 
 msgid "Phone"
+msgstr ""
+
+msgid "Phone number"
 msgstr ""
 
 msgid "Pick a topic to start, or ask in your own words."
@@ -1775,6 +1949,9 @@ msgid ""
 "below."
 msgstr ""
 
+msgid "Please try again in a few minutes."
+msgstr ""
+
 msgid "Point you to the right agency for your problem"
 msgstr ""
 
@@ -1782,6 +1959,20 @@ msgid "Police precinct"
 msgstr ""
 
 msgid "Police precincts"
+msgstr ""
+
+msgid "Post"
+msgstr ""
+
+msgid "Posting isn't available right now"
+msgstr ""
+
+#. COMMUNITY_NOTE
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid ""
+"Posts are from other tenants. They are not legal advice and nobody has "
+"checked them."
 msgstr ""
 
 msgid "Prepare a draft RA-81 complaint form"
@@ -1813,6 +2004,12 @@ msgstr ""
 msgid "Questions about rent-stabilized apartments, rent history and overcharges."
 msgstr ""
 
+msgid "Questions and answers from NYC tenants. Anyone can read them."
+msgstr ""
+
+msgid "Questions can't be loaded right now. Please try again in a few minutes."
+msgstr ""
+
 msgid "RA-81 drafts"
 msgstr ""
 
@@ -1825,6 +2022,10 @@ msgid ""
 msgstr ""
 
 msgid "Read it on the official site"
+msgstr ""
+
+#, python-format
+msgid "Read the law: § %(citation)s"
 msgstr ""
 
 msgid "Read the official text of City and State tenant law."
@@ -1843,6 +2044,9 @@ msgid "Remind me next time"
 msgstr ""
 
 msgid "Rename"
+msgstr ""
+
+msgid "Rent"
 msgstr ""
 
 #. TRANSLATABLE
@@ -1871,6 +2075,9 @@ msgstr ""
 msgid "Rent stabilized"
 msgstr ""
 
+msgid "Repairs"
+msgstr ""
+
 msgid "Repairs and heat"
 msgstr ""
 
@@ -1886,8 +2093,18 @@ msgstr ""
 msgid "Replies"
 msgstr ""
 
+msgid "Reply"
+msgstr ""
+
 #. LABELS
 msgid "Reply language"
+msgstr ""
+
+#, python-format
+msgid "Reply to: %(question)s"
+msgstr ""
+
+msgid "Report"
 msgstr ""
 
 msgid "Report a new problem to 311"
@@ -1897,6 +2114,12 @@ msgid "Report a problem"
 msgstr ""
 
 msgid "Report a problem to 311"
+msgstr ""
+
+msgid "Report this question"
+msgstr ""
+
+msgid "Report this reply"
 msgstr ""
 
 msgid "Represent you or file anything for you"
@@ -2022,6 +2245,9 @@ msgstr ""
 msgid "See all buildings on"
 msgstr ""
 
+msgid "See all questions"
+msgstr ""
+
 msgid ""
 "See every open NYC housing violation HPD has on record for your building."
 " Free, no account needed."
@@ -2084,6 +2310,10 @@ msgstr ""
 
 #, python-format
 msgid "Showing the %(max_per_class)s most recent of %(value)s."
+msgstr ""
+
+#, python-format
+msgid "Shown as a tenant in %(place)s"
 msgstr ""
 
 #, python-format
@@ -2239,6 +2469,14 @@ msgstr ""
 msgid "Tenant"
 msgstr ""
 
+#, python-format
+msgid "Tenant %(number)s in %(place)s"
+msgstr ""
+
+#, python-format
+msgid "Tenant in %(place)s"
+msgstr ""
+
 msgid "Thank you. This helps us improve the site."
 msgstr ""
 
@@ -2285,6 +2523,9 @@ msgstr ""
 msgid ""
 "That password has appeared in public data breaches, so attackers already "
 "have it on their lists. Please choose a different one."
+msgstr ""
+
+msgid "That post is no longer here."
 msgstr ""
 
 msgid "That sign-in timed out. Please log in again."
@@ -2370,7 +2611,13 @@ msgstr ""
 msgid "There's nothing to summarize yet. Ask a question first."
 msgstr ""
 
+msgid "They're marked below. Edit them out unless you want them public."
+msgstr ""
+
 msgid "This area crosses more than one district."
+msgstr ""
+
+msgid "This can't be undone."
 msgstr ""
 
 msgid ""
@@ -2379,6 +2626,9 @@ msgid ""
 msgstr ""
 
 msgid "This conversation was deleted."
+msgstr ""
+
+msgid "This deletes the replies too, and can't be undone."
 msgstr ""
 
 msgid "This draft could not be found."
@@ -2396,6 +2646,9 @@ msgid ""
 msgstr ""
 
 msgid "This is usually brief. Please try again in a minute."
+msgstr ""
+
+msgid "This may include personal details."
 msgstr ""
 
 msgid ""
@@ -2459,6 +2712,9 @@ msgid "Too many requests in a short time. Wait a minute, then try again."
 msgstr ""
 
 msgid "Too many wrong codes. Please start again."
+msgstr ""
+
+msgid "Topic"
 msgstr ""
 
 msgid "Try a number like 27-2005 or 235-b."
@@ -2603,6 +2859,12 @@ msgid ""
 " get stuck."
 msgstr ""
 
+#. COMMUNITY_PRIVACY
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid "We keep which account wrote a post, so that only you can delete it."
+msgstr ""
+
 #. TRANSLATABLE
 msgid "We now ask everyone for this. Your account was made before we asked."
 msgstr ""
@@ -2730,6 +2992,12 @@ msgstr ""
 msgid "Working on your reply…"
 msgstr ""
 
+msgid "Write your question."
+msgstr ""
+
+msgid "Write your reply."
+msgstr ""
+
 msgid "Writing your reply…"
 msgstr ""
 
@@ -2751,11 +3019,22 @@ msgstr ""
 msgid "You are responsible for what you submit to an agency or a court."
 msgstr ""
 
+#. COMMUNITY_PRIVACY
+#. REVIEW: legal or high-stakes wording; shown with its English original
+#. beneath it.
+msgid ""
+"You can delete your own posts at any time. Deleting a question also "
+"deletes its replies."
+msgstr ""
+
 msgid "You can manage your saved chats and account details in Settings."
 msgstr ""
 
 #, python-format
 msgid "You can send a new code in %(wait)s."
+msgstr ""
+
+msgid "You can still read every question, and ask the assistant privately."
 msgstr ""
 
 #. PRIVACY_NOTE_DETAIL
@@ -2776,6 +3055,9 @@ msgstr ""
 msgid "You must be at least %(min_age)s years old."
 msgstr ""
 
+msgid "You need to be 18 or older to post"
+msgstr ""
+
 msgid "You sent another message while this reply was being written."
 msgstr ""
 
@@ -2786,6 +3068,9 @@ msgstr ""
 msgid "You're going a little fast"
 msgstr ""
 
+msgid "You've reached today's limit. Try again tomorrow."
+msgstr ""
+
 #, python-format
 msgid "Your %(label)s can be at most %(limit)s characters."
 msgstr ""
@@ -2794,6 +3079,9 @@ msgstr ""
 msgid ""
 "Your %(label)s can only contain letters, spaces, hyphens, apostrophes and"
 " periods."
+msgstr ""
+
+msgid "Your Community posts are deleted too."
 msgstr ""
 
 #, python-format
@@ -2830,6 +3118,9 @@ msgid ""
 msgstr ""
 
 msgid "Your building:"
+msgstr ""
+
+msgid "Your chat isn't posted here."
 msgstr ""
 
 #. PRIVACY_SECTIONS
@@ -2917,6 +3208,28 @@ msgstr ""
 msgid "Your password no longer meets our rules. Choose a new one to continue."
 msgstr ""
 
+msgid "Your post"
+msgstr ""
+
+msgid "Your question"
+msgstr ""
+
+#, python-format
+msgid "Your question can be at most %(limit)s characters."
+msgstr ""
+
+msgid "Your question is posted."
+msgstr ""
+
+msgid "Your reply"
+msgstr ""
+
+msgid "Your reply is posted."
+msgstr ""
+
+msgid "Your report is saved."
+msgstr ""
+
 msgid "Your representatives"
 msgstr ""
 
@@ -2949,6 +3262,12 @@ msgid "all of %(boards)s"
 msgstr ""
 
 msgid "as of"
+msgstr ""
+
+msgid "asked this"
+msgstr ""
+
+msgid "detail"
 msgstr ""
 
 #. RULES
@@ -3022,6 +3341,9 @@ msgstr ""
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid "symbol"
+msgstr ""
+
+msgid "the Bronx"
 msgstr ""
 
 msgid "the State Senate's site"

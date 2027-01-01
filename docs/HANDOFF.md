@@ -11,16 +11,11 @@ Sarwar answered the design choices; Mohammed approved building them. One commit 
 
 **Checked:** 1,312 tests OK (1 skipped); headless Chrome at 390 and 1280 px, light and dark. **Not checked:** real assistant replies, Render's handling of streamed steps, a real sign-up, a real phone, a screen reader.
 
-**Part 2, only after part 1 is finished: the Community page** (branch `claude/community-2026-12-31` from this branch, own worktree, draft PR). Behind a setting that is off by default: no menu link and a 404 while off. Migration written, not applied.
+**Part 2, the Community page** (branch `claude/community-2026-12-31` from this branch, draft PR #87, built, not merged). Off unless `COMMUNITY_ENABLED=1`. Design and rules: `docs/frontend/community.md`; evidence: `log/2027-01-01-community.txt`.
 
-- Called "Community", never "Community Board"; third in the menu. Once 10 real posts exist, show 2-3 under the chat's start screen.
-- No AI-written answers. Each post shows official links and 311 info chosen by topic from existing site sources, plus "Ask the assistant privately".
-- One-page ask form: question, details, topic (repairs, heat, rent, deposit, eviction, other), borough. Then a check screen that flags possible names, phones, emails and addresses before Post. Say anyone can read it. No photos.
-- Shown as "Tenant in the Bronx"; others in a thread as "Tenant 2 in the Bronx". Never show or return a name, email or account id.
-- Empty page: "No questions yet", one line, "Ask the first question". No starter questions.
-- Anyone can read; signed-in accounts aged 18+ can post and reply, checked on the server. Flat replies, no votes. Authors can delete their own. Report on every post and reply.
-- Safety: RLS, no service-role key, public reads that can't expose the author's id, rate limits, CSRF, escaped text, noindex, and account deletion removes the person's posts. Test these, including reading another account's id and deleting someone else's post.
-- Left open, to list in the PR: who checks reports, and whether a reported post hides until checked. Record reports for now.
+- **Before turning it on:** merge #86 then #87, apply `20270101160000_community.sql` (rename it to the live version), run `supabase/checks/20270101_community_checks.sql`, decide who checks reports.
+- **Open (owner):** who checks reports; whether a reported post hides until checked. Reports are only recorded.
+- **Known limit:** the 18+ check is in the app, because the date of birth is encrypted and the database can't read it. Someone who calls the database functions directly with their own sign-in would skip that check and the check screen; ownership, daily limits and anonymity still hold there.
 
 ## Diagnostic pass, 2026-10-11 (owner: fixes allowed; code only)
 

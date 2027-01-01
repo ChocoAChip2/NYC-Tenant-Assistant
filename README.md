@@ -14,6 +14,7 @@ Render and Supabase work together in this project when these are set correctly:
 - `ALERT_WEBHOOK_URL` (optional; see [Error alerting](#error-alerting))
 - `NYC_OPEN_DATA_APP_TOKEN` (optional; a free Socrata app token gives the building lookup its own rate limit instead of the shared public pool)
 - `SIGN_IN_CODES_ENABLED` (optional; set to `1` to offer emailed sign-in codes in Settings, only once Supabase sends from your own mail server and the "Magic link or OTP" template contains `{{ .Token }}`)
+- `COMMUNITY_ENABLED` (optional; set to `1` to show the Community page, only after `supabase/migrations/*_community.sql` is applied; see `docs/frontend/community.md`)
 - `PASSWORD_BREACH_CHECK` (optional; set to `off` to disable the breached-password check on a deployment with no outbound network access)
 
 Render start command:

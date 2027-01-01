@@ -385,10 +385,12 @@
     .urgent-help strong { color: var(--accent); text-decoration: underline; white-space: nowrap; }
     .urgent-help a:hover strong { color: var(--accent-hover); }
     .chat-area:not(.is-fresh) > .urgent-help { display: none; }
+    @media (min-width: 701px) and (max-width: 899px) { .ref-links .label { display: none; } }
+    @media (min-width: 701px) and (max-width: 767px) { header .site-menu a { padding: 0 6px; } header .ref-links .ref-link { padding-left: 8px; padding-right: 8px; } }
     .from-community { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); text-align: left; }
     .from-community h2 { margin: 0 0 4px; font-size: 16px; }
     .from-community ul { list-style: none; margin: 0; padding: 0; }
-    .from-community a { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+    .from-community a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; color: var(--accent); font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
     .suggestion-chip:hover, .suggestion-chip:focus-visible {
       background: var(--accent-tint);
       border-color: var(--accent);
