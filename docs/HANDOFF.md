@@ -3,16 +3,13 @@
 Updated: 2026-10-12 (America/New_York). Status is taken from git, `log/`, the live site and the dashboards, as recorded under Verification.
 Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up to #69 are merged and `6fc29f7` (PR #67) was the deployed commit on Render when the 2026-10-11 diagnostic pass ran; its fixes are in `log/2026-10-11-diagnostic-pass.txt`.
 
-## Design choices, Dec 31 2026 (branch `claude/design-choices-2026-12-31`, IN PROGRESS, not merged)
+## Design choices, Dec 31 2026 (branch `claude/design-choices-2026-12-31`, PR #86, built, not merged)
 
 Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
 **Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`); item 7, feedback link (`log/2027-01-01-feedback-link.txt`; `20270101150000_feedback_link.sql` is not applied and goes in before the code); item 8, no name at sign-up (`log/2027-01-01-no-name-at-sign-up.txt`, no migration needed).
 
-**Not started (owner's wording, shortened):**
-
-
-Then: full suite, 390 px and desktop, light and dark, and list what couldn't be tested.
+**Checked:** 1,312 tests OK (1 skipped); headless Chrome at 390 and 1280 px, light and dark. **Not checked:** real assistant replies, Render's handling of streamed steps, a real sign-up, a real phone, a screen reader.
 
 **Part 2, only after part 1 is finished: the Community page** (branch `claude/community-2026-12-31` from this branch, own worktree, draft PR). Behind a setting that is off by default: no menu link and a 404 while off. Migration written, not applied.
 
