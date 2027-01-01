@@ -3,24 +3,19 @@
 Updated: 2026-10-12 (America/New_York). Status is taken from git, `log/`, the live site and the dashboards, as recorded under Verification.
 Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up to #69 are merged and `6fc29f7` (PR #67) was the deployed commit on Render when the 2026-10-11 diagnostic pass ran; its fixes are in `log/2026-10-11-diagnostic-pass.txt`.
 
-## Design choices, Dec 31 2026 (branch `claude/design-choices-2026-12-31`, PR #86, built, not merged)
+## Design choices, Dec 31 2026 (branch `claude/design-choices-2026-12-31`, PR #86, merged and live Jan 1 2027, `dbac5ff`)
 
-Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
+Sarwar answered the design choices; Mohammed approved building them. One commit per item. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
 **Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`); item 7, feedback link (`log/2027-01-01-feedback-link.txt`; `20270101145724_feedback_link.sql` is applied); item 8, no name at sign-up (`log/2027-01-01-no-name-at-sign-up.txt`, no migration needed).
 
 **Checked:** 1,312 tests OK (1 skipped); headless Chrome at 390 and 1280 px, light and dark. **Not checked:** real assistant replies, Render's handling of streamed steps, a real sign-up, a real phone, a screen reader.
 
-**Part 2, only after part 1 is finished: the Community page** (branch `claude/community-2026-12-31` from this branch, own worktree, draft PR). Behind a setting that is off by default: no menu link and a 404 while off. Migration written, not applied.
+**Part 2, the Community page** (branch `claude/community-2026-12-31`, draft PR #87, built, not merged). Off unless `COMMUNITY_ENABLED=1`. Design and rules: `docs/frontend/community.md`; evidence: `log/2027-01-01-community.txt`.
 
-- Called "Community", never "Community Board"; third in the menu. Once 10 real posts exist, show 2-3 under the chat's start screen.
-- No AI-written answers. Each post shows official links and 311 info chosen by topic from existing site sources, plus "Ask the assistant privately".
-- One-page ask form: question, details, topic (repairs, heat, rent, deposit, eviction, other), borough. Then a check screen that flags possible names, phones, emails and addresses before Post. Say anyone can read it. No photos.
-- Shown as "Tenant in the Bronx"; others in a thread as "Tenant 2 in the Bronx". Never show or return a name, email or account id.
-- Empty page: "No questions yet", one line, "Ask the first question". No starter questions.
-- Anyone can read; signed-in accounts aged 18+ can post and reply, checked on the server. Flat replies, no votes. Authors can delete their own. Report on every post and reply.
-- Safety: RLS, no service-role key, public reads that can't expose the author's id, rate limits, CSRF, escaped text, noindex, and account deletion removes the person's posts. Test these, including reading another account's id and deleting someone else's post.
-- Left open, to list in the PR: who checks reports, and whether a reported post hides until checked. Record reports for now.
+- **Before turning it on:** merge #87, apply `20270101160000_community.sql` (rename it to the live version), run `supabase/checks/20270101_community_checks.sql`, decide who checks reports.
+- **Open (owner):** who checks reports; whether a reported post hides until checked. Reports are only recorded.
+- **Known limit:** the 18+ check is in the app, because the date of birth is encrypted and the database can't read it. Someone who calls the database functions directly with their own sign-in would skip that check and the check screen; ownership, daily limits and anonymity still hold there.
 
 ## Diagnostic pass, 2026-10-11 (owner: fixes allowed; code only)
 

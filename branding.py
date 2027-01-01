@@ -121,6 +121,19 @@ PRIVACY_SECTIONS = [
         "points": [],
     },
 ]
+# Shown on /privacy only while the Community page is on (community.py).
+COMMUNITY_PRIVACY = {
+    "title": "Community",
+    "intro": "Anything you post in Community is public. It shows your borough, and never your name, email or account.",
+    "points": [
+        "You can delete your own posts at any time. Deleting a question also deletes its replies.",
+        "Deleting your account deletes your posts.",
+        "We keep which account wrote a post, so that only you can delete it.",
+        "If you report a post, we keep the report and the account it came from.",
+    ],
+}
+# On every Community question, next to what other tenants wrote.
+COMMUNITY_NOTE = "Posts are from other tenants. They are not legal advice and nobody has checked them."
 PRIVACY_ACCOUNT_TITLE = "Your account and chats"
 PRIVACY_ACCOUNT_TEXT = (
     "This page is about usage counts. Your account details and saved chats are separate: you can "
@@ -291,4 +304,5 @@ def register(app) -> None:
             "learn_more_label": i18n.gettext(LEARN_MORE_LABEL),
             "privacy_label": i18n.gettext(PRIVACY_LABEL),
             "law_page_note": legal(LAW_PAGE_NOTE),
+            "community_note": legal(COMMUNITY_NOTE),
         }

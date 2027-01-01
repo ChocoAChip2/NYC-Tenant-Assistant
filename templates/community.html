@@ -1,0 +1,435 @@
+<!doctype html>
+{# The Community page: one template, "view" picks the screen (list, thread, ask, check, blocked, down). Everything a tenant wrote is printed escaped, never as markup or links. No HTML/CSS/JS comments: they would be served. See docs/frontend/community.md. #}
+{% from "_language.html" import translation_notice with context %}
+{% from "_header.html" import site_header with context %}
+{% macro place(borough) %}{{ _("the Bronx") if borough == "Bronx" else borough }}{% endmacro %}
+{% macro tenant(borough, number=1) %}{% if number > 1 %}{{ _("Tenant %(number)s in %(place)s", number=number, place=place(borough)) }}{% else %}{{ _("Tenant in %(place)s", place=place(borough)) }}{% endif %}{% endmacro %}
+{% macro borough_field(chosen) %}
+        <div>
+          <label for="borough">{{ _("Borough") }}</label>
+          <select id="borough" name="borough" required>
+            <option value="">{{ _("Choose") }}</option>
+            {% for name in boroughs %}<option value="{{ name }}"{% if name == chosen %} selected{% endif %}>{{ name }}</option>{% endfor %}
+          </select>
+        </div>
+{% endmacro %}
+{% macro item_actions(mine, reply_id=none) %}
+      <div class="item-actions">
+        {% if mine %}
+          <details>
+            <summary>{{ _("Delete") }}</summary>
+            <form method="POST" action="{{ url_for('main.community_delete', post_id=post.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              {% if reply_id %}<input type="hidden" name="reply" value="{{ reply_id }}">{% endif %}
+              <p>{{ _("This can't be undone.") if reply_id else _("This deletes the replies too, and can't be undone.") }}</p>
+              <button type="submit" class="danger">{{ _("Delete for good") }}</button>
+            </form>
+          </details>
+        {% else %}
+          <form method="POST" action="{{ url_for('main.community_report', post_id=post.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if reply_id %}<input type="hidden" name="reply" value="{{ reply_id }}">{% endif %}
+            <button type="submit" class="quiet" aria-label="{{ _("Report this reply") if reply_id else _("Report this question") }}">{{ _("Report") }}</button>
+          </form>
+        {% endif %}
+      </div>
+{% endmacro %}
+{% macro marked(pieces) %}{% for text, kind in pieces %}{% if kind %}<mark>{{ text }} <span class="kind">{{ kinds[kind] }}</span></mark>{% else %}{{ text }}{% endif %}{% endfor %}{% endmacro %}
+{% macro sign_in_links() %}
+        <p class="buttons">
+          <a class="button" href="{{ url_for('main.login') }}">{{ _("Log in") }}</a>
+          <a class="button secondary" href="{{ url_for('main.signup') }}">{{ _("Create a free account") }}</a>
+        </p>
+{% endmacro %}
+<html lang="{{ html_lang() }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12324d" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ product_name }} | {% if view == "thread" %}{{ post.question }}{% elif view == "ask" %}{{ _("Ask a question") }}{% elif view == "check" %}{{ _("Check before you post") }}{% else %}{{ _("Community") }}{% endif %}</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --border: #d7dde5;
+      --field: #7a8896;
+      --soft: #f1f4f8;
+      --text: #1c2733;
+      --muted: #5b6b7c;
+      --accent: #1c5d8c;
+      --accent-hover: #164a70;
+      --accent-tint: #dce8f2;
+      --chip-text: #1c5d8c;
+      --on-accent: #ffffff;
+      --warning: #8a5a1f;
+      --warning-tint: #f7ecd9;
+      --error: #a3312a;
+      --error-tint: #fbe9e7;
+      --success: #18733a;
+      --success-tint: #e6f4ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #000000;
+        --surface: #0a0a0a;
+        --border: #2a2f35;
+        --field: #7b8794;
+        --soft: #16191d;
+        --text: #e8edf2;
+        --muted: #9aa7b4;
+        --accent: #5b9bd5;
+        --accent-hover: #7db2e0;
+        --accent-tint: #0e1f2e;
+        --chip-text: #74aee0;
+        --on-accent: #000000;
+        --warning: #e8c27a;
+        --warning-tint: #231c0e;
+        --error: #e28a83;
+        --error-tint: #2a1614;
+        --success: #7fcf9b;
+        --success-tint: #0f1f16;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --border: #2a2f35;
+      --field: #7b8794;
+      --soft: #16191d;
+      --text: #e8edf2;
+      --muted: #9aa7b4;
+      --accent: #5b9bd5;
+      --accent-hover: #7db2e0;
+      --accent-tint: #0e1f2e;
+      --chip-text: #74aee0;
+      --on-accent: #000000;
+      --warning: #e8c27a;
+      --warning-tint: #231c0e;
+      --error: #e28a83;
+      --error-tint: #2a1614;
+      --success: #7fcf9b;
+      --success-tint: #0f1f16;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+    h2 { font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
+    p { margin: 0; }
+    a { color: var(--accent); }
+    .lede { color: var(--muted); margin-top: 6px; }
+    .back { margin-bottom: 6px; }
+    .back a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+    .back a:hover { text-decoration: underline; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card > p + p, .card > p + .buttons { margin-top: 10px; }
+    .meta { color: var(--muted); font-size: 15px; }
+    .together { white-space: nowrap; }
+    .written { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .posts, .replies { list-style: none; margin: 0; padding: 0; }
+    .posts li { border-top: 1px solid var(--border); }
+    .posts li:last-child { border-bottom: 1px solid var(--border); }
+    .posts a { display: block; padding: 14px 4px; color: inherit; text-decoration: none; }
+    .posts a strong { display: block; color: var(--accent); overflow-wrap: anywhere; }
+    .posts a:hover strong { text-decoration: underline; }
+    .replies { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .replies li { border-top: 1px solid var(--border); padding-top: 14px; }
+    .replies .who { font-weight: 600; }
+    .replies .who .meta { font-weight: 400; }
+    .item-actions { margin-top: 6px; }
+    .item-actions summary, .quiet {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: transparent;
+      color: var(--muted); font: inherit; font-size: 15px; font-weight: 400; text-decoration: underline; cursor: pointer; list-style: none;
+    }
+    .item-actions summary::-webkit-details-marker { display: none; }
+    .item-actions summary:hover, button.quiet:hover { color: var(--accent); background: transparent; }
+    .item-actions details p { margin: 4px 0 10px; }
+    .help-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .help-links a { font-weight: 600; }
+    .help-links span { display: block; color: var(--muted); }
+    form.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .pair { display: grid; gap: 16px; }
+    @media (min-width: 560px) { .pair { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-weight: 600; margin-bottom: 5px; }
+    label .optional { font-weight: 400; color: var(--muted); }
+    input[type="text"], select, textarea {
+      width: 100%; min-height: 44px; padding: 11px 12px; font: inherit; font-size: 16px;
+      border: 1px solid var(--field); border-radius: 8px; background: var(--surface); color: var(--text);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    input[type="text"]:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .buttons form { margin: 0; }
+    button, .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px;
+      border: 1px solid transparent; border-radius: 8px; background: var(--accent); color: var(--on-accent);
+      font: inherit; font-size: 16px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+    }
+    button:hover, .button:hover { background: var(--accent-hover); }
+    .secondary { background: transparent; color: var(--accent); border-color: var(--field); }
+    .secondary:hover { background: var(--accent-tint); }
+    .danger { background: transparent; color: var(--error); border-color: var(--error); }
+    .danger:hover { background: var(--error-tint); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .alert { border: 1px solid; border-radius: 10px; padding: 14px 16px; }
+    .alert.error { background: var(--error-tint); color: var(--error); }
+    .alert.warning { background: var(--warning-tint); color: var(--warning); }
+    .alert.success { background: var(--success-tint); color: var(--success); }
+    .empty { text-align: center; padding: 48px 20px; display: grid; gap: 12px; justify-items: center; }
+    .empty h2 { margin: 0; }
+    mark { background: var(--warning-tint); color: var(--warning); border-radius: 4px; padding: 1px 4px; font-weight: 600; }
+    mark .kind { font-size: 13px; font-weight: 400; white-space: nowrap; }
+    mark .kind::before { content: "("; }
+    mark .kind::after { content: ")"; }
+    footer { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; text-align: center; }
+    footer a { color: var(--muted); }
+    @media (max-width: 480px) { h1 { font-size: 26px; } }
+  </style>
+</head>
+<body>
+  {{ translation_notice() }}
+  {{ site_header("community") }}
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<p class="alert {{ "success" if category == "success" else "error" }}" role="status">{{ message }}</p>{% endfor %}
+    {% endwith %}
+
+    {% if view == "list" %}
+      <div class="title-row">
+        <div>
+          <h1>{{ _("Community") }}</h1>
+          <p class="lede">{{ _("Questions and answers from NYC tenants. Anyone can read them.") }}</p>
+        </div>
+        {% if total %}<a class="button" href="{{ url_for('main.community_ask') }}">{{ _("Ask a question") }}</a>{% endif %}
+      </div>
+      {% if posts %}
+        <ul class="posts">
+          {% for p in posts %}
+            <li><a href="{{ url_for('main.community_thread', post_id=p.id) }}"><strong>{{ p.question }}</strong>
+              <span class="meta">{{ tenant(p.borough) }} · {{ topics[p.topic] }} · {{ format_date(day(p.day), "medium") }} · <span class="together">{% if p.replies == 1 %}{{ _("1 reply") }}{% else %}{{ _("%(count)s replies", count=p.replies) }}{% endif %}</span></span></a></li>
+          {% endfor %}
+        </ul>
+      {% elif not total %}
+        <section class="card empty">
+          <h2>{{ _("No questions yet") }}</h2>
+          <p>{{ _("Ask other tenants about repairs, heat, rent and more.") }}</p>
+          <a class="button" href="{{ url_for('main.community_ask') }}">{{ _("Ask the first question") }}</a>
+        </section>
+      {% else %}
+        <p>{{ _("No more questions.") }}</p>
+      {% endif %}
+      {% if page > 1 or more %}
+        <nav class="buttons" aria-label="{{ _("Pages") }}">
+          {% if page > 1 %}<a class="button secondary" href="{{ url_for('main.community', page=page - 1) }}">{{ _("Newer") }}</a>{% endif %}
+          {% if more %}<a class="button secondary" href="{{ url_for('main.community', page=page + 1) }}">{{ _("Older") }}</a>{% endif %}
+        </nav>
+      {% endif %}
+
+    {% elif view == "thread" %}
+      <article>
+        <p class="back"><a href="{{ url_for('main.community') }}">← {{ _("All questions") }}</a></p>
+        <h1>{{ post.question }}</h1>
+        <p class="lede">{{ tenant(post.borough) }} · {{ topics[post.topic] }} · {{ format_date(day(post.day), "medium") }}</p>
+        {% if post.details %}<p class="written" style="margin-top: 14px">{{ post.details }}</p>{% endif %}
+        {{ item_actions(post.mine) }}
+      </article>
+
+      <section class="card" aria-labelledby="official-heading">
+        <h2 id="official-heading">{{ _("Official help") }}</h2>
+        <ul class="help-links">
+          {% for link in help.links %}
+            <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>{% if link.detail %}<span>{{ link.detail }}</span>{% endif %}{% if link.contact %}<span>{{ link.contact }}</span>{% endif %}</li>
+          {% endfor %}
+          {% if help.law %}<li><a href="{{ url_for('main.law_section', citation=help.law) }}">{{ _("Read the law: § %(citation)s", citation=help.law) }}</a></li>{% endif %}
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="private-heading">
+        <h2 id="private-heading">{{ _("Is this about your home?") }}</h2>
+        <p>{{ _("Your chat isn't posted here.") }}</p>
+        <div class="buttons">
+          {% if logged_in %}
+            <form method="POST" action="{{ url_for('main.create_conversation') }}" data-new-chat-form>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="title" value="{{ topics[post.topic] }}">
+              <button type="submit" data-prompt="{{ prompt }}" data-title="{{ topics[post.topic] }}">{{ _("Ask the assistant privately") }}</button>
+            </form>
+          {% else %}
+            <a class="button" href="{{ url_for('main.login') }}" data-prompt="{{ prompt }}" data-title="{{ topics[post.topic] }}">{{ _("Ask the assistant privately") }}</a>
+          {% endif %}
+        </div>
+      </section>
+
+      <section id="replies" aria-labelledby="replies-heading">
+        <h2 id="replies-heading">{{ _("Replies") }}{% if post.replies %} ({{ post.replies|length }}){% endif %}</h2>
+        <p class="meta">{{ community_note }}</p>
+        {% if post.replies %}
+          <ul class="replies" style="margin-top: 14px">
+            {% for r in post.replies %}
+              <li>
+                <p class="who">{{ tenant(r.borough, r.tenant) }}{% if r.tenant == 1 %} <span class="meta">({{ _("asked this") }})</span>{% endif %} <span class="meta">· {{ format_date(day(r.day), "medium") }}</span></p>
+                <p class="written">{{ r.body }}</p>
+                {{ item_actions(r.mine, r.id) }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p style="margin-top: 10px">{{ _("No replies yet.") }}</p>
+        {% endif %}
+      </section>
+
+      <section class="card" id="reply" aria-labelledby="reply-heading">
+        <h2 id="reply-heading">{{ _("Reply") }}</h2>
+        {% if logged_in %}
+          <form class="fields" method="POST" action="{{ url_for('main.community_reply', post_id=post.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if problem %}<p class="alert error" role="alert">{{ problem }}</p>{% endif %}
+            <div>
+              <label for="body">{{ _("Your reply") }}</label>
+              <textarea id="body" name="body" maxlength="{{ limits.REPLY_MAX }}" aria-describedby="public-note" required>{{ values.body }}</textarea>
+            </div>
+            {% if not post.mine %}{{ borough_field(values.borough) }}{% endif %}
+            <p class="meta" id="public-note">{{ _("Anyone can read this. Leave out names, phone numbers, emails and addresses.") }}</p>
+            <div class="buttons"><button type="submit" name="action" value="check">{{ _("Next: check it") }}</button></div>
+          </form>
+        {% else %}
+          <p>{{ _("Log in to reply. You need to be 18 or older.") }}</p>
+          {{ sign_in_links() }}
+        {% endif %}
+      </section>
+
+    {% elif view == "ask" %}
+      <div>
+        <p class="back"><a href="{{ url_for('main.community') }}">← {{ _("All questions") }}</a></p>
+        <h1>{{ _("Ask a question") }}</h1>
+        <p class="lede">{{ _("Anyone can read this. Leave out names, phone numbers, emails and addresses.") }}</p>
+      </div>
+      {% if problem %}<p class="alert error" role="alert">{{ problem }}</p>{% endif %}
+      <form class="fields" method="POST" action="{{ url_for('main.community_ask') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div>
+          <label for="question">{{ _("Your question") }}</label>
+          <input type="text" id="question" name="question" value="{{ values.question }}" minlength="{{ limits.QUESTION_MIN }}" maxlength="{{ limits.QUESTION_MAX }}" autocomplete="off" required>
+        </div>
+        <div>
+          <label for="details">{{ _("Details") }} <span class="optional">{{ _("(optional)") }}</span></label>
+          <textarea id="details" name="details" maxlength="{{ limits.DETAILS_MAX }}">{{ values.details }}</textarea>
+        </div>
+        <div class="pair">
+          <div>
+            <label for="topic">{{ _("Topic") }}</label>
+            <select id="topic" name="topic" required>
+              <option value="">{{ _("Choose") }}</option>
+              {% for key, name in topics.items() %}<option value="{{ key }}"{% if key == values.topic %} selected{% endif %}>{{ name }}</option>{% endfor %}
+            </select>
+          </div>
+          {{ borough_field(values.borough) }}
+        </div>
+        <div class="buttons"><button type="submit" name="action" value="check">{{ _("Next: check it") }}</button></div>
+      </form>
+
+    {% elif view == "check" %}
+      {% set found = namespace(any=false) %}
+      {% for part in pieces.values() %}{% for text, kind in part %}{% if kind %}{% set found.any = true %}{% endif %}{% endfor %}{% endfor %}
+      <div>
+        <h1>{{ _("Check before you post") }}</h1>
+        <p class="lede">{{ _("Anyone can read this once it's posted.") }}</p>
+      </div>
+      {% if found.any %}
+        <p class="alert warning" role="status"><strong>{{ _("This may include personal details.") }}</strong> {{ _("They're marked below. Edit them out unless you want them public.") }}</p>
+      {% else %}
+        <p class="alert success" role="status">{{ _("No personal details spotted. This check can miss some, so read it once yourself.") }}</p>
+      {% endif %}
+      <section class="card" aria-label="{{ _("Your post") }}">
+        {% if reply_to %}
+          <p class="meta">{{ _("Reply to: %(question)s", question=reply_to.question) }}</p>
+          <p class="written">{{ marked(pieces.body) }}</p>
+          <p class="meta">{{ _("Shown as a tenant in %(place)s", place=place(values.borough)) }}</p>
+        {% else %}
+          <h2 class="written">{{ marked(pieces.question) }}</h2>
+          {% if values.details %}<p class="written">{{ marked(pieces.details) }}</p>{% endif %}
+          <p class="meta">{{ tenant(values.borough) }} · {{ topics[values.topic] }}</p>
+        {% endif %}
+      </section>
+      <form method="POST" action="{{ url_for('main.community_reply', post_id=reply_to.id) if reply_to else url_for('main.community_ask') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% for name, value in values.items() %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+        <div class="buttons">
+          <button type="submit" name="action" value="edit" class="{{ "" if found.any else "secondary" }}">{{ _("Edit") }}</button>
+          <button type="submit" name="action" value="post" class="{{ "secondary" if found.any else "" }}">{{ _("Post") }}</button>
+        </div>
+      </form>
+
+    {% elif view == "blocked" %}
+      <h1>{{ _("Community") }}</h1>
+      <section class="card">
+        {% if reason == "login" %}
+          <h2>{{ _("Log in first") }}</h2>
+          <p>{{ _("Anyone can read. To post, reply or report, log in. You need to be 18 or older to post.") }}</p>
+          {{ sign_in_links() }}
+        {% elif reason == "age" %}
+          <h2>{{ _("You need to be 18 or older to post") }}</h2>
+          <p>{{ _("You can still read every question, and ask the assistant privately.") }}</p>
+          <p class="buttons"><a class="button" href="{{ url_for('main.chat') }}">{{ _("Open the chat") }}</a></p>
+        {% else %}
+          <h2>{{ _("Posting isn't available right now") }}</h2>
+          <p>{{ _("Please try again in a few minutes.") }}</p>
+        {% endif %}
+        <p><a href="{{ url_for('main.community') }}">{{ _("All questions") }}</a></p>
+      </section>
+
+    {% else %}
+      <h1>{{ _("Community") }}</h1>
+      <p class="alert error" role="alert">{{ _("Questions can't be loaded right now. Please try again in a few minutes.") }}</p>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>{{ short_disclaimer }} <a href="{{ url_for('main.learn_more') }}">{{ learn_more_label }}</a> · <a href="{{ url_for('main.privacy') }}">{{ privacy_label }}</a></p>
+  </footer>
+  {% if view == "thread" %}
+  <script>
+    (function () {
+      document.querySelectorAll("[data-prompt]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          try {
+            sessionStorage.setItem("pendingChatPrompt", el.dataset.prompt);
+            sessionStorage.setItem("pendingChatTitle", el.dataset.title || "");
+          } catch (error) {}
+        });
+      });
+      document.querySelectorAll("[data-new-chat-form]").forEach(function (f) {
+        f.addEventListener("submit", function () {
+          try { sessionStorage.setItem("pendingChatArmedAt", String(Date.now())); } catch (error) {}
+        });
+      });
+    })();
+  </script>
+  {% endif %}
+</body>
+</html>
