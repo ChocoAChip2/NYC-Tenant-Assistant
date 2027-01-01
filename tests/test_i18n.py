@@ -192,7 +192,8 @@ class ChoosingTheLanguageTests(_Case):
                 self.assertNotIn('lang="en"', source, name)
             if "<html" in source:
                 self.assertIn('<html lang="{{ html_lang() }}">', source, name)
-                self.assertIn("{{ language_form() }}", source, name)
+                # Most pages get the language menu from the shared bar (_header.html).
+                self.assertRegex(source, r"\{\{ (language_form\(\)|site_header\()", name)
                 self.assertRegex(source, r"<body>\s*\{\{ translation_notice\(\) \}\}", name)
 
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 17:09-0500\n"
+"POT-Creation-Date: 2026-12-31 21:27-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -81,12 +81,6 @@ msgstr ""
 
 #, python-format
 msgid "&#128193; Archived (%(value)s)"
-msgstr ""
-
-msgid "&larr; Back to chat"
-msgstr ""
-
-msgid "&larr; Look up your street"
 msgstr ""
 
 msgid "&lsaquo; Your data"
@@ -1403,6 +1397,9 @@ msgstr ""
 msgid "Move-in date"
 msgstr ""
 
+msgid "My area"
+msgstr ""
+
 msgid "My building"
 msgstr ""
 
@@ -1664,9 +1661,6 @@ msgid "Open Class B"
 msgstr ""
 
 msgid "Open Class C"
-msgstr ""
-
-msgid "Open chat"
 msgstr ""
 
 msgid "Open chats"

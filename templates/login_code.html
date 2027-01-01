@@ -1,6 +1,7 @@
 <!doctype html>
 {# Frontend rationale lives in docs/frontend/ -- this file intentionally carries no HTML/CSS/JS comments. See docs/frontend/auth-and-settings-pages.md (Sign-in codes). #}
-{% from "_language.html" import language_form, translation_notice with context %}
+{% from "_language.html" import translation_notice with context %}
+{% from "_header.html" import site_header with context %}
 <html lang="{{ html_lang() }}">
 <head>
 
@@ -85,11 +86,9 @@
       background: var(--bg);
       color: var(--text);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      flex-direction: column;
     }
-    .page { width: 100%; max-width: 400px; }
+    .page { width: 100%; max-width: 448px; margin: auto; padding: 24px; }
     .card {
       width: 100%;
       background: var(--surface);
@@ -98,27 +97,6 @@
       padding: 32px;
       box-shadow: 0 1px 2px rgba(44, 42, 38, 0.04);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--accent);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--on-accent);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .brand-name { font-size: 15px; font-weight: 600; color: var(--text); }
     h1 { font-size: 20px; margin: 0 0 6px; }
     .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 24px; line-height: 1.5; }
 
@@ -240,12 +218,9 @@
 </head>
 <body>
   {{ translation_notice() }}
+  {{ site_header() }}
   <div class="page">
   <div class="card">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">{{ logo_monogram }}</div>
-      <span class="brand-name">{{ product_name }}</span>
-    </div>
 
     <h1>{{ _("Check your email") }}</h1>
     <p class="subtitle">{{ _("We sent a 6-digit code to") }} <strong>{{ email }}</strong>{{ _(". Enter it to finish logging in.") }}</p>
@@ -275,7 +250,6 @@
 
     <p class="footer-link"><a href="{{ url_for('main.login') }}">{{ _("Back to log in") }}</a></p>
   </div>
-  {{ language_form() }}
   <p class="legal-note">{{ short_disclaimer }} <a href="{{ url_for('main.learn_more') }}">{{ learn_more_label }}</a> · <a href="{{ url_for('main.privacy') }}">{{ privacy_label }}</a></p>
   </div>
 

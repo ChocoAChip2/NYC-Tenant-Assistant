@@ -3,7 +3,8 @@
 {% from "_info.html" import info as info_tip, info_assets %}
 {% set form = form or {} %}
 {% from "_password_rules.html" import password_checklist, password_checklist_assets with context %}
-{% from "_language.html" import language_form, translation_notice with context %}
+{% from "_language.html" import translation_notice with context %}
+{% from "_header.html" import site_header with context %}
 <html lang="{{ html_lang() }}">
 <head>
 
@@ -88,11 +89,9 @@
       background: var(--bg);
       color: var(--text);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      flex-direction: column;
     }
-    .page { width: 100%; max-width: 400px; }
+    .page { width: 100%; max-width: 448px; margin: auto; padding: 24px; }
     .card {
       width: 100%;
       background: var(--surface);
@@ -101,27 +100,6 @@
       padding: 32px;
       box-shadow: 0 1px 2px rgba(44, 42, 38, 0.04);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--accent);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--on-accent);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .brand-name { font-size: 15px; font-weight: 600; color: var(--text); }
     h1 { font-size: 20px; margin: 0 0 6px; }
     .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 24px; line-height: 1.5; }
 
@@ -251,12 +229,9 @@
 </head>
 <body>
   {{ translation_notice() }}
+  {{ site_header() }}
   <div class="page">
   <div class="card">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">{{ logo_monogram }}</div>
-      <span class="brand-name">{{ product_name }}</span>
-    </div>
 
     <h1>{{ _("Create your account") }}</h1>
     <p class="subtitle">{{ _("You'll confirm your email before your first login.") }}</p>
@@ -318,7 +293,6 @@
     <p class="footer-link">{{ _("Already confirmed?") }} <a href="{{ url_for('main.login') }}">{{ _("Go to login") }}</a></p>
     <p class="footer-link">{{ _("See what we count and what we never keep:") }} <a href="{{ url_for('main.privacy') }}">{{ privacy_label }}</a></p>
   </div>
-  {{ language_form() }}
   <p class="legal-note">{{ short_disclaimer }} <a href="{{ url_for('main.learn_more') }}">{{ learn_more_label }}</a> · <a href="{{ url_for('main.privacy') }}">{{ privacy_label }}</a></p>
   </div>
 

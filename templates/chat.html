@@ -4,6 +4,7 @@
 {% from "_your_data.html" import your_data_button, your_data_popover with context %}
 {% from "_greeting.html" import greeting with context %}
 {% from "_language.html" import language_form, translation_notice with context %}
+{% from "_header.html" import site_menu, site_menu_styles with context %}
 <html lang="{{ html_lang() }}">
 <head>
   <meta charset="UTF-8">
@@ -97,9 +98,9 @@
     }
     header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
+      gap: 20px;
+      padding: 8px 20px;
       border-bottom: 1px solid var(--border);
       background: var(--surface);
     }
@@ -108,9 +109,8 @@
     header h1 a { color: inherit; text-decoration: none; }
     header h1 a:hover { color: var(--accent); }
     .meta { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
-    header a { color: var(--muted); font-size: 13px; text-decoration: none; }
-    header a:hover { color: var(--accent); }
     .header-actions {
+      margin-left: auto;
       display: flex;
       align-items: center;
       gap: 18px;
@@ -144,9 +144,6 @@
       white-space: nowrap;
     }
     .ref-link:hover { background: var(--accent); color: var(--on-accent); }
-    @media (max-width: 700px) {
-      .ref-links span.label { display: none; }
-    }
 
     #chats-toggle, #header-new-chat, .drawer-heading, .chats-backdrop { display: none; }
 
@@ -791,9 +788,9 @@
     }
 
     @media (max-width: 700px) {
-      header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; padding: 10px 14px; }
-      .header-actions { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
-      .ref-links { padding-right: 0; border-right: 0; gap: 6px; }
+      header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px 8px; padding: 6px 12px; }
+      header .site-menu { grid-column: 1 / -1; grid-row: 2; }
+      .header-actions { display: none; }
       #chats-toggle, #header-new-chat { display: flex; }
       #header-new-chat { grid-column: 3; grid-row: 1; }
       #chats-toggle, #header-new-chat button, #chats-close {
@@ -879,8 +876,8 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M15 4l5 5M10 14l1-5 7-7 5 5-7 7z"/></svg>
       </button>
     </form>
+    {{ site_menu("chat") }}
     <div class="header-actions">
-
       <div class="ref-links">
         <span class="label">{{ _("Official sources") }}</span>
         <a class="ref-link" href="https://www.nyc.gov/site/hpd/index.page" target="_blank" rel="noopener noreferrer">{{ _("NYC HPD") }}</a>
@@ -889,6 +886,7 @@
     </div>
     {{ language_form() }}
   </header>
+  {{ site_menu_styles() }}
   <div id="chats-backdrop" class="chats-backdrop" aria-hidden="true"></div>
 
   <p class="top-disclaimer" role="note">

@@ -3,14 +3,33 @@
 Updated: 2026-10-12 (America/New_York). Status is taken from git, `log/`, the live site and the dashboards, as recorded under Verification.
 Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up to #69 are merged and `6fc29f7` (PR #67) was the deployed commit on Render when the 2026-10-11 diagnostic pass ran; its fixes are in `log/2026-10-11-diagnostic-pass.txt`.
 
-## Dec 30 2026 meeting changes (branch `claude/meeting-2026-12-30`, not merged)
+## Design choices, Dec 31 2026 (branch `claude/design-choices-2026-12-31`, IN PROGRESS, not merged)
 
-This section is current; the rest of this file dates from 2026-10-12, before PRs #70 to #84.
+Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
-- One commit each, from `main` at `88c6b82`: slow replies reach the backup model; area search by ZIP code, neighborhood or borough; feedback card polish; chat screen and new-user start; reply tone. Details: `log/2026-12-30-*.txt`. No migration, dependency or setting changes.
-- Decided: replies are not streamed yet (what it would need is at the end of `docs/frontend/chat-page.md`). The community board waits for a layout; newsletter and social posting are separate.
-- Still to check, with a Gemini key: real replies in the new tone, and "Gemini model ... skipped after" lines in Render's logs once deployed.
-- PR #77 (`fix/current-flow-debugging`) is open separately and is not included.
+**Done:** item 1, the menu (`log/2026-12-31-menu.txt`).
+
+**Not started (owner's wording, shortened):**
+
+2. Look "Bolder": top bar `#12324d`, white text, active link navy on white; white page in light mode, black in dark; headings about 30px; input outlines at least 3:1 (`#7a8896` light); body and inputs 16px, small print 13px or more; 44px send button; one button style. The bar's colors are all in `_header.html` and the chat's `header` rule. Notes: some hovers use `--bg` on `--surface`, which disappears once both are white; `tests/test_prominent_disclaimers.py` pins the per-reply note at 11px.
+3. Street results: open-violation totals, buildings, Get help (ask the assistant, 311), then representatives, board and area facts folded. No ranking of buildings for a ZIP or neighborhood. Sum the totals in `area_service.lookup` before the list is cut to 200.
+4. Chat start: no greeting by name. Four topics (repairs or no heat, eviction or court papers, rent or lease, deposit), message box, and "Locked out, or have a court date? See free help now". Settings says the name is "Used to greet you", which stops being true.
+5. Answers: short answer, what you can do, official source, talk to a person (`branding.HELP_RESOURCES`). Simple questions still get a line or two. Change prompt rule 2 only; keep every legal, source and referral rule (`tests/test_prompt_tone.py` holds a hash of the rest) and the tone block.
+6. Waiting: a Stop button; name a step like "Checking official sources" only while it really runs. Plan: `/chat/message` sends step events then the checked reply as the last one (never a partial reply), finishes and saves if the tenant leaves, and does not save a reply under a newer message.
+7. Feedback card: keep its timing; add a "Give feedback" link in the chat footer. It needs a migration (the database accepts only `closing` and `idle` as triggers): write it, don't apply it.
+
+Then: full suite, 390 px and desktop, light and dark, and list what couldn't be tested.
+
+**Part 2, only after part 1 is finished: the Community page** (branch `claude/community-2026-12-31` from this branch, own worktree, draft PR). Behind a setting that is off by default: no menu link and a 404 while off. Migration written, not applied.
+
+- Called "Community", never "Community Board"; third in the menu. Once 10 real posts exist, show 2-3 under the chat's start screen.
+- No AI-written answers. Each post shows official links and 311 info chosen by topic from existing site sources, plus "Ask the assistant privately".
+- One-page ask form: question, details, topic (repairs, heat, rent, deposit, eviction, other), borough. Then a check screen that flags possible names, phones, emails and addresses before Post. Say anyone can read it. No photos.
+- Shown as "Tenant in the Bronx"; others in a thread as "Tenant 2 in the Bronx". Never show or return a name, email or account id.
+- Empty page: "No questions yet", one line, "Ask the first question". No starter questions.
+- Anyone can read; signed-in accounts aged 18+ can post and reply, checked on the server. Flat replies, no votes. Authors can delete their own. Report on every post and reply.
+- Safety: RLS, no service-role key, public reads that can't expose the author's id, rate limits, CSRF, escaped text, noindex, and account deletion removes the person's posts. Test these, including reading another account's id and deleting someone else's post.
+- Left open, to list in the PR: who checks reports, and whether a reported post hides until checked. Record reports for now.
 
 ## Diagnostic pass, 2026-10-11 (owner: fixes allowed; code only)
 

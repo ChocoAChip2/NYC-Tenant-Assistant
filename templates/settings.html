@@ -2,7 +2,8 @@
 {# Frontend rationale lives in docs/frontend/ -- this file intentionally carries no HTML/CSS/JS comments, because they would be served to anyone who opens View Source. Jinja comments like this one are stripped before the response is written. Read docs/frontend/css-gotchas.md before deleting a CSS rule here you don't recognise. #}
 {% from "_info.html" import info as info_tip, info_assets %}
 {% from "_password_rules.html" import password_checklist, password_checklist_assets with context %}
-{% from "_language.html" import language_form, translation_notice with context %}
+{% from "_language.html" import translation_notice with context %}
+{% from "_header.html" import site_header with context %}
 <html lang="{{ html_lang() }}">
 <head>
   <meta charset="UTF-8">
@@ -90,37 +91,6 @@
       background: var(--bg);
       color: var(--text);
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    header h1 { margin: 0; font-size: 16px; font-weight: 600; }
-    header .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    header .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    header a { color: var(--muted); font-size: 13px; text-decoration: none; }
-    header a:hover { color: var(--accent); }
     main {
       max-width: 640px;
       margin: 0 auto;
@@ -322,14 +292,7 @@
 </head>
 <body>
   {{ translation_notice() }}
-  <header>
-    <a class="brand" href="{{ url_for('main.chat') }}">
-      <span class="brand-mark" aria-hidden="true">{{ logo_monogram }}</span>
-      <h1>{{ _("Settings") }}</h1>
-    </a>
-    <a href="{{ url_for('main.chat') }}">{{ _("&larr; Back to chat") }}</a>
-    {{ language_form() }}
-  </header>
+  {{ site_header() }}
 
   <p class="top-disclaimer" role="note">
     <span class="warn-icon" aria-hidden="true">!</span>
@@ -337,6 +300,7 @@
   </p>
 
   <main>
+    <h1>{{ _("Settings") }}</h1>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}

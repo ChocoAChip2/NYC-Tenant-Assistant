@@ -1,7 +1,8 @@
 <!doctype html>
 {# Street + borough lookup (the default search). No HTML/CSS/JS comments: they would be served. See docs/frontend/area-lookup.md. #}
 {% from "_info.html" import info as info_tip, info_assets %}
-{% from "_language.html" import language_form, translation_notice with context %}
+{% from "_language.html" import translation_notice with context %}
+{% from "_header.html" import site_header with context %}
 <html lang="{{ html_lang() }}">
 <head>
   <meta charset="UTF-8">
@@ -90,47 +91,6 @@
       color: var(--text);
       line-height: 1.55;
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .brand-name { font-size: 15px; font-weight: 600; }
-    nav { display: flex; gap: 16px; align-items: center; font-size: 13px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--accent); }
-    nav a.primary {
-      color: var(--on-accent);
-      background: var(--accent);
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-weight: 600;
-    }
-    nav a.primary:hover { background: var(--accent-hover); color: var(--on-accent); }
     main {
       max-width: 760px;
       margin: 0 auto;
@@ -306,7 +266,6 @@
     @media (max-width: 480px) {
       h1 { font-size: 22px; }
       .match-label { font-size: 19px; }
-      nav .hide-narrow { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
@@ -357,23 +316,7 @@
 </head>
 <body>
   {{ translation_notice() }}
-  <header>
-    <a class="brand" href="{{ home_url }}">
-      <span class="brand-mark" aria-hidden="true">{{ logo_monogram }}</span>
-      <span class="brand-name">{{ product_name }}</span>
-    </a>
-    <nav aria-label="{{ _("Site") }}">
-      {{ language_form() }}
-      <a href="{{ url_for('main.resources') }}">{{ _("Resources") }}</a>
-      <a class="hide-narrow" href="{{ url_for('main.learn_more') }}">{{ learn_more_label }}</a>
-      {% if logged_in %}
-        <a class="primary" href="{{ url_for('main.chat') }}">{{ _("Open chat") }}</a>
-      {% else %}
-        <a class="hide-narrow" href="{{ url_for('main.login') }}">{{ _("Log in") }}</a>
-        <a class="primary" href="{{ url_for('main.signup') }}">{{ _("Sign up free") }}</a>
-      {% endif %}
-    </nav>
-  </header>
+  {{ site_header("area") }}
 
   <main>
     {% if not report %}

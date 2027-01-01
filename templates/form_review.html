@@ -1,6 +1,7 @@
 <!doctype html>
 {# See docs/frontend/case-workspace.md. All implementation commentary stays server-side. #}
-{% from "_language.html" import language_form, translation_notice with context %}
+{% from "_language.html" import translation_notice with context %}
+{% from "_header.html" import site_header with context %}
 <html lang="{{ html_lang() }}">
 <head>
   <meta charset="UTF-8">
@@ -98,7 +99,9 @@
   </style>
 </head>
 <body>
-  {{ translation_notice() }}<main>
+  {{ translation_notice() }}
+  {{ site_header("chat") }}
+  <main>
   <a href="{{ url_for('main.chat', conversation_id=conversation_id) }}">{{ _("← Back to your chat") }}</a>
   <h1>{{ _("Review your RA-81") }}</h1>
   {% if unavailable %}
@@ -139,7 +142,6 @@
       <p>{{ _("After downloading, review the PDF again, sign and date it, and follow the instructions on the form.") }} <a href="https://hcr.ny.gov/form-ra-81" target="_blank" rel="noopener noreferrer">{{ _("Official blank RA-81") }}</a></p>
     </form>
   {% endif %}
-  {{ language_form() }}
   <p>{{ short_disclaimer }} <a href="{{ url_for('main.privacy') }}">{{ privacy_label }}</a></p>
 </main></body>
 </html>
