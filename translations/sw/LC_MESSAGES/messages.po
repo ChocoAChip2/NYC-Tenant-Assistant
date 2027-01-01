@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SideKick Tidbit VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 09:15-0500\n"
+"POT-Creation-Date: 2027-01-01 09:16-0500\n"
 "PO-Revision-Date: 2026-10-11 17:36-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sw\n"
@@ -814,9 +814,6 @@ msgstr ""
 msgid "Enter a street, neighborhood, ZIP code or borough."
 msgstr ""
 
-msgid "Enter all three to save."
-msgstr ""
-
 msgid "Enter an email address, like name@example.com."
 msgstr ""
 
@@ -874,7 +871,7 @@ msgstr ""
 msgid "Find your representative"
 msgstr ""
 
-msgid "First name"
+msgid "First name (optional)"
 msgstr ""
 
 msgid "Floor"
@@ -1250,11 +1247,7 @@ msgstr ""
 msgid "Kept here so older links still work."
 msgstr ""
 
-msgid "Kept with your account."
-msgstr ""
-
-#. TRANSLATABLE
-msgid "Kept with your account. Your date of birth confirms you're 13 or older."
+msgid "Kept with your account. Your name is optional."
 msgstr ""
 
 #. TRANSLATABLE
@@ -1272,7 +1265,7 @@ msgstr ""
 msgid "Last amended"
 msgstr ""
 
-msgid "Last name"
+msgid "Last name (optional)"
 msgstr ""
 
 msgid "Law library"
@@ -1583,7 +1576,7 @@ msgstr ""
 msgid "Not now?"
 msgstr ""
 
-msgid "Not on your account yet."
+msgid "Not on your account yet. Your name is optional."
 msgstr ""
 
 msgid "Not ready to sign up?"
@@ -1753,10 +1746,6 @@ msgid "Please check your date of birth."
 msgstr ""
 
 msgid "Please check your situation details."
-msgstr ""
-
-#, python-format
-msgid "Please enter your %(label)s."
 msgstr ""
 
 msgid "Please enter your date of birth."
@@ -1968,7 +1957,7 @@ msgstr ""
 msgid "Save and continue"
 msgstr ""
 
-msgid "Save name"
+msgid "Save details"
 msgstr ""
 
 msgid "Save summary (PDF)"
@@ -2524,6 +2513,10 @@ msgstr ""
 msgid "Used for your account."
 msgstr ""
 
+#. TRANSLATABLE
+msgid "Used to confirm you're 13 or older."
+msgstr ""
+
 #, python-format
 msgid "Violation #%(number)s"
 msgstr ""
@@ -2613,7 +2606,7 @@ msgid ""
 msgstr ""
 
 #. TRANSLATABLE
-msgid "We now ask everyone for these. Your account was made before we asked."
+msgid "We now ask everyone for this. Your account was made before we asked."
 msgstr ""
 
 msgid "We sent a 6-digit code to"
@@ -2869,7 +2862,23 @@ msgstr ""
 msgid "Your data for this chat: what %(product_name)s knows about your situation"
 msgstr ""
 
+#. TRANSLATABLE
+msgid "Your date of birth"
+msgstr ""
+
 msgid "Your date of birth can't be in the future."
+msgstr ""
+
+msgid "Your details"
+msgstr ""
+
+msgid "Your details can't be saved right now."
+msgstr ""
+
+msgid "Your details can't be saved right now. Please try again later."
+msgstr ""
+
+msgid "Your details couldn't be saved. Please try again."
 msgstr ""
 
 #. PRIVACY_NOTE_TITLE
@@ -2899,22 +2908,6 @@ msgstr ""
 #. REVIEW: legal or high-stakes wording; shown with its English original
 #. beneath it.
 msgid "Your language"
-msgstr ""
-
-msgid "Your name"
-msgstr ""
-
-#. TRANSLATABLE
-msgid "Your name and date of birth"
-msgstr ""
-
-msgid "Your name can't be saved right now."
-msgstr ""
-
-msgid "Your name can't be saved right now. Please try again later."
-msgstr ""
-
-msgid "Your name couldn't be saved. Please try again."
 msgstr ""
 
 msgid "Your password has been reset. Please log in."
@@ -3201,5 +3194,47 @@ msgstr ""
 #~ "only. It isn't linked to your "
 #~ "account or the chat, and it is "
 #~ "deleted after 12 months."
+#~ msgstr ""
+
+#~ msgid "Enter all three to save."
+#~ msgstr ""
+
+#~ msgid "First name"
+#~ msgstr ""
+
+#~ msgid "Kept with your account."
+#~ msgstr ""
+
+#~ msgid "Kept with your account. Your date of birth confirms you're 13 or older."
+#~ msgstr ""
+
+#~ msgid "Last name"
+#~ msgstr ""
+
+#~ msgid "Not on your account yet."
+#~ msgstr ""
+
+#~ msgid "Please enter your %(label)s."
+#~ msgstr ""
+
+#~ msgid "Save name"
+#~ msgstr ""
+
+#~ msgid "We now ask everyone for these. Your account was made before we asked."
+#~ msgstr ""
+
+#~ msgid "Your name"
+#~ msgstr ""
+
+#~ msgid "Your name and date of birth"
+#~ msgstr ""
+
+#~ msgid "Your name can't be saved right now."
+#~ msgstr ""
+
+#~ msgid "Your name can't be saved right now. Please try again later."
+#~ msgstr ""
+
+#~ msgid "Your name couldn't be saved. Please try again."
 #~ msgstr ""
 

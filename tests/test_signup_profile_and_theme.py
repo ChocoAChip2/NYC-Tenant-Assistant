@@ -1,7 +1,7 @@
 """Tests for the sign-up profile (name + date of birth) and the browser-matched theme.
 
-Sign-up now asks for first name, last name and date of birth, checks the
-tenant is at least 13, and stores the three fields ENCRYPTED in the new
+Sign-up asks for a date of birth (and no name since Jan 2027), checks the
+tenant is at least 13, and stores it ENCRYPTED in the new
 account's metadata (never in the clear -- if encryption isn't configured,
 nothing is stored). The chat no longer greets by name (Jan 2027).
 
@@ -73,9 +73,12 @@ class NameValidationTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(profile_service.ProfileError):
                 self._ok(name)
 
-    def test_empty_and_too_long_are_refused_with_the_field_named(self):
-        with self.assertRaisesRegex(profile_service.ProfileError, "first name"):
-            self._ok("   ")
+    def test_a_name_is_optional(self):
+        for first, last in (("", ""), ("   ", None), ("Ana", ""), ("", "Rivera")):
+            profile = self._ok(first, last)
+            self.assertEqual((profile.first_name, profile.last_name), ((first or "").strip(), last or ""))
+
+    def test_too_long_is_refused_with_the_field_named(self):
         with self.assertRaisesRegex(profile_service.ProfileError, "last name"):
             self._ok("Ana", "x" * 51)
         self.assertEqual(len(self._ok("x" * 50).first_name), 50)
@@ -193,8 +196,9 @@ class SignupRouteTests(_Keys):
         self.assertEqual(response.status_code, 302)
         metadata = service.sign_up_calls[0]["metadata"]
         self.assertTrue(crypto_service.is_encrypted(metadata["profile"]))
-        self.assertNotIn("Rivera", json.dumps(metadata))
-        self.assertEqual(profile_service.read_metadata(metadata)["first_name"], "Ana")
+        self.assertNotIn("1990", json.dumps(metadata))
+        self.assertEqual(profile_service.read_metadata(metadata),
+                         {"first_name": "", "last_name": "", "date_of_birth": "1990-05-17"})
 
     def test_under_13_never_creates_an_account(self):
         young = (date.today().replace(day=1).replace(year=date.today().year - 10)).isoformat()
@@ -203,28 +207,30 @@ class SignupRouteTests(_Keys):
         self.assertEqual(service.sign_up_calls, [])
         self.assertIn("at least 13", response.get_data(as_text=True))
 
-    def test_missing_name_never_creates_an_account(self):
-        response, service = self._post(first_name="")
-        self.assertEqual(service.sign_up_calls, [])
-        self.assertIn("Please enter your first name.", response.get_data(as_text=True))
+    def test_a_name_is_neither_asked_for_nor_kept(self):
+        page = _app(FakeSupabase()).test_client().get("/signup").get_data(as_text=True)
+        self.assertNotIn("first_name", page)
+        self.assertNotIn("last_name", page)
+        # A page left open from before still works; the name is dropped.
+        _, service = self._post(first_name="Ana", last_name="Rivera")
+        self.assertEqual(profile_service.read_metadata(service.sign_up_calls[0]["metadata"])["first_name"], "")
 
     def test_errors_keep_what_was_typed_except_the_password(self):
-        response, _ = self._post(last_name="R1vera")
+        response, service = self._post(date_of_birth="2031-05-17")
         body = response.get_data(as_text=True)
-        self.assertIn('value="Ana"', body)
-        self.assertIn('value="R1vera"', body)
-        self.assertIn('value="1990-05-17"', body)
+        self.assertEqual(service.sign_up_calls, [])
+        self.assertIn('value="2031-05-17"', body)
         self.assertIn('value="ana@example.com"', body)
         self.assertNotIn("Correct horse battery 1!", body)
 
     def test_typed_values_are_escaped_when_echoed(self):
-        body = self._post(first_name='"><script>x</script>')[0].get_data(as_text=True)
+        body = self._post(date_of_birth='"><script>x</script>')[0].get_data(as_text=True)
         self.assertNotIn("<script>x</script>", body)
 
     def test_existing_account_keeps_the_form_too(self):
         body = self._post(FakeSupabase(created=False))[0].get_data(as_text=True)
         self.assertIn("already exists", body.lower())
-        self.assertIn('value="Ana"', body)
+        self.assertIn('value="1990-05-17"', body)
 
     def test_page_explains_confidentiality_and_limits_the_date_picker(self):
         body = _app(FakeSupabase()).test_client().get("/signup").get_data(as_text=True)
@@ -232,8 +238,7 @@ class SignupRouteTests(_Keys):
         self.assertIn("Used for your account.", body)
         latest = profile_service.latest_allowed_birthday(date.today()).isoformat()
         self.assertIn(f'max="{latest}"', body)
-        for field, hint in (("first_name", "given-name"), ("last_name", "family-name"), ("date_of_birth", "bday")):
-            self.assertRegex(body, rf'name="{field}"[^>]*autocomplete="{hint}"[^>]*required')
+        self.assertRegex(body, r'name="date_of_birth"[^>]*autocomplete="bday"[^>]*required')
 
 
 class NoGreetingByNameTests(_Keys):

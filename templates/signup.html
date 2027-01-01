@@ -139,8 +139,6 @@
       box-shadow: 0 0 0 3px var(--accent-tint);
     }
     .field .hint { font-size: 13px; color: var(--muted); }
-    .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 380px) { .name-row { grid-template-columns: 1fr; } }
     .field input { width: 100%; min-width: 0; }
     .privacy-note {
       display: flex;
@@ -263,16 +261,6 @@
 
     <form method="POST">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <div class="name-row">
-        <div class="field">
-          <label for="first_name">{{ _("First name") }}</label>
-          <input id="first_name" type="text" name="first_name" value="{{ form.first_name or '' }}" maxlength="50" autocomplete="given-name" required>
-        </div>
-        <div class="field">
-          <label for="last_name">{{ _("Last name") }}</label>
-          <input id="last_name" type="text" name="last_name" value="{{ form.last_name or '' }}" maxlength="50" autocomplete="family-name" required>
-        </div>
-      </div>
       <div class="field">
         <label for="date_of_birth">{{ _("Date of birth") }}</label>
         <input id="date_of_birth" type="date" name="date_of_birth" value="{{ form.date_of_birth or '' }}" min="{{ dob_min }}" max="{{ dob_max }}" autocomplete="bday" aria-describedby="dob-hint" required>

@@ -402,7 +402,7 @@ class RequestCountingTests(_Case):
         client.get("/signup")
         with mock.patch("routes.password_safety.is_breached", return_value=False):
             client.post("/signup", data={"email": "t@example.invalid", "password": "Str0ng!pass",
-                                         "first_name": "Ana", "last_name": "Rivera", "date_of_birth": "1990-05-17"})
+                                         "date_of_birth": "1990-05-17"})
         with self.assertLogs("routes", level="WARNING"):
             client.post("/login", data={"email": "t@example.invalid", "password": "nope"})
         counts = self.counts()

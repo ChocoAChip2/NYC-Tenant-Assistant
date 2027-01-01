@@ -38,7 +38,7 @@ So the accurate description is **"encrypted at rest under a key the
 application holds"** — not "only the user can ever read this". Don't
 describe it to users as the latter.
 
-The sign-up profile (first name, last name, date of birth) is encrypted
+The account profile (date of birth, and a name if one was given) is encrypted
 the same way, as one envelope in the account's `user_metadata.profile`
 (`profile_service.py`). There is no session at sign-up and the app holds
 no service-role key, so account metadata is the only place it can go.

@@ -679,8 +679,6 @@ def signup():
         # retyped -- except the password, which is never echoed.
         entered = {
             "email": email,
-            "first_name": request.form.get("first_name", ""),
-            "last_name": request.form.get("last_name", ""),
             "date_of_birth": request.form.get("date_of_birth", ""),
         }
 
@@ -692,9 +690,7 @@ def signup():
             return retry()
 
         try:
-            profile = profile_service.validate(
-                entered["first_name"], entered["last_name"], entered["date_of_birth"], today=today
-            )
+            profile = profile_service.validate("", "", entered["date_of_birth"], today=today)
         except profile_service.ProfileError as exc:
             flash(_(str(exc)), "error")
             return retry()
@@ -2017,6 +2013,12 @@ def complete_account():
     access_token = session.get("access_token")
     refresh_token = session.get("refresh_token")
     try:
+        # The list was made at sign-in. Anything filled in since (Settings in
+        # another tab) is left alone: saving over it would drop a saved name.
+        current = get_supabase_service().get_user_metadata(access_token)
+        if all(r.is_met(current) for r in pending):
+            account_requirements.mark_met(session, [r.key for r in pending])
+            return redirect(next_url)
         tokens = get_supabase_service().update_user_metadata(access_token, refresh_token, metadata)
     except Exception:
         logger.exception("Failed to save missing account details.")
@@ -2053,7 +2055,7 @@ def settings():
         except Exception:
             logger.exception("Failed to look up a pending account deletion.")
 
-    # The saved name and date of birth, to pre-fill "Your name". Also
+    # The saved name and date of birth, to pre-fill "Your details". Also
     # best-effort: an older account has none, and a failed read just
     # shows the empty form.
     profile = None
@@ -2191,8 +2193,8 @@ def confirm_sign_in_code_change():
 def update_profile():
     """Save the signed-in user's name and date of birth (encrypted).
 
-    Mainly for accounts made before sign-up asked for them. Same rules and
-    same encrypted envelope as sign-up (profile_service); with no
+    The name is optional; the date of birth isn't. Same rules and same
+    encrypted envelope as sign-up (profile_service); with no
     encryption key configured nothing is saved.
     """
     if not session.get("user_id"):
@@ -2215,9 +2217,20 @@ def update_profile():
         flash(_(str(exc)), "error")
         return redirect(url_for("main.settings") + "#profile")
 
+    if not (profile.first_name or profile.last_name) and request.form.get("name_shown") != "1":
+        # The form had no name to show: either there is none, or it couldn't
+        # be read. Blank boxes only remove a name the tenant could see.
+        try:
+            saved = profile_service.read_metadata(get_supabase_service().get_user_metadata(access_token)) or {}
+        except Exception:
+            logger.warning("Could not check for a saved name before saving the profile.", exc_info=True)
+            flash(_("Your details couldn't be saved. Please try again."), "error")
+            return redirect(url_for("main.settings") + "#profile")
+        profile = profile_service.Profile(saved.get("first_name", ""), saved.get("last_name", ""), profile.date_of_birth)
+
     metadata = profile_service.to_metadata(profile)
     if metadata is None:
-        flash(_("Your name can't be saved right now. Please try again later."), "error")
+        flash(_("Your details can't be saved right now. Please try again later."), "error")
         return redirect(url_for("main.settings") + "#profile")
 
     try:
@@ -2228,7 +2241,7 @@ def update_profile():
         flash(_("Saved."), "success")
     except Exception:
         logger.exception("Failed to save the account profile.")
-        flash(_("Your name couldn't be saved. Please try again."), "error")
+        flash(_("Your details couldn't be saved. Please try again."), "error")
     return redirect(url_for("main.settings") + "#profile")
 
 
