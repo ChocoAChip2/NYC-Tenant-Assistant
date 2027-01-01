@@ -8,11 +8,10 @@
 -- the table's check and in submit_feedback(). Nothing else: same columns,
 -- same limits, same grants (authenticated may execute, nobody reads).
 --
--- APPLY BEFORE deploying the code that shows the link; until then an answer
--- given through it is refused and the page says it couldn't be saved.
+-- Applied before the code that shows the link was deployed; without it an
+-- answer given through the link is refused.
 --
--- VERSION: NOT APPLIED. Rename this file to the version the live database
--- records when it is (tests/test_migration_names.py).
+-- VERSION: applied 2027-01-01 as 20270101145724.
 
 alter table public.feedback drop constraint if exists feedback_trigger_check;
 alter table public.feedback

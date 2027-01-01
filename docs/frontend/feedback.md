@@ -28,7 +28,7 @@ nothing and sets no cookie, so the timing above is unchanged. Sending through
 it does rest the question for 30 days. The link goes away once an answer is
 sent on that page.
 
-Needs `20270101150000_feedback_link.sql` (not applied yet): until then the
+Needs `20270101145724_feedback_link.sql` (applied 2027-01-01): without it the
 database refuses the trigger `link` and the card says it couldn't save.
 
 ## The card

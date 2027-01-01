@@ -7,7 +7,7 @@ Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up 
 
 Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
-**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`); item 7, feedback link (`log/2027-01-01-feedback-link.txt`; `20270101150000_feedback_link.sql` is not applied and goes in before the code); item 8, no name at sign-up (`log/2027-01-01-no-name-at-sign-up.txt`, no migration needed).
+**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`); item 7, feedback link (`log/2027-01-01-feedback-link.txt`; `20270101145724_feedback_link.sql` is applied); item 8, no name at sign-up (`log/2027-01-01-no-name-at-sign-up.txt`, no migration needed).
 
 **Checked:** 1,312 tests OK (1 skipped); headless Chrome at 390 and 1280 px, light and dark. **Not checked:** real assistant replies, Render's handling of streamed steps, a real sign-up, a real phone, a screen reader.
 
