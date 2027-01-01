@@ -7,8 +7,8 @@ don't apply it.
 What
 - The link opens the same card. Its own Close button sets no cookie, so when
   the card appears by itself has not changed.
-- Migration 20270101150000_feedback_link.sql lets the database accept answers
-  given through the link. NOT APPLIED. It has to go in before this is deployed;
+- Migration 20270101145724_feedback_link.sql lets the database accept answers
+  given through the link. Applied 2027-01-01, before this was deployed;
   without it, an answer given through the link isn't saved and the card says so.
 - Privacy page: "If you tell us how a chat went", which covers both ways.
 

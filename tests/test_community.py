@@ -19,6 +19,7 @@ import crypto_service
 import law_service
 import profile_service
 import routes
+import usage_metrics
 from tests.app_test_support import configure_test_app, reset_rate_limits
 from tests.community_support import CommunityStore
 
@@ -35,8 +36,16 @@ def years_ago(years):
     return date(today.year - years, 1, 1).isoformat()
 
 
+def no_usage_saves(case):
+    """Counts left waiting by other test files must not be saved into this test's database."""
+    patcher = mock.patch.object(usage_metrics, "flush_if_due")
+    patcher.start()
+    case.addCleanup(patcher.stop)
+
+
 class CommunityCase(unittest.TestCase):
     def setUp(self):
+        no_usage_saves(self)
         self.addCleanup(crypto_service.reload_keys)
         patcher = mock.patch.dict(os.environ, KEY_ENV)
         patcher.start()
@@ -288,6 +297,7 @@ class ProtectionTests(unittest.TestCase):
 
     def test_the_real_app_refuses_a_post_without_a_token_and_limits_repeats(self):
         import app as app_module
+        no_usage_saves(self)
         with mock.patch.dict(os.environ, {"COMMUNITY_ENABLED": "1"}):
             reset_rate_limits()
             self.addCleanup(reset_rate_limits)

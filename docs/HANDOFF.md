@@ -3,17 +3,17 @@
 Updated: 2026-10-12 (America/New_York). Status is taken from git, `log/`, the live site and the dashboards, as recorded under Verification.
 Location: `~/Desktop/Github/nyc-tenant-assistant-push-2`, branch `main`. PRs up to #69 are merged and `6fc29f7` (PR #67) was the deployed commit on Render when the 2026-10-11 diagnostic pass ran; its fixes are in `log/2026-10-11-diagnostic-pass.txt`.
 
-## Design choices, Dec 31 2026 (branch `claude/design-choices-2026-12-31`, PR #86, built, not merged)
+## Design choices, Dec 31 2026 (branch `claude/design-choices-2026-12-31`, PR #86, merged and live Jan 1 2027, `dbac5ff`)
 
-Sarwar answered the design choices; Mohammed approved building them. One commit per item, draft PR, no merge, nothing changed on Render or Supabase. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
+Sarwar answered the design choices; Mohammed approved building them. One commit per item. The Dec 30 changes (PR #85) are merged and live (`23e6cf0`).
 
-**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`); item 7, feedback link (`log/2027-01-01-feedback-link.txt`; `20270101150000_feedback_link.sql` is not applied and goes in before the code); item 8, no name at sign-up (`log/2027-01-01-no-name-at-sign-up.txt`, no migration needed).
+**Done:** item 1, the menu (`log/2026-12-31-menu.txt`); item 2, the look (`log/2027-01-01-look.txt`); item 3, street results (`log/2027-01-01-street-results.txt`); item 4, chat start (`log/2027-01-01-chat-start.txt`); item 5, answers (`log/2027-01-01-answer-shape.txt`, no real reply tested); item 6, Stop and steps (`log/2027-01-01-stop-and-steps.txt`); item 7, feedback link (`log/2027-01-01-feedback-link.txt`; `20270101145724_feedback_link.sql` is applied); item 8, no name at sign-up (`log/2027-01-01-no-name-at-sign-up.txt`, no migration needed).
 
 **Checked:** 1,312 tests OK (1 skipped); headless Chrome at 390 and 1280 px, light and dark. **Not checked:** real assistant replies, Render's handling of streamed steps, a real sign-up, a real phone, a screen reader.
 
-**Part 2, the Community page** (branch `claude/community-2026-12-31` from this branch, draft PR #87, built, not merged). Off unless `COMMUNITY_ENABLED=1`. Design and rules: `docs/frontend/community.md`; evidence: `log/2027-01-01-community.txt`.
+**Part 2, the Community page** (branch `claude/community-2026-12-31`, draft PR #87, built, not merged). Off unless `COMMUNITY_ENABLED=1`. Design and rules: `docs/frontend/community.md`; evidence: `log/2027-01-01-community.txt`.
 
-- **Before turning it on:** merge #86 then #87, apply `20270101160000_community.sql` (rename it to the live version), run `supabase/checks/20270101_community_checks.sql`, decide who checks reports.
+- **Before turning it on:** merge #87, apply `20270101160000_community.sql` (rename it to the live version), run `supabase/checks/20270101_community_checks.sql`, decide who checks reports.
 - **Open (owner):** who checks reports; whether a reported post hides until checked. Reports are only recorded.
 - **Known limit:** the 18+ check is in the app, because the date of birth is encrypted and the database can't read it. Someone who calls the database functions directly with their own sign-in would skip that check and the check screen; ownership, daily limits and anonymity still hold there.
 
